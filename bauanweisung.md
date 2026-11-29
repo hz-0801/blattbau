@@ -26,7 +26,8 @@ nachbestellen geht (allgemein.md 2.1). Gelobte Blätter sind Anschauung, nicht V
 
 ## Bild und Formel
 - Fragt eine Aufgabe nach etwas, das man sehen muss (Quadrant, Einheitskreis, Koordinatensystem, Abbildung), steht die
-  Skizze dabei (21.11.13). Sonst eine Skizze nur, wo sie den Weg öffnet.
+  Skizze dabei (21.11.13). Sonst reichlich kleine Skizzen: überall, wo eine einen kleinen Vorteil bringt, in der
+  Geometrie immer; keine, wo sie die Antwort verrät oder das Vorstellen geübt wird (29.11.8, auf Probe).
 - Eine Formel mit Namen steht abgesetzt vor der ersten Aufgabe, die sie braucht (12.11.1); Formel und Figur beieinander, wo
   es passt; die Anordnung ist frei, kein Pflichtkasten (24.11.4).
 - Jede gezeigte Rechnung steht als Tafelbild: untereinander, jede Umformung sichtbar (Auftragsstrich), nie im Fließtext – im
