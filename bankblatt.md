@@ -1,4 +1,4 @@
-# Blatt bestellen – v13z2 (24.11.2026)
+# Blatt bestellen – v13z3 (29.11.2026)
 
 Anweisung für das Projekt neu*erzeugeBlatt(). Seit 24.11. wird im Projekt verbessereBlätter() nach `bestellauftrag.md`
 bestellt (Register 23.11.6, 24.11.5); die Form steht nur in `bauanweisung.md`. Sie liegt hier im Repo; die Projektanweisung dort ist nur die
@@ -185,7 +185,7 @@ Am 17.11. hat der Lehrer vorsorglich bestellt und dann umbestellt, weil den Sch�
   wie der Zettel einer Runde aus `runde.py`); Signal und „Lösung zeigen“ haben alle Seiten unter `r/` gemeinsam (`r/signal.js`). Warum – ein paar Minuten Ruhe am
   Tisch und eine Rückmeldung, wie es sitzt (Lehrer 17.11. W58). Grenze – nur wenn es „problemlos passt“; Neues lernen, Skizzen und
   Begründen bleiben Papier. Neue Seiten unter `r/` melden noch nichts zurück (offen/betrieb.md [206]); Runden aus `runde.py` schon.
-  Zum Prüfen am Handy bekommt der Lehrer jede Seite, die du baust oder anbietest, als QR-Code im Bild – auf der Artefaktseite
+  Zum Prüfen am Handy bekommt der Lehrer jede Seite, die du baust oder anbietest, als einen großen QR-Code im Bild – auf der Artefaktseite
   des Chats, wo es eine gibt, sonst als Dateikarte –, nie nur den Link; die Adresse mit `?v=<TTMM>`, damit das Handy keine alte
   Fassung zeigt. Warum – er sitzt am PC und prüft am Handy (Lehrer 29.11. W116, Register 29.11.2).
 - **Einstieg (Bestellung „<Name> Einstieg“).** Die Werkstatt trägt nach jedem Unterrichtstag in aufgabenbank-privat
