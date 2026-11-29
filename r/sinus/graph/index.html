@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Sinus: Gleichung am Graphen ablesen</title>
+<!-- Sinus-Apps Teil 3 (r/sinus/welle.js listet die Teile): Skizze gegeben → a, b, c, d ablesen (Lehrer 29.11. W115: „Was braucht
+     man, wenn man die Skizze gegeben hat und soll die Gleichung angeben? … Ich möchte, dass man das übt. Bei der ersten Aufgabe
+     verdeutlicht man es … die Periodenlänge 2π durch Betrag von b … als erstes bringen … sin x gestrichelt immer … anhand des
+     Koordinatensystems sieht, wie lese ich d ab, wie lese ich a ab“). Form f(x) = a · sin(b(x − c)) + d (beide Tafelwerke).
+     Aufbau: Periode zuerst · Merke (Etappen d, a, b, c – a misst man von der Mittellinie aus, darum d zuerst) · Aufgabe 1
+     vorgemacht, Etappe für Etappe am Koordinatensystem · Reihe ohne Reiter (d und a → b dazu → c dazu → alles). Eingabe: Lücke
+     in der Gleichung, vier Antworten zum Antippen; nach jeder Antwort erscheint die Markierung am Graphen. Ablauf nach
+     signal.js (Register 21.11.11). Rechnung und Zeichnung aus dem Entwurf r/sinus-ablesen (eigene Kopie, noch nicht auf welle.js
+     umgestellt). Prüfung: node r/sinus/graph/pruefe.mjs -->
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f7fb;color:#18324a}
+body{display:flex;justify-content:center}
+main{width:100%;max-width:460px;padding:12px 14px calc(20px + env(safe-area-inset-bottom))}
+.kopf{font-size:.78rem;color:#5b7389;line-height:1.45;margin:0 2px 6px}.kopf b{color:#18324a}
+h1{font-size:1.2rem;margin:2px 2px 6px}
+h2{font-size:1.05rem;margin:16px 2px 4px}
+.k{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(24,50,74,.12);padding:8px 10px;margin-top:8px}
+canvas{display:block;width:100%;height:auto;border-radius:8px}
+.m{font-family:"Cambria Math","Times New Roman",serif}
+.ca{color:#d1342b}.cb{color:#1f5fbf}.cc{color:#1d8a4b}.cd{color:#c26a05}
+.br{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.74em;line-height:1.05;margin:0 1px}
+.br span:first-child{border-bottom:1.3px solid currentColor;padding:0 2px}
+.formel{text-align:center;font-size:1.25rem;margin:6px 0 2px}
+.u{font-size:.9rem;text-align:center;color:#3d566c;margin:2px 0}
+.merke{border-left:5px solid #1f6fb2;background:#eef5fc;border-radius:10px;padding:8px 10px}
+.merke ol{margin:2px 0 0;padding-left:1.3rem;font-size:.95rem;line-height:1.55}
+.zeile{font-size:.92rem;margin:6px 0 0;min-height:2.6em;line-height:1.4}
+.schritt{width:100%;margin-top:8px;height:46px;border:1.5px solid #c5d5e4;border-radius:12px;background:#fff;color:#18324a;font:inherit;font-size:.98rem;font-weight:600}
+.st{font-size:.85rem;color:#5b7389;display:flex;justify-content:space-between;align-items:center;margin:0 2px}
+.neu[hidden]{display:none}
+.neu{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.78rem;margin-left:6px;color:#fff;background:#18324a}
+.bar{height:8px;background:#dbe5ee;border-radius:4px;margin:6px 2px 2px;overflow:hidden}.bar i{display:block;height:8px;background:#2a9d6a;width:0;transition:width .3s}
+.gl{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.4rem;text-align:center;margin:10px 0 4px;white-space:nowrap;overflow-x:auto}
+.lu{display:inline-block;min-width:1.5rem;border-bottom:3px solid #c5d5e4;margin:0 2px;text-align:center}
+.lu.akt{border:2.5px solid #18324a;border-radius:6px;font-weight:700;padding:0 4px}
+.fr{font-size:.95rem;margin:4px 2px 8px;line-height:1.4}
+.w4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.w4 button{height:54px;border:2px solid #c5d5e4;background:#fff;border-radius:12px;font-family:"Cambria Math","Times New Roman",serif;font-size:1.35rem;color:#18324a}
+.w4 button[hidden]{display:none}
+.w4 button.f{border-color:#d23b3b;box-shadow:0 0 0 3px rgba(210,59,59,.2)}
+.w4 button.r{border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.25)}
+.meld{margin-top:8px;font-size:.95rem;line-height:1.45}
+.hilfe{background:#eef5fc;border-left:5px solid #1f6fb2;border-radius:10px;padding:8px 10px;margin-top:6px}
+.haupt{width:100%;margin-top:12px;height:50px;border:0;border-radius:12px;background:#1f6fb2;color:#fff;font:inherit;font-size:1.05rem;font-weight:600}
+.leise{display:block;margin:12px auto 0;background:none;border:0;color:#5b7389;font:inherit;font-size:.9rem;text-decoration:underline}
+:focus-visible{outline:3px solid #f0a202;outline-offset:2px}
+</style></head>
+<body><main>
+<div class="kopf">Trigonometrie · Rechtwinkliges Dreieck · Beliebiges Dreieck · <b>Sinusfunktion</b><br>
+Einheitskreis · Sinus und Kosinus · <b>Parameter a, b, c, d</b> · Periodische Vorgänge</div>
+<h1>Sinus: Gleichung am Graphen ablesen</h1>
+<div class="k"><div class="formel m"><i>f</i>(<i>x</i>) = <b class="ca">a</b> · sin(<b class="cb">b</b>(<i>x</i> − <b class="cc">c</b>)) + <b class="cd">d</b></div></div>
+
+<h2>Zuerst: die Periode</h2>
+<div class="k"><canvas id="cp" width="840" height="300"></canvas>
+<div class="formel m">Periode <i>p</i> = <span class="br"><span>2π</span><span>|<i>b</i>|</span></span>  ⟹  <i>b</i> = <span class="br"><span>2π</span><span><i>p</i></span></span></div>
+<p class="u">Die Periode ist die Länge einer ganzen Welle. Bei sin <i>x</i> ist <i>b</i> = 1, also <i>p</i> = 2π.</p></div>
+
+<h2>Merke: Ablesen in vier Etappen</h2>
+<div class="merke"><ol>
+<li><b class="cd">d</b> – Mittellinie: <i>d</i> = <span class="br"><span>Hochwert + Tiefwert</span><span>2</span></span></li>
+<li><b class="ca">a</b> – Amplitude: Abstand von der Mittellinie bis zum Hochpunkt</li>
+<li><b class="cb">b</b> – Periode <i>p</i> ablesen, dann <i>b</i> = <span class="br"><span>2π</span><span><i>p</i></span></span></li>
+<li><b class="cc">c</b> – Start: Wo kreuzt die Welle die Mittellinie aufwärts? Dort ist <i>x</i> = <i>c</i>.</li>
+</ol></div>
+
+<h2>Aufgabe 1, vorgemacht</h2>
+<div class="k"><canvas id="cb" width="840" height="560"></canvas>
+<div class="gl" id="bgl"></div><p class="zeile" id="bz"></p>
+<button class="schritt" id="bs" type="button"></button></div>
+
+<h2 id="aufg">Jetzt du</h2>
+<div class="st"><span><span id="nr"></span><span class="neu" id="neu" hidden></span></span><span id="ri"></span></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="k" id="aufgabe">
+  <canvas id="c" width="840" height="560"></canvas>
+  <div class="gl" id="gl"></div>
+  <p class="fr" id="fr"></p>
+  <div class="w4" id="w4"></div>
+  <div class="meld" id="meld"></div>
+  <button class="haupt" id="weiter" hidden>Weiter</button>
+</div>
+<button class="leise" id="auf" type="button">Aufhören</button>
+</main>
+<script src="../../signal.js"></script>
+<script>
+(function(){
+"use strict";
+/* RECHNUNG – Anfang (pruefe.mjs liest diesen Block; kein DOM hier) */
+var PI=Math.PI, V=PI/4;
+var XMIN=-2*PI-0.35, XMAX=2*PI+0.35, YMIN=-4.6, YMAX=4.6;
+var A_R=[-3,-2,-1,-0.5,0.5,1,2,3], B_R=[0.5,1,2,3,4], D_R=[-3,-2,-1,0,1,2,3], C_R=[];
+for(var k=-8;k<=8;k++)C_R.push(k*V);
+function fw(p,x){return p.a*(p.typ==="cos"?Math.cos:Math.sin)(p.b*(x-p.c))+p.d}
+function gleich(p,q){for(var i=0;i<=400;i++){var x=XMIN+i/400*(XMAX-XMIN);if(Math.abs(fw(p,x)-fw(q,x))>1e-9)return false}return true}
+function periode(p){return 2*PI/p.b}
+// Zahlen in der Schreibweise der Schule
+function ggt(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%b;a=t}return a||1}
+function viertel(v){return Math.round(v/V)}
+function piTeile(v){var k=viertel(v),g=ggt(k,4);return {s:k<0?"−":"",z:Math.abs(k)/g,n:4/g,k:k}}
+function piText(v){var t=piTeile(v);if(t.k===0)return "0";var z=(t.z===1?"":t.z)+"π";return t.s+(t.n===1?z:z+"/"+t.n)}
+function zahlText(v){var b=Math.abs(v),s=v<0?"−":"";if(b===0.5)return s+"½";if(b===0.25)return s+"¼";return s+String(b).replace(".",",")}
+function glText(p){ // „f(x) = 2 · sin(2(x − π/4)) + 1“
+  var s="f(x) = ",ab=Math.abs(p.a);
+  s+=(p.a<0?"−":"")+(ab===1?"":zahlText(ab)+" · ");
+  var bt=p.b===1?"":zahlText(p.b),innen;
+  if(p.c===0)innen=bt+"x"; else {var xc="x "+(p.c>0?"− ":"+ ")+piText(Math.abs(p.c));innen=p.b===1?xc:bt+"("+xc+")";}
+  s+=p.typ+"("+innen+")";
+  if(p.d!==0)s+=" "+(p.d>0?"+ ":"− ")+Math.abs(p.d);
+  return s;
+}
+// Stellen auf dem Graphen: Hochpunkte, Tiefpunkte, Aufwärts-Kreuzungen der Mittellinie
+function stellen(p,art){ // art: "hoch" | "tief" | "auf"
+  var per=periode(p),ofs;
+  // Phase φ = b(x − c): sin hoch bei π/2, tief 3π/2, auf 0; cos hoch 0, tief π, auf 3π/2 – bei a < 0 hoch und tief getauscht, auf ↔ ab
+  var ph={sin:{hoch:PI/2,tief:3*PI/2,auf:0,ab:PI},cos:{hoch:0,tief:PI,auf:3*PI/2,ab:PI/2}}[p.typ];
+  var wahl=art;if(p.a<0)wahl={hoch:"tief",tief:"hoch",auf:"ab"}[art];
+  ofs=p.c+ph[wahl]/p.b;
+  var l=[],x0=ofs-Math.ceil((ofs-XMIN)/per)*per;
+  for(var x=x0;x<=XMAX+1e-9;x+=per)if(x>=XMIN+0.15&&x<=XMAX-0.15)l.push(Math.round(x/(PI/8))*(PI/8));
+  return l;
+}
+function startStelle(p){ // Start der Welle: x = c (Sinus auf der Mittellinie, Kosinus am Hoch- bzw. bei a < 0 am Tiefpunkt), die Stelle nächst an 0
+  var per=periode(p),x=p.c-Math.round(p.c/per)*per;
+  return Math.round(x/(PI/8))*(PI/8);
+}
+function hochPaar(p){ // zwei Hochpunkte eine Periode auseinander, möglichst ab x = 0; sonst null
+  var h=stellen(p,"hoch"),per=periode(p),l=h.filter(function(x){return x+per<=XMAX-0.15});
+  return l.length?[(l.filter(function(x){return x>=-1e-9})[0]!==undefined?l.filter(function(x){return x>=-1e-9})[0]:l[l.length-1])].map(function(x){return [x,x+per]})[0]:null;
+}
+function ablesen(p,frei){ // Zeilen in den Etappen des Merke
+  var H=p.d+Math.abs(p.a),T=p.d-Math.abs(p.a),z=[],tk=function(v){return v<0?"("+zahlText(v)+")":zahlText(v)};
+  if(frei.d)z.push({e:"Mittellinie",t:"Hochwert "+zahlText(H)+", Tiefwert "+zahlText(T)+": d = ("+zahlText(H)+" + "+tk(T)+")/2 = "+zahlText(p.d)});
+  if(frei.a){var t="Abstand Mittellinie bis Hochpunkt: "+zahlText(H)+" − "+tk(p.d)+" = "+zahlText(Math.abs(p.a))+", also a = "+zahlText(Math.abs(p.a));
+    if(p.a<0)t+="; die Welle startet bei x = "+piText(startStelle(p))+" "+(p.typ==="sin"?"abwärts":"am Tiefpunkt")+", also a = "+zahlText(p.a);
+    z.push({e:"Amplitude",t:t});}
+  if(frei.b){var per=periode(p),h=stellen(p,"hoch"),tf=stellen(p,"tief"),t2;
+    var paar=hochPaar(p);
+    if(paar)t2="Hochpunkte bei x = "+piText(paar[0])+" und x = "+piText(paar[1])+": p = "+piText(per);
+    else{var x1=h[0],x2=tf.filter(function(x){return x>x1})[0];if(x2===undefined){x2=x1;x1=tf.filter(function(x){return x<x2}).pop()}
+      t2="Hochpunkt und Tiefpunkt liegen "+piText(Math.abs(x2-x1))+" auseinander, das ist eine halbe Periode: p = "+piText(per);}
+    z.push({e:"Periode",t:t2+"; b = 2π/p = 2π/"+(piText(per)==="π"?"π":"("+piText(per)+")")+" = "+zahlText(p.b)});}
+  if(frei.c){var s=startStelle(p),t3;
+    if(p.a>0)t3=(p.typ==="sin"?"Die Welle kreuzt die Mittellinie aufwärts bei x = ":"Hochpunkt bei x = ")+piText(s);
+    else t3=(p.typ==="sin"?"Die Welle kreuzt die Mittellinie abwärts bei x = ":"Tiefpunkt bei x = ")+piText(s)+"; mit a negativ ist das der Start";
+    z.push({e:"Start",t:t3+", also c = "+piText(s)});}
+  return z;
+}
+// Reihe ohne Reiter, mit Anstieg: erst d und a, dann b dazu, dann c dazu, dann alles (Lehrer 29.11. W115)
+var REIHE=["ad","ad","ad","b","b","b","c","c","c","alle","alle","alle"];
+var ETAPPEN={ad:["d","a"],b:["d","a","b"],c:["d","a","c"],alle:["d","a","b","c"]};
+function aufgabe(art,rnd,vorher){
+  var w=function(l){return l[Math.floor(rnd()*l.length)]},p,i=0;
+  do{
+    p={typ:"sin",a:1,b:1,c:0,d:0};
+    if(art==="ad"){p.a=w([1,-1])*w([0.5,2,2,3,1]);p.d=w([-2,-1,1,2,0]);if(p.a===1)p.a=2;}
+    else if(art==="b"){p.a=w([1,2,2,3]);p.b=w([0.5,2,4,0.5,2]);p.d=w([-2,-1,0,1,2]);}
+    else if(art==="c"){p.a=w([1,2,2,3]);p.d=w([-2,-1,0,1,2]);p.c=w([-3,-2,-1,1,2,3])*V;}
+    else{p.a=w([0.5,1,2,2,3]);p.b=w([0.5,1,2,2]);p.d=w([-2,-1,0,0,1,2]);
+      var ks=p.b===2?[-1,1]:p.b===1?[-3,-2,-1,1,2,3]:[-4,-3,-2,-1,1,2,3,4];p.c=w(ks)*V;}
+    var passt=Math.abs(p.a)+Math.abs(p.d)<=4,schl=glText(p);i++;
+  }while((!passt||schl===vorher)&&i<80);
+  return p;
+}
+function wahl(p,e,rnd){ // vier Antworten zur Etappe e: die richtige und typische Fehler
+  var H=p.d+Math.abs(p.a),T=p.d-Math.abs(p.a),per=periode(p),r,l;
+  if(e==="d"){r=p.d;l=[H,T,Math.abs(p.a),p.d+1,p.d-1,p.d+2,p.d-2,0];}
+  else if(e==="a"){r=p.a;l=[H-T,H,-p.a,2*p.a,p.a+1,p.a>0?3:-3,p.a>0?1:-1,p.a>0?0.5:-0.5,p.a>0?2:-2].filter(function(x){return x!==0});}
+  else if(e==="b"){r=p.b;l=[0.5,1,2,4];}
+  else{r=p.c;l=[-p.c,p.c+per/4,p.c-per/4,p.c+per/2,p.c+V,p.c-V,0];}
+  var aus=[r],gleichW=function(x,y){return e==="c"?Math.abs(((x-y)%per+per)%per)<1e-9||Math.abs(((x-y)%per+per)%per-per)<1e-9:Math.abs(x-y)<1e-9};
+  l.forEach(function(x){if(aus.length<4&&!aus.some(function(y){return gleichW(x,y)})&&(e!=="c"||Math.abs(x)<=2*PI+1e-9))aus.push(x)});
+  for(var j=aus.length-1;j>0;j--){var k=Math.floor(rnd()*(j+1)),t=aus[j];aus[j]=aus[k];aus[k]=t}
+  return {richtig:r,aus:aus};
+}
+
+/* RECHNUNG – Ende */
+// ---------- Zeichnen (eine Funktion für Idee, Beispiel und Aufgabe) ----------
+var FARBE={a:"#d1342b",b:"#1f5fbf",c:"#1d8a4b",d:"#c26a05",f:"#18324a",ist:"#d9695d",grau:"#9aa9b6"};
+function Bild(canvas,o){
+  o=o||{};var Y0=o.y0==null?YMIN:o.y0,Y1=o.y1==null?YMAX:o.y1;
+  var X=canvas.getContext("2d"),W=canvas.width,H=canvas.height;
+  var px=function(x){return (x-XMIN)/(XMAX-XMIN)*W},py=function(y){return H-(y-Y0)/(Y1-Y0)*H};
+  function halo(t,x,y,farbe,font,al,bl){X.font=font;X.textAlign=al||"left";X.textBaseline=bl||"middle";X.lineWidth=8;X.lineJoin="round";X.strokeStyle="rgba(255,255,255,.95)";X.strokeText(t,x,y);X.fillStyle=farbe;X.fillText(t,x,y)}
+  function gitter(){
+    X.setLineDash([]);X.fillStyle="#fff";X.fillRect(0,0,W,H);
+    var k,y;X.lineWidth=1;X.strokeStyle="#edf2f7";X.beginPath();
+    for(y=Math.ceil(Y0*2)/2;y<=Y1;y+=0.5){if(y%1!==0){X.moveTo(0,py(y));X.lineTo(W,py(y))}}X.stroke();
+    X.lineWidth=1.5;X.strokeStyle="#dbe5ee";X.beginPath();
+    for(k=-8;k<=8;k++){X.moveTo(px(k*V),0);X.lineTo(px(k*V),H)}
+    for(y=Math.ceil(Y0);y<=Y1;y++){X.moveTo(0,py(y));X.lineTo(W,py(y))}X.stroke();
+    var ax=px(0),ay=py(0);
+    X.strokeStyle="#18324a";X.fillStyle="#18324a";X.lineWidth=3;X.beginPath();X.moveTo(0,ay);X.lineTo(W-4,ay);X.moveTo(ax,H);X.lineTo(ax,4);X.stroke();
+    X.beginPath();X.moveTo(W,ay);X.lineTo(W-22,ay-10);X.lineTo(W-22,ay+10);X.closePath();X.fill();
+    X.beginPath();X.moveTo(ax,0);X.lineTo(ax-10,22);X.lineTo(ax+10,22);X.closePath();X.fill();
+    X.font="24px system-ui,sans-serif";X.fillStyle="#4a6278";X.lineWidth=2;
+    for(k=-8;k<=8;k++){if(k===0)continue;var x=px(k*V);X.beginPath();X.moveTo(x,ay-(k%2?4:8));X.lineTo(x,ay+(k%2?4:8));X.stroke();
+      if(k%2===0){X.textAlign="center";X.textBaseline="top";X.fillText(piText(k*V),x,ay+10)}}
+    for(y=Math.ceil(Y0);y<=Y1;y++){if(y===0)continue;X.beginPath();X.moveTo(ax-7,py(y));X.lineTo(ax+7,py(y));X.stroke();
+      X.textAlign="right";X.textBaseline="middle";X.fillText(zahlText(y),ax-12,py(y))}
+    X.font="italic 30px 'Times New Roman',serif";X.fillStyle="#18324a";X.textAlign="right";X.textBaseline="bottom";X.fillText("x",W-8,ay-10);
+    X.textAlign="left";X.textBaseline="top";X.fillText("y",ax+14,4);
+  }
+  function kurve(p,farbe,strich,breite){
+    X.save();X.beginPath();X.rect(0,0,W,H);X.clip();X.beginPath();
+    for(var i=0;i<=900;i++){var x=XMIN+i/900*(XMAX-XMIN),y=fw(p,x);if(i===0)X.moveTo(px(x),py(y));else X.lineTo(px(x),py(y))}
+    X.strokeStyle=farbe;X.lineWidth=breite||5;X.setLineDash(strich||[]);X.lineJoin="round";X.stroke();X.restore();X.setLineDash([]);
+  }
+  function waag(y,farbe,strich){X.save();X.beginPath();X.moveTo(0,py(y));X.lineTo(W,py(y));X.strokeStyle=farbe;X.lineWidth=3;X.setLineDash(strich);X.stroke();X.restore()}
+  function punkt(x,y,farbe){X.beginPath();X.arc(px(x),py(y),11,0,6.3);X.fillStyle=farbe;X.fill();X.lineWidth=4;X.strokeStyle="#fff";X.stroke()}
+  function pfeil(x,y1,y2,farbe){var a=px(x),b=py(y1),c=py(y2),r=c<b?1:-1;X.save();X.strokeStyle=farbe;X.fillStyle=farbe;X.lineWidth=4;X.beginPath();X.moveTo(a,b);X.lineTo(a,c+r*14);X.stroke();
+    X.beginPath();X.moveTo(a,c);X.lineTo(a-10,c+r*18);X.lineTo(a+10,c+r*18);X.closePath();X.fill();X.restore()}
+  function klammer(x1,x2,y,farbe,text){var a=px(x1),b=px(x2),c=py(y);X.save();X.strokeStyle=farbe;X.lineWidth=4;X.beginPath();
+    X.moveTo(a,c-12);X.lineTo(a,c);X.lineTo(b,c);X.lineTo(b,c-12);X.stroke();X.restore();halo(text,(a+b)/2,c+20,farbe,"bold 30px system-ui,sans-serif","center","top")}
+  // Markierungen in den Farben der Parameter; frei = welche Etappen gezeigt werden
+  function marken(p,frei){
+    var Hw=p.d+Math.abs(p.a),Tw=p.d-Math.abs(p.a),h=stellen(p,"hoch"),t=stellen(p,"tief");
+    if(frei.d){waag(p.d,FARBE.d,[16,10]);halo("y = "+zahlText(p.d),W-14,py(p.d)-22,FARBE.d,"bold 28px system-ui,sans-serif","right","middle")}
+    if(frei.a&&h.length){var xa=h.reduce(function(b,x){return Math.abs(x-0.8)<Math.abs(b-0.8)?x:b},h[0]);
+      pfeil(xa,p.d,Hw,FARBE.a);halo("|a| = "+zahlText(Math.abs(p.a)),px(xa)+16,py((p.d+Hw)/2),FARBE.a,"bold 28px system-ui,sans-serif","left","middle")}
+    if(frei.b){var per=periode(p),x1=null,x2=null,i;
+      var hp=hochPaar(p);if(hp){x1=hp[0];x2=hp[1]}
+      if(x1!==null){var yk=Math.min(YMAX-0.3,Hw+0.45);klammer(x1,x2,yk,FARBE.b,"p = "+piText(per))}
+      else if(h.length&&t.length){var a1=h[0],a2=t.filter(function(x){return x>a1})[0];if(a2===undefined){a2=a1;a1=t.filter(function(x){return x<a2}).pop()}
+        if(a1!==undefined)klammer(a1,a2,Math.min(YMAX-0.3,Hw+0.45),FARBE.b,"p/2 = "+piText(Math.abs(a2-a1)))}}
+    if(frei.c){var s=startStelle(p),ys=p.typ==="sin"?p.d:(p.a>0?Hw:Tw);X.save();X.setLineDash([8,8]);X.strokeStyle=FARBE.c;X.lineWidth=3;X.beginPath();X.moveTo(px(s),py(ys));X.lineTo(px(s),py(0));X.stroke();X.restore();
+      punkt(s,ys,FARBE.c);halo("c = "+piText(s),px(s),py(0)+(ys>=0?44:-44),FARBE.c,"bold 28px system-ui,sans-serif","center","middle")}
+    if(frei.a||frei.d){[h.slice(0,3),t.slice(0,3)].forEach(function(l,j){l.forEach(function(x){punkt(x,j?Tw:Hw,FARBE.f)})})}
+  }
+  return {gitter:gitter,kurve:kurve,marken:marken,klammer:klammer};
+}
+
+// ---------- Gleichung als HTML ----------
+function bruch(z,n){return '<span class="br"><span>'+z+'</span><span>'+n+'</span></span>'}
+function zahlH(v){var b=Math.abs(v);return b===0.5?bruch(1,2):b===0.25?bruch(1,4):String(b).replace(".",",")}
+function piH(v){var t=piTeile(v);if(t.k===0)return "0";var z=(t.z===1?"":t.z)+"π";return t.s+(t.n===1?z:bruch(z,t.n))}
+function gl(p){
+  var s='<i>f</i>(<i>x</i>) = ',ab=Math.abs(p.a);
+  s+=(p.a<0?"−":"")+(ab===1?"":'<span class="ca">'+zahlH(ab)+'</span> · ');
+  var bt=p.b===1?"":'<span class="cb">'+zahlH(p.b)+'</span>',innen;
+  if(p.c===0)innen=bt+"<i>x</i>"; else {var xc="<i>x</i> "+(p.c>0?"− ":"+ ")+'<span class="cc">'+piH(Math.abs(p.c))+'</span>';innen=p.b===1?xc:bt+"("+xc+")";}
+  s+=p.typ+"("+innen+")";
+  if(p.d!==0)s+=' '+(p.d>0?"+ ":"− ")+'<span class="cd">'+Math.abs(p.d)+'</span>';
+  return s;
+}
+
+var $=function(id){return document.getElementById(id)};
+var GR={typ:"sin",a:1,b:1,c:0,d:0},NAME={d:"Mittellinie",a:"Amplitude",b:"Periode",c:"Start"},ZE={d:"Mittellinie",a:"Amplitude",b:"Periode",c:"Start"};
+function wertH(e,v){return e==="c"?piH(v):e==="d"?String(v).replace("-","−"):(v<0?"−":"")+zahlH(v)}
+// Gleichung mit Lücken: fertig = abgelesene Etappen, akt = die gefragte
+function luecken(p,art,fertig,akt){
+  var L=function(e,inhalt){var cl={a:"ca",b:"cb",c:"cc",d:"cd"}[e];
+    if(fertig[e])return '<span class="'+cl+'" style="font-weight:700">'+inhalt+'</span>';
+    return '<span class="lu'+(e===akt?' akt '+cl:'')+'">'+(e===akt?e:"&nbsp;")+'</span>'};
+  var s='<i>f</i>(<i>x</i>) = '+L("a",wertH("a",p.a))+' · sin(';
+  var hatB=art==="b"||art==="alle",hatC=art==="c"||art==="alle";
+  var xc=hatC?(fertig.c?'<i>x</i> '+(p.c<0?"+ ":"− ")+L("c",piH(Math.abs(p.c))):'<i>x</i> − '+L("c","")):'<i>x</i>';
+  s+=hatB?(L("b",zahlH(p.b))+(hatC?"("+xc+")":"<i>x</i>")):xc;
+  s+=') '+(fertig.d?(p.d<0?"− ":"+ ")+L("d",String(Math.abs(p.d))):"+ "+L("d",""));
+  return s;
+}
+function zeichne(cv,p,fertig){var b=Bild(cv);b.gitter();b.kurve(GR,FARBE.grau,[12,10],3);b.kurve(p,"#1f6fb2",null,5);b.marken(p,fertig);return b}
+// Periode zuerst
+(function(){var b=Bild($("cp"),{y0:-1.7,y1:1.9});b.gitter();b.kurve(GR,FARBE.f,null,5);b.klammer(0,2*PI,1.45,FARBE.b,"p = 2π")})();
+// Aufgabe 1 vorgemacht, Etappe für Etappe
+var BS={typ:"sin",a:2,b:2,c:PI/4,d:1},bi=0,BE=["d","a","b","c"];
+function beispiel(){
+  var f={};for(var j=0;j<bi;j++)f[BE[j]]=1;zeichne($("cb"),BS,f);
+  $("bgl").innerHTML=luecken(BS,"alle",f,BE[bi]);
+  var z=ablesen(BS,f).filter(function(r){return r.e===ZE[BE[bi-1]]})[0];
+  $("bz").innerHTML=bi?'<b class="'+{d:"cd",a:"ca",b:"cb",c:"cc"}[BE[bi-1]]+'">'+NAME[BE[bi-1]]+':</b> '+z.t:"Grau gestrichelt: sin <i>x</i>. Tipp unten, dann kommt Etappe für Etappe dazu.";
+  $("bs").textContent=bi<4?"Etappe "+(bi+1)+" von 4: "+BE[bi]+" ablesen →":"Noch einmal von vorn";
+}
+$("bs").addEventListener("click",function(){bi=(bi+1)%5;beispiel()});beispiel();
+
+// Reihe
+var FRAGE={d:"<b class='cd'>d</b> – Mittellinie: in der Mitte zwischen Hochwert und Tiefwert. d = ?",
+  a:"<b class='ca'>a</b> – Amplitude: von der Mittellinie bis zum Hochpunkt. a = ?",
+  b:"<b class='cb'>b</b> – Periode p ablesen, dann b = 2π/p. b = ?",
+  c:"<b class='cc'>c</b> – Wo kreuzt die Welle die Mittellinie aufwärts? c = ?"};
+var NEU={b:"neu: b",c:"neu: c",alle:"alle vier"};
+var A=[],i=0,ei=0,fertig={},ganz=true,richtig=0,ende=false,gesperrt=false;
+function neueReihe(){var v="";A=REIHE.map(function(art){var p=aufgabe(art,Math.random,v);v=glText(p);return {art:art,p:p}});i=0;richtig=0;ende=false;$("auf").hidden=false;zeigeAufgabe()}
+function zeigeAufgabe(){var a=A[i];ei=0;fertig={};ganz=true;
+  $("nr").textContent="Aufgabe "+(i+2)+" von "+(A.length+1);var n=REIHE.indexOf(a.art)===i&&NEU[a.art];$("neu").hidden=!n;if(n)$("neu").textContent=n;
+  $("ri").textContent=richtig+" ganz richtig";$("bar").style.width=(i/A.length*100)+"%";etappe()}
+function etappe(){
+  var a=A[i],e=ETAPPEN[a.art][ei],w=wahl(a.p,e,Math.random);gesperrt=false;
+  zeichne($("c"),a.p,fertig);$("gl").innerHTML=luecken(a.p,a.art,fertig,e);$("fr").innerHTML=FRAGE[e];$("fr").hidden=false;
+  if(a.art==="ad"&&e==="a"&&!fertig.a)$("fr").innerHTML+=" Startet die Welle bei x = 0 abwärts, ist a negativ.";
+  $("meld").innerHTML="";$("weiter").hidden=true;var box=$("w4");box.innerHTML="";
+  w.aus.forEach(function(v){var b=document.createElement("button");b.type="button";b.innerHTML=wertH(e,v);b._v=v;b.addEventListener("click",function(){tipp(b,e,w)});box.appendChild(b)});
+}
+function tipp(b,e,w){
+  if(gesperrt)return;gesperrt=true;var a=A[i],ok=Math.abs(b._v-w.richtig)<1e-9;Signal.blitz(ok);
+  if(ok){b.className="r";fertig[e]=1;zeichne($("c"),a.p,fertig);$("gl").innerHTML=luecken(a.p,a.art,fertig,null);setTimeout(weiter,1100);return}
+  ganz=false;b.className="f";[].forEach.call($("w4").children,function(c){if(c!==b)c.hidden=true});$("fr").hidden=true;
+  var m=$("meld");m.innerHTML="Du hast "+e+" = "+wertH(e,b._v)+" getippt.";
+  Signal.knopf(m,function(span){var z=ablesen(a.p,(function(){var o={};o[e]=1;return o})())[0];span.innerHTML='<div class="hilfe"><b>'+NAME[e]+':</b> '+z.t+'</div>'},
+    function(){fertig[e]=1;zeichne($("c"),a.p,fertig);$("gl").innerHTML=luecken(a.p,a.art,fertig,null)});
+  $("weiter").hidden=false;
+}
+function weiter(){var a=A[i];ei++;if(ei<ETAPPEN[a.art].length)return etappe();if(ganz)richtig++;i++;if(i>=A.length)return schluss();zeigeAufgabe()}
+function schluss(){ende=true;$("bar").style.width="100%";$("nr").textContent="Fertig";$("neu").hidden=true;$("fr").hidden=true;$("w4").innerHTML="";$("auf").hidden=true;
+  $("meld").innerHTML="<b>"+richtig+" von "+i+"</b> Aufgaben ganz richtig, jede Lücke beim ersten Tippen.";$("weiter").hidden=false;$("weiter").textContent="Noch einmal"}
+$("weiter").addEventListener("click",function(){if(ende)return neueReihe();fertig[A[i]&&ETAPPEN[A[i].art][ei]]=1;weiter()});
+$("auf").addEventListener("click",function(){if(!ende)schluss()});
+neueReihe();
+})();
+</script>
+</body></html>

@@ -2,7 +2,7 @@
    Lehrer 29.11.: „modular … so dass wir bestimmte Teile immer wieder verwenden können“. Die Apps:
      r/sinus/veraendern/  Teil 1: was a, b, c, d mit sin x machen (für Einsteiger, die nur sin x kennen)
      r/sinus/gleichung/   Teil 2: a, b, c, d aus der Gleichung ablesen (geplant)
-     r/sinus/graph/       Teil 3: a, b, c, d am Graphen ablesen, zum Schluss gemischt (geplant)
+     r/sinus/graph/       Teil 3: a, b, c, d am Graphen ablesen (Lehrer 29.11.: der eigentliche Kern; eigene Rechnung, noch ohne welle.js)
    Schreibweise (Lehrer 29.11., beide Tafelwerke): f(x) = a · sin(b(x − c)) + d. Periode als Bruch 2π/b (gemeinsam.md
    „Division als Bruch“). Farben: a rot, b blau, c grün, d orange (wie r/sinus-schieber).
    Hier nur Rechnung, Schreibweise und Zeichnen; Aufgaben und Ablauf bleiben je App eigen.
