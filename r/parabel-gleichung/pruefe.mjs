@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 const html = readFileSync(fileURLToPath(new URL("index.html", import.meta.url)), "utf8");
 const block = html.split("/* RECHNUNG – Anfang")[1].split("/* RECHNUNG – Ende */")[0].replace(/^[^\n]*\n/, "");
-const R = new Function(block + "\nreturn {FOLGE,art,scheitel,geschafft,kurz,fw,X0,X1,Y0,Y1};")();
+const R = new Function(block + "\nreturn {FOLGE,art,scheitel,geschafft,kurz,fw,fenster,X0,X1,Y0,Y1};")();
 let saat = 5; const rnd = () => ((saat = (saat * 1103515245 + 12345) % 2147483648) / 2147483648);
 let fehler = 0; const melde = t => { if (fehler++ < 10) console.log("FEHLER", t); };
 const passt = { q1: S => S[0] > 0 && S[1] > 0, dneg: S => S[0] < 0 && S[1] > 0, eneg: S => S[0] > 0 && S[1] < 0,
@@ -17,6 +17,10 @@ for (const st of [1, 2]) for (let lauf = 0; lauf < 2000; lauf++) {
     if (S[0] < R.X0 + 1 || S[0] > R.X1 - 1 || S[1] < R.Y0 + 0.5 || S[1] > R.Y1 - 1.2) melde("Scheitel nicht gut im Bild " + S);
     if (vor && S[0] === vor[0] && S[1] === vor[1]) melde("zweimal derselbe Scheitel " + S);
     if (Object.is(S[0], -0) || Object.is(S[1], -0)) melde("−0");
+    const V = R.fenster(S);
+    if (!(V.X0 <= Math.min(0, S[0]) - 1 && V.X1 >= Math.max(0, S[0]) + 1 && V.Y0 <= Math.min(0, S[1]) - 1 && V.Y1 >= S[1] + 2))
+      melde("Ausschnitt zeigt Scheitel, Ursprung oder Äste nicht " + S);
+    if (Math.abs((V.X1 - V.X0) / (V.Y1 - V.Y0) - 760 / 608) > 1e-9) melde("Einheit in x und y verschieden " + S);
     vor = S;
   }
 }

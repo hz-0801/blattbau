@@ -15,13 +15,14 @@
      die Vereinfachung (Lehrer 29.11. W116, ersetzt dort den zweiten Versuch). Fehlerart je Feld: nur das Vorzeichen falsch →
      das Vorzeichen blinkt rot; nur die Zahl falsch → die Zahl blinkt rot; beides → die falsche Zahl klein durchgestrichen.
      Stufe 2: nach dem Werten Vereinfachung in Schritten, in einer Flucht (#373/#374, #381); ist nichts zu vereinfachen,
-     geht es nach 1,5 s selbst weiter, sonst mit →. Stufe 1 schaltet selbst weiter. „weiter“ oben springt zur nächsten Stufe (#370).
+     geht es nach 2 s selbst weiter, sonst mit →. Stufe 1 schaltet selbst weiter. (Oben kein „weiter“ mehr, W117 #402/#409.)
      Ablauf: Die App wählt die Aufgaben (rechts oben → mit Vorzeichen → auf einer Achse → beide negativ → gemischt); eine
      Stufe ist geschafft nach 3 Aufgaben in Folge beim ersten Versuch richtig, darunter ein negativer Wert (Stufe 2: ein
      negatives d); danach zum Abschluss die Normalparabel S(0 | 0).
-     Werkstatt 117 (Lehrer 29.11., Diktat, befunde-M10 #394–404): Signal am Feld statt Blitz über den ganzen Bildschirm –
-     je Koordinate ✓ grün oder ✗ rot, das Bild bleibt stehen; Fehlerart auch in Stufe 1; Graph größer und auf den Scheitel
-     gezogen (Äste oben dürfen abgeschnitten sein); nach richtig 2 s stehen lassen; Auftrag als Überschrift, „Gegeben“ links.
+     Werkstatt 117 (Lehrer 29.11., Diktat, befunde-M10 #394–413): Signal am Feld statt Blitz über den ganzen Bildschirm –
+     je Koordinate ✓ grün oder ✗ rot, das Bild bleibt stehen; Fehlerart auch in Stufe 1; Ausschnitt je Aufgabe um Scheitel
+     und Ursprung (fenster), so groß wie möglich, Äste oben dürfen abgeschnitten sein; nach richtig 2 s stehen lassen;
+     Auftrag als Überschrift, „Gegeben“ links; nur noch → als Weiter (oben kein „weiter“); Ende: ✓ Fertig, sonst nichts.
      Zum Ansehen: #2 beginnt mit Stufe 2, #2/d/e mit diesem Scheitel. Keine Meldung, keine Namen.
      Prüfung: node r/parabel-gleichung/pruefe.mjs -->
 <style>
@@ -33,7 +34,6 @@ main{width:100%;max-width:460px;height:100%;display:flex;flex-direction:column;p
 .punkte{display:flex;gap:7px;flex:1}.punkte i{width:13px;height:13px;border-radius:50%;border:2px solid #9fb4c7;transition:background .25s,border-color .25s}
 .punkte i.an{background:#2a9d6a;border-color:#2a9d6a}
 .top button{background:none;border:0;color:#5b7389;font:inherit;font-size:.9rem;padding:6px 4px;text-decoration:underline}
-.top #weiter{border:1.5px solid #9fb4c7;border-radius:18px;text-decoration:none;padding:6px 14px;color:#18324a;background:#fff}
 .auftrag{text-align:left;font-size:1.25rem;font-weight:700;margin:0;padding:1px 0 1px 9px;border-left:5px solid #1f6fb2;line-height:1.3}
 .feld{background:#fff;border-radius:12px}
 main.st1 canvas{max-height:47vh}
@@ -74,11 +74,13 @@ svg.pf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;over
 .tasten button[data-t="→"]{grid-column:span 2;background:#1f6fb2;border-color:#1f6fb2;color:#fff;font-weight:700}
 .tasten button[data-t="→"]:active{background:#185a91}
 .ende{display:none;flex-direction:column;gap:14px;align-items:center;justify-content:center;flex:1;text-align:center;font-size:1.1rem}
-.ende button{height:50px;border:0;border-radius:12px;background:#1f6fb2;color:#fff;font:inherit;font-size:1.05rem;font-weight:600;padding:0 28px}
+.ende button{height:44px;border:2px solid #1f6fb2;border-radius:12px;background:#fff;color:#1f6fb2;font:inherit;font-size:1rem;font-weight:600;padding:0 22px;margin-top:10px}
+.ende .gross{width:96px;height:96px;border-radius:50%;background:#16a34a;color:#fff;font:800 60px/96px system-ui,sans-serif;margin:0 auto 10px}
+.ende h2{margin:0;font-size:2.1rem}
 :focus-visible{outline:3px solid #f0a202;outline-offset:2px}
 </style></head>
 <body><main>
-<div class="top"><div class="punkte" id="punkte" aria-label="richtig in Folge"><i></i><i></i><i></i></div><button id="weiter" type="button">weiter</button><button id="auf" type="button">Aufhören</button></div>
+<div class="top"><div class="punkte" id="punkte" aria-label="richtig in Folge"><i></i><i></i><i></i></div><button id="auf" type="button">Aufhören</button></div>
 <div class="auftrag" id="auftrag"></div>
 <div class="feld" id="feld"><canvas id="c" width="760" height="608"></canvas></div>
 <div class="rech" id="rech"><div id="zeilen"></div><svg class="pf" id="pf"></svg></div>
@@ -91,7 +93,15 @@ svg.pf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;over
 (function(){
 "use strict";
 /* RECHNUNG – Anfang (pruefe.mjs liest diesen Block; kein DOM) */
-var X0=-5,X1=5,Y0=-3.6,Y1=4.4; // W117: Bild auf den Scheitel gezogen, Äste oben dürfen abgeschnitten sein
+var X0=-5,X1=5,Y0=-3.6,Y1=4.4; // Rahmen, aus dem die Scheitel stammen; gezeichnet wird der Ausschnitt fenster(S)
+// Ausschnitt je Aufgabe (Lehrer 29.11. W117 #406): Scheitel und Ursprung im Bild, dazu ein Stück der Äste; Rest weglassen,
+// damit die Einheit groß wird und sich gut ablesen lässt; Seitenverhältnis wie die Zeichenfläche (Einheit in x und y gleich)
+var VERH=760/608;
+function fenster(S){
+  var d=S[0],e=S[1],x0=Math.min(0,d)-1.4,x1=Math.max(0,d)+1.4,y0=Math.min(0,e)-1.2,y1=Math.max(0,e+2.6)+0.4;
+  var sx=Math.max(x1-x0,4.5),sy=Math.max(y1-y0,3.6);if(sx<sy*VERH)sx=sy*VERH;else sy=sx/VERH;
+  var cx=(x0+x1)/2,cy=(y0+y1)/2;return {X0:cx-sx/2,X1:cx+sx/2,Y0:cy-sy/2,Y1:cy+sy/2};
+}
 // Arten: q1 beide positiv · neg1 genau ein Wert negativ · dneg x < 0, y > 0 · eneg x > 0, y < 0 · achse ein Wert 0 ·
 // neg2 beide negativ · null Normalparabel (nur als Abschluss)
 var FOLGE={1:["q1","neg1","achse","neg2"],2:["q1","dneg","eneg","achse","neg2"]};
@@ -124,24 +134,25 @@ function kurz(S){ // vereinfacht: (x − 2)² − 3, (x + 2)² + 1, x² − 3, x
 }
 function fw(S,x){return (x-S[0])*(x-S[0])+S[1]}
 /* RECHNUNG – Ende */
+var V=fenster([0,0]);
 var $=function(id){return document.getElementById(id)},C=$("c"),G=C.getContext("2d"),W=C.width,H=C.height;
 var FB={x:"#1f6fb2",d:"#1f6fb2",y:"#2a7d4f",e:"#2a7d4f"};
-var px=function(x){return (x-X0)/(X1-X0)*W},py=function(y){return H-(y-Y0)/(Y1-Y0)*H};
+var px=function(x){return (x-V.X0)/(V.X1-V.X0)*W},py=function(y){return H-(y-V.Y0)/(V.Y1-V.Y0)*H};
 function zeichne(S,akt){
+  V=fenster(S);var X0=V.X0,X1=V.X1,Y0=V.Y0,Y1=V.Y1;
   G.fillStyle="#fff";G.fillRect(0,0,W,H);G.strokeStyle="#e3ebf2";G.lineWidth=1.5;G.beginPath();
   for(var i=Math.ceil(X0);i<=X1;i++){G.moveTo(px(i),0);G.lineTo(px(i),H)}for(var j=Math.ceil(Y0);j<=Y1;j++){G.moveTo(0,py(j));G.lineTo(W,py(j))}G.stroke();
   G.strokeStyle="#18324a";G.lineWidth=2.5;G.beginPath();G.moveTo(0,py(0));G.lineTo(W,py(0));G.moveTo(px(0),0);G.lineTo(px(0),H);G.stroke();
-  G.font="21px system-ui,sans-serif";G.fillStyle="#7a8ea1";G.textAlign="center";G.textBaseline="top";
-  for(i=Math.ceil(X0);i<=X1;i++)if(i)G.fillText(zahl(i),px(i),py(0)+5);
-  G.textAlign="right";G.textBaseline="middle";for(j=Math.ceil(Y0);j<=Y1;j++)if(j)G.fillText(zahl(j),px(0)-7,py(j));
+  G.font="600 27px system-ui,sans-serif";G.fillStyle="#4a6378";G.textAlign="center";G.textBaseline="top";
+  for(i=Math.ceil(X0+.25);i<=X1-.25;i++)if(i)G.fillText(zahl(i),px(i),py(0)+5); // keine Zahl am Rand abgeschnitten
+  G.textAlign="right";G.textBaseline="middle";for(j=Math.ceil(Y0+.25);j<=Y1-.25;j++)if(j)G.fillText(zahl(j),px(0)-7,py(j));
   G.save();G.beginPath();for(var n=0;n<=500;n++){var x=X0+n/500*(X1-X0);n?G.lineTo(px(x),py(fw(S,x))):G.moveTo(px(x),py(fw(S,x)))}
-  G.strokeStyle="#5d7790";G.lineWidth=4;G.stroke();G.restore();
+  G.strokeStyle="#18324a";G.lineWidth=5;G.stroke();G.restore();
   // Linien vom Scheitel zu den Achsen, nur wenn S nicht auf der Achse liegt; die gerade gefragte dicker
   G.setLineDash([10,8]);
   if(S[1]!==0){G.strokeStyle=FB.x;G.lineWidth=(akt==="x"||akt==="d")?7:3.5;G.beginPath();G.moveTo(px(S[0]),py(S[1]));G.lineTo(px(S[0]),py(0));G.stroke()}
   if(S[0]!==0){G.strokeStyle=FB.y;G.lineWidth=(akt==="y"||akt==="e")?7:3.5;G.beginPath();G.moveTo(px(S[0]),py(S[1]));G.lineTo(px(0),py(S[1]));G.stroke()}
-  G.setLineDash([]);G.beginPath();G.arc(px(S[0]),py(S[1]),30,0,7);G.fillStyle="rgba(240,162,2,.32)";G.fill(); // Hof um den Scheitel (W117)
-  G.beginPath();G.arc(px(S[0]),py(S[1]),14,0,7);G.fillStyle="#18324a";G.fill();G.lineWidth=4;G.strokeStyle="#fff";G.stroke();
+  G.setLineDash([]);G.beginPath();G.arc(px(S[0]),py(S[1]),12,0,7);G.fillStyle="#18324a";G.fill();G.lineWidth=4;G.strokeStyle="#fff";G.stroke();
 }
 var st=1,n=0,letzte=[],abschluss=false,a=null,F=[],fi=0,ein={},versuch=1,ganz=true,geloest=false,ende=false,wertet=null,ringT=null,ruheT=null,gT=null,richtig=0,gez=0,durch=false;
 var AUFTRAG={1:"Lies den Scheitelpunkt ab.",2:"Bestimme die Scheitelpunktform."};
@@ -284,14 +295,10 @@ function naechste(){
   else if(geschafft(st,letzte))abschluss=true;
   neueAufgabe();
 }
-function weiter(){ // „weiter“: zur nächsten Stufe; nach Stufe 2 Ende (Stufe 3 folgt)
-  if(ende)return;stopRing();clearTimeout(gT);
-  if(st===1){st=2;n=0;letzte=[];abschluss=false;neueAufgabe()}else schluss();
-}
-function schluss(){ende=true;stopRing();clearTimeout(gT);["feld","rech","tasten","auftrag"].forEach(function(k){$(k).style.display="none"});$("unter").innerHTML="";$("weiter").hidden=true;$("auf").hidden=true;$("punkte").style.visibility="hidden";
-  $("ende").style.display="flex";$("ergebnis").innerHTML=(durch?"Stufe 1 und 2 geschafft.<br>":"")+"<b>"+richtig+" von "+gez+"</b> beim ersten Versuch richtig."}
+function schluss(){ende=true;stopRing();clearTimeout(gT);["feld","rech","tasten","auftrag"].forEach(function(k){$(k).style.display="none"});$("unter").innerHTML="";$("auf").hidden=true;$("punkte").style.visibility="hidden";
+  $("ende").style.display="flex";$("ergebnis").innerHTML=durch?'<div class="gross">✓</div><h2>Fertig</h2>':'<h2>Beendet</h2>'} // W117 #407: ohne Kommentar
 function start(){st=/^#2/.test(location.hash)?2:1;n=0;letzte=[];abschluss=false;a=null;richtig=0;gez=0;durch=false;ende=false;
-  ["feld","rech","tasten","auftrag"].forEach(function(k){$(k).style.display=""});$("weiter").hidden=false;$("auf").hidden=false;$("punkte").style.visibility="";$("ende").style.display="none";neueAufgabe()}
+  ["feld","rech","tasten","auftrag"].forEach(function(k){$(k).style.display=""});$("auf").hidden=false;$("punkte").style.visibility="";$("ende").style.display="none";neueAufgabe()}
 // Tasten: zwei Reihen; eine Ziffer füllt das Feld und springt ins nächste leere; → wertet sofort, nach Stufe 2 geht es damit weiter
 var T=$("tasten");["1","2","3","4","5","6","7","8","9","0","−","⌫","→"].forEach(function(t){
   var b=document.createElement("button");b.type="button";b.textContent=t;b.dataset.t=t;
@@ -306,7 +313,6 @@ T.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b|
     var leer=F.filter(function(g){return !ein[g]||ein[g]==="-"});if(leer.length){fi=F.indexOf(leer[0]);markiere()}}
   if(voll())ring();
 });
-$("weiter").addEventListener("click",weiter);
 $("auf").addEventListener("click",schluss);
 $("nochmal").addEventListener("click",start);
 
