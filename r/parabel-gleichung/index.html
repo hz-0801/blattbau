@@ -9,8 +9,10 @@
      Schreibweise Register 18.11.9: a(x − d)² + e, S(d | e).
      Eingabe als Paar (Lehrer 29.11. W116, #372/#377): nach einer Ziffer springt die App ins zweite Feld, ohne Urteil;
      erst wenn beide Felder gefüllt sind, läuft der Ring (Register 22.11.1) und das Paar wird als Ganzes gewertet – ein
-     Blitz, ein Haken. Falsch: zweiter Versuch, nur die falschen Felder leer; in Stufe 2 zeigen Pfeile, wohin die
-     Koordinaten von S gehören. Wieder falsch oder „Lösung zeigen“: Gegenüberstellung (Register 22.11.2).
+     Blitz, ein Haken; der Ring läuft um beide Felder. Stufe 1 falsch: zweiter Versuch, nur die falschen Felder leer; wieder
+     falsch oder „Lösung zeigen“: Gegenüberstellung (Register 22.11.2). Stufe 2 falsch: die App führt langsam vor – Pfeil von
+     der x-Koordinate von S in die Lücke d, Zahl blinkt ein, dann Pfeil von y nach e, nie zwei Pfeile zugleich – und zeigt
+     die Vereinfachung (Lehrer 29.11. W116, ersetzt dort den zweiten Versuch).
      Stufe 2: nach dem Werten Vereinfachung in Schritten, in einer Flucht (#373/#374, #381); ist nichts zu vereinfachen,
      geht es nach 1,5 s selbst weiter, sonst mit →. Stufe 1 schaltet selbst weiter. „weiter“ oben springt zur nächsten Stufe (#370).
      Ablauf: Die App wählt die Aufgaben (rechts oben → mit Vorzeichen → auf einer Achse → beide negativ → gemischt); eine
@@ -33,7 +35,7 @@ main{width:100%;max-width:460px;height:100%;display:flex;flex-direction:column;p
 canvas{display:block;width:100%;height:auto;max-height:34vh;object-fit:contain;border-radius:12px}
 .rech{position:relative;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.55rem}
 svg.pf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.srow{text-align:center;padding:6px 0 14px;white-space:nowrap}
+.srow{text-align:center;padding:6px 0 4px;white-space:nowrap}
 .srow b{font-weight:700;position:relative;display:inline-block}
 .srow b .bu{position:absolute;left:50%;top:100%;transform:translateX(-50%);font:italic .8rem "Cambria Math","Times New Roman",serif;color:#8a9bab;font-weight:400}
 .gl{display:grid;grid-template-columns:repeat(16,auto);justify-content:center;column-gap:0;row-gap:8px;padding:30px 0 4px;white-space:nowrap;align-items:center}
@@ -41,6 +43,7 @@ svg.pf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;over
 .gl .kl.zu{visibility:hidden;width:0;overflow:hidden}
 .box{display:inline-block;min-width:2.2rem;height:2.15rem;line-height:1.95rem;border:2.5px solid currentColor;border-radius:8px;text-align:center;font-weight:700;vertical-align:middle;margin:0 2px;padding:0 4px;position:relative;font-family:system-ui,sans-serif;font-size:1.25rem;cursor:pointer}
 .box .dein{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-size:.85rem;color:#d23b3b;text-decoration:line-through;white-space:nowrap}
+.gl .box .dein{left:auto;right:-16px;bottom:auto;top:-15px;transform:none}
 .cd{color:#1f6fb2}.ce{color:#2a7d4f}
 .akt{box-shadow:0 0 0 4px rgba(24,50,74,.12)}
 @media (prefers-reduced-motion:no-preference){.akt{animation:puls 1.1s ease-in-out infinite}
@@ -48,6 +51,7 @@ svg.pf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;over
  .neu{animation:auf .5s ease-out both}@keyframes auf{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
  .tasten button.dran{animation:puls 1.1s ease-in-out infinite}}
 .box.ring{background:conic-gradient(rgba(42,157,106,.25) var(--p,0%),transparent 0)}
+@keyframes blink{0%,100%{background:transparent}50%{background:rgba(42,157,106,.35)}}.box.blink{animation:blink .45s 3}
 .weg{color:#b3c0cc;transition:color .4s}
 .hd{color:#1f6fb2;font-weight:700}.he{color:#2a7d4f;font-weight:700}
 .erg{font-weight:700}
@@ -143,7 +147,7 @@ function neueAufgabe(){
   stopRing();clearTimeout(gT);$("unter").innerHTML="";$("pf").innerHTML="";tasteDran(false);punkte();$("auftrag").textContent=AUFTRAG[st];
   var z=$("zeilen");
   if(st===1)z.innerHTML='<div class="srow" style="padding-top:14px"><i>S</i>( '+box("x")+' | '+box("y")+' )</div>';
-  else z.innerHTML='<div class="srow"><i>S</i>( <b class="cd" id="sd">'+zahl(a.S[0])+'<span class="bu">d</span></b> | <b class="ce" id="se">'+zahl(a.S[1])+'<span class="bu">e</span></b> )</div>'+
+  else z.innerHTML='<div class="srow"><i>S</i>( <b class="cd" id="sd">'+zahl(a.S[0])+'</b> | <b class="ce" id="se">'+zahl(a.S[1])+'</b> )</div>'+
     '<div class="gl" id="gl">'+zeile(["<i>f</i>(<i>x</i>)","=","1","·","(","<i>x</i>","−","(",box("d"),")",")","²","+","(",box("e"),")"],true)+'</div>';
   F.forEach(function(f){$("box-"+f).addEventListener("click",function(){if(!geloest&&!ende){fi=F.indexOf(f);markiere()}})});
   zeichne(a.S,null);markiere();
@@ -154,37 +158,49 @@ function setBox(f,txt){
   if(st===2){var neg=txt.charAt(0)==="−",k=f==="d"?[7,9]:[13,15];k.forEach(function(m){$("g"+m).classList.toggle("zu",!neg)})}
 }
 function voll(){return F.every(function(f){return ein[f]&&ein[f]!=="-"})}
-function pfeile(){ // Stufe 2 nach falsch: Pfeile von den Koordinaten von S in die Lücken
+function pfeile(nur){ // Stufe 2: Pfeil von der Koordinate von S in ihre Lücke – immer nur einer zugleich
   var svg=$("pf"),h="";if(st!==2)return;var r=$("rech").getBoundingClientRect();
-  [["sd","d"],["se","e"]].forEach(function(p){var q=$(p[0]),b=$("box-"+p[1]);if(!q||!b)return;var qr=q.getBoundingClientRect(),br=b.getBoundingClientRect(),c=FB[p[1]];
-    var x1=qr.left+qr.width/2-r.left,y1=qr.bottom-r.top+14,x2=br.left+br.width/2-r.left,y2=br.top-r.top-3;
+  [["sd","d"],["se","e"]].filter(function(p){return p[1]===nur}).forEach(function(p){var q=$(p[0]),b=$("box-"+p[1]);if(!q||!b)return;var qr=q.getBoundingClientRect(),br=b.getBoundingClientRect(),c=FB[p[1]];
+    var x1=qr.left+qr.width/2-r.left,y1=qr.bottom-r.top+2,x2=br.left+br.width/2-r.left,y2=br.top-r.top-3;
     h+='<path d="M'+x1+','+y1+' C'+x1+','+(y1+(y2-y1)*.7)+' '+x2+','+(y1+(y2-y1)*.3)+' '+x2+','+(y2-8)+'" fill="none" stroke="'+c+'" stroke-width="2.5"/>'+
       '<path d="M'+x2+','+(y2+1)+' l-6,-10 l12,0 z" fill="'+c+'"/>'});
   svg.innerHTML=h;
 }
 function stopRing(){clearTimeout(ringT);clearTimeout(ruheT);cancelAnimationFrame(wertet);document.querySelectorAll(".box.ring").forEach(function(b){b.classList.remove("ring");b.style.removeProperty("--p")})}
 function ring(){ // Register 22.11.1: erst wenn beide Felder gefüllt sind, Ring 1,5 s, dann wird das Paar gewertet
-  var b=$("box-"+F[F.length-1]),t0=performance.now();b.classList.add("ring");
-  (function lauf(t){var p=Math.min(1,(t-t0)/1500);b.style.setProperty("--p",(p*100)+"%");if(p<1)wertet=requestAnimationFrame(lauf);else{stopRing();werte()}})(t0);
+  var B=F.map(function(f){return $("box-"+f)}),t0=performance.now();B.forEach(function(b){b.classList.add("ring")}); // Ring um beide Felder (Lehrer 29.11.)
+  (function lauf(t){var p=Math.min(1,(t-t0)/1500);B.forEach(function(b){b.style.setProperty("--p",(p*100)+"%")});if(p<1)wertet=requestAnimationFrame(lauf);else{stopRing();werte()}})(t0);
 }
 function werte(){
   stopRing();var falsch=F.filter(function(f){return Number(ein[f])!==a.soll[f]});
   Signal.blitz(!falsch.length);
   if(!falsch.length){F.forEach(function(f){$("box-"+f).style.color="#16a34a"});return fertig()}
   ganz=false;
+  if(st===2)return vorfuehren(falsch);
   if(versuch===1){ // zweiter Versuch: nur die falschen Felder leer; Stufe 2: Pfeile zeigen, wohin die Koordinaten gehören
     versuch=2;falsch.forEach(function(f){ein[f]="";setBox(f,"")});fi=F.indexOf(falsch[0]);markiere();
-    if(st===2)requestAnimationFrame(pfeile);
     var u=$("unter");u.innerHTML="";Signal.knopf(u,"",gegen);return;
   }
   gegen();
+}
+function vorfuehren(falsch){ // Stufe 2 nach falsch (Lehrer 29.11. W116): langsam zeigen – Pfeil von x nach d, Zahl blinkt ein;
+  // danach Pfeil von y nach e; nie zwei Pfeile zugleich; dann die Vereinfachung
+  stopRing();geloest=true;markiere();$("unter").innerHTML="";var k=0;
+  function schritt(){
+    if(k>=F.length){$("pf").innerHTML="";return fertig()}
+    var f=F[k],b=$("box-"+f),dein=ein[f];pfeile(f);
+    gT=setTimeout(function(){setBox(f,zahl(a.soll[f]));b.style.color="#16a34a";
+      if(falsch.indexOf(f)>=0&&dein&&dein!=="-")b.insertAdjacentHTML("afterbegin",'<span class="dein">'+zahl(dein)+'</span>');
+      b.classList.remove("blink");void b.offsetWidth;b.classList.add("blink");
+      gT=setTimeout(function(){$("pf").innerHTML="";k++;gT=setTimeout(schritt,400)},1800)},700);
+  }
+  schritt();
 }
 function gegen(){ // Gegenüberstellung: deine Zahl rot durchgestrichen über der richtigen grün; nach 3 s weiter
   stopRing();ganz=false;$("unter").innerHTML="";
   F.forEach(function(f){var dein=ein[f],b=$("box-"+f);setBox(f,zahl(a.soll[f]));b.style.color="#16a34a";
     if(dein&&dein!=="-"&&Number(dein)!==a.soll[f])b.insertAdjacentHTML("afterbegin",'<span class="dein">'+zahl(dein)+'</span>')});
-  if(st===2)requestAnimationFrame(pfeile);
-  geloest=true;markiere();gT=setTimeout(fertig,st===1?3000:900);
+  geloest=true;markiere();gT=setTimeout(fertig,3000);
 }
 // Vereinfachung in Schritten (Lehrer 29.11. W116, „Ja“ auf den Rat): eine Zeile je Umformung, Zeichen unter Zeichen;
 // Zeile A: „1 ·“ fällt weg, Vorzeichen auflösen (− (−2) → + 2, + (−3) → − 3), „+ 0“ fällt weg; bei d = 0 Zeile B x − 0 → x,
@@ -262,7 +278,7 @@ T.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b|
 $("weiter").addEventListener("click",weiter);
 $("auf").addEventListener("click",schluss);
 $("nochmal").addEventListener("click",start);
-window.addEventListener("resize",function(){if(!ende&&versuch===2&&st===2)pfeile()});
+
 start();
 })();
 </script>
