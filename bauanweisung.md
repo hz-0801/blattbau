@@ -29,6 +29,9 @@ nachbestellen geht (allgemein.md 2.1). Gelobte Blätter sind Anschauung, nicht V
   Skizze dabei (21.11.13). Sonst eine Skizze nur, wo sie den Weg öffnet.
 - Eine Formel mit Namen steht abgesetzt vor der ersten Aufgabe, die sie braucht (12.11.1); Formel und Figur beieinander, wo
   es passt; die Anordnung ist frei, kein Pflichtkasten (24.11.4).
+- Jede gezeigte Rechnung steht als Tafelbild: untereinander, jede Umformung sichtbar (Auftragsstrich), nie im Fließtext – im
+  Beispiel, in der Lösung und in Aufgaben mit fremder Rechnung (Fehler finden). Kopfrechnen bleibt in einer Zeile (29.11.7,
+  auf Probe).
 
 ## Kopf und Rand (machen die Werkzeuge)
 Titel nur das Thema; Initialen oben links, QR mit L oben rechts, Kennung unten rechts (21.11.12); wo eine Gebietsdatei
