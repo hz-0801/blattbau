@@ -39,5 +39,12 @@ Titel nur das Thema; Initialen oben links, QR mit L oben rechts, Kennung unten r
 steht, darüber zwei kleine Zeilen mit Gebiet und Blöcken (23.11.1, auf Probe); höchstens ein A-Code für eine Web-App an der
 Stelle, zu der er passt (22.11.12); Ergebnisse kopfüber unten, nicht bei Test und Check (22.11.10).
 
-## Länge
-Keine feste Seitenzahl. Prüfwert: Wird ein Stück länger als zwei Seiten, sind es fast immer zwei Stücke (17.11.11).
+## Seiten und Länge
+- Seite 1 ist der Einstieg und lässt sich abtrennen: Neu hier, Idee mit Skizze; darf halb leer bleiben. Ab Seite 2 wird
+  gearbeitet: Vorlauf, So gehst du vor, Beispiel, Aufgaben. Ab Seite 2 funktioniert das Stück auch ohne Seite 1
+  (Wiedereinstieg). Passt der Einstieg nicht auf Seite 1, wird zuerst die Idee gekürzt (29.11.11, auf Probe).
+- Länge: 2 Seiten sind schön, 3 sind in Ordnung. Wird es länger, wandert, was über den Kern hinausgeht, hinter den
+  Lösungs-QR; auf dem Blatt steht an der Stelle ein Hinweis. Kern = was jeder können muss (etwa für eine 4), Marke `kern`
+  je Teilaufgabe; Kern wird nie ausgelagert (29.11.11).
+- Ein Verfahren aus einem früheren Gebiet wird dort gebaut; ein späterer Block verweist im Vorlauf darauf und baut nur
+  das Neue (29.11.12). Beispiel: Tangentengleichung verweist auf Geradengleichung bestimmen (lineare Funktionen, Einheit 4).
