@@ -31,8 +31,9 @@ canvas{display:block;width:100%;height:auto;border-radius:12px}
 svg.pf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .srow{text-align:center;padding:6px 0 2px;white-space:nowrap}
 .srow b{font-weight:700}
-.gl{display:grid;grid-template-columns:repeat(6,auto);justify-content:center;column-gap:.3em;row-gap:18px;padding:26px 0 4px;white-space:nowrap;align-items:center}
-.gl>span{text-align:center}.gl>span:first-child{text-align:right}
+.gl{display:grid;grid-template-columns:repeat(16,auto);justify-content:center;column-gap:0;row-gap:18px;padding:26px 0 4px;white-space:nowrap;align-items:center}
+.gl>span{text-align:center}.gl>span:first-child{text-align:right}.gl .op{padding:0 .22em}.gl .hoch{align-self:start;font-size:.75em;padding-top:.05em}
+.gl .kopf{color:#8a9bab;font-size:.9em}.gl .kopf i.an{font-weight:700}.gl .kl{display:inline}.gl .kl.zu{visibility:hidden;width:0;overflow:hidden}
 .box{display:inline-block;min-width:2.2rem;height:2.15rem;line-height:1.95rem;border:2.5px solid currentColor;border-radius:8px;text-align:center;font-weight:700;vertical-align:middle;margin:0 2px;padding:0 4px;position:relative;font-family:system-ui,sans-serif;font-size:1.25rem}
 .box .dein{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-size:.85rem;color:#d23b3b;text-decoration:line-through;white-space:nowrap}
 .box .bu{position:absolute;left:50%;top:100%;transform:translateX(-50%);font:italic .85rem "Cambria Math","Times New Roman",serif;color:#8a9bab;margin-top:1px}
@@ -45,7 +46,7 @@ svg.pf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;over
  .neu{animation:auf .5s ease-out both}@keyframes auf{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}}
 .box.ring{background:conic-gradient(rgba(42,157,106,.25) var(--p,0%),transparent 0)}
 .weg{color:#b3c0cc;transition:color .4s}
-.hd{background:rgba(31,111,178,.14);border-radius:6px;padding:0 3px}.he{background:rgba(42,125,79,.15);border-radius:6px;padding:0 3px}
+.hd{color:#1f6fb2;font-weight:700}.he{color:#2a7d4f;font-weight:700}
 .erg{font-weight:700}
 .unter{text-align:center;min-height:1.4rem;font-size:.95rem}
 .tasten{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:auto}
@@ -126,8 +127,8 @@ var st=1,n=0,letzte=[],abschluss=false,a=null,F=[],fi=0,ein="",versuch=1,ganz=tr
 function punkte(){var k=0;for(var j=letzte.length-1;j>=0&&letzte[j].ok&&k<3;j--)k++;
   [].forEach.call($("punkte").children,function(el,m){el.classList.toggle("an",m<k)})}
 function neueAufgabe(){
-  var vor=a?a.S:null,ar=abschluss?"null":art(st,n,Math.random);
-  a={st:st,art:ar,S:scheitel(ar,Math.random,vor)};a.soll={x:a.S[0],y:a.S[1],d:a.S[0],e:a.S[1]};
+  var vor=a?a.S:null,ar=abschluss?"null":art(st,n,Math.random),fest=!a&&/^#2\/(-?\d)\/(-?\d)$/.exec(location.hash);
+  a={st:st,art:ar,S:fest?[+fest[1],+fest[2]]:scheitel(ar,Math.random,vor)};a.soll={x:a.S[0],y:a.S[1],d:a.S[0],e:a.S[1]};
   F=st===1?["x","y"]:["d","e"];fi=0;ganz=true;geloest=false;aufbau();feld();
 }
 function box(f){return '<span class="box" id="box-'+f+'" style="color:'+FB[f]+'"></span>'}
@@ -137,14 +138,18 @@ function aufbau(){
   if(st===1){z.innerHTML='<div class="gl" style="grid-template-columns:auto"><span style="text-align:center"><i>S</i>( '+box("x")+' | '+box("y")+' )</span></div>';}
   else{
     z.innerHTML='<div class="srow"><i>S</i>( <b class="cd" id="sd">'+zahl(a.S[0])+'</b> | <b class="ce" id="se">'+zahl(a.S[1])+'</b> )</div>'+
-      '<div class="gl" id="gl"><span><i>f</i>(<i>x</i>)</span><span>=</span><span class="eins" id="ea">1<span class="bu">a</span></span><span id="ep">·</span>'+
-      '<span id="td">(<i>x</i> − <span class="kl" id="kd1">(</span>'+box("d")+'<span class="kl" id="kd2">)</span>)²</span>'+
-      '<span id="te">+ <span class="kl" id="ke1">(</span>'+box("e")+'<span class="kl" id="ke2">)</span></span></div>';
+      '<div class="gl" id="gl">'+zeile(KOPF,false,"kopf")+zeile(["<i>f</i>(<i>x</i>)","=","1","·","(","<i>x</i>","−","(",box("d"),")",")","²","+","(",box("e"),")"],true)+'</div>';
   }
 }
+// Stufe 2 in einer Flucht: 16 Spalten – f(x) = a · ( x − (d) ) ² + (e); die Vereinfachung nutzt dieselben Spalten,
+// Klammer unter Klammer, x unter x, Quadrat unter Quadrat, Zahl unter Lücke
+var KL=[7,9,13,15],OP=[1,3,6,12];
+var KOPF=["<i>f</i>(<i>x</i>)","=","<i>a</i>","·","(","<i>x</i>","−","",'<i id="kd">d</i>',"",")","²","+","",'<i id="ke">e</i>',""];
+function zeile(t,oben,kl){return t.map(function(x,m){var c=kl?[kl]:[];if(OP.indexOf(m)>=0)c.push("op");if(m===11)c.push("hoch");if(oben&&KL.indexOf(m)>=0)c.push("kl","zu");
+  return '<span'+(oben?' id="g'+m+'"':'')+(c.length?' class="'+c.join(" ")+'"':'')+'>'+x+'</span>'}).join("")}
 function setBox(f,txt){ // Inhalt einer Lücke; in Stufe 2 Klammern um negative Zahlen, Buchstabe d/e grau darunter
-  var b=$("box-"+f);if(!b)return;b.innerHTML=txt+(st===2?'<span class="bu">'+f+'</span>':"");
-  if(st===2){var neg=txt.charAt(0)==="−";$("k"+f+"1").classList.toggle("an",neg);$("k"+f+"2").classList.toggle("an",neg)}
+  var b=$("box-"+f);if(!b)return;b.innerHTML=txt;
+  if(st===2){var neg=txt.charAt(0)==="−",k=f==="d"?[7,9]:[13,15];k.forEach(function(m){$("g"+m).classList.toggle("zu",!neg)})}
 }
 function feld(){
   document.querySelectorAll(".akt").forEach(function(e){e.classList.remove("akt")});
@@ -154,7 +159,8 @@ function feld(){
   $("box-"+f).classList.add("akt");$("unter").innerHTML="";requestAnimationFrame(pfeil);
 }
 function pfeil(){ // Stufe 2: Pfeil von der Zahl im Scheitel in die gesuchte Lücke
-  var svg=$("pf");svg.innerHTML="";if(st!==2||fi>=F.length||geloest)return;var f=F[fi],q=$(f==="d"?"sd":"se"),b=$("box-"+f);if(!q||!b)return;
+  var svg=$("pf");svg.innerHTML="";if(st!==2||fi>=F.length||geloest)return;var f=F[fi],q=$(f==="d"?"sd":"se"),b=$("k"+f);if(!q||!b)return;
+  ["kd","ke"].forEach(function(k){var el=$(k);if(el){el.classList.toggle("an",k==="k"+f);el.style.color=k==="k"+f?FB[f]:""}});
   var r=$("rech").getBoundingClientRect(),qr=q.getBoundingClientRect(),br=b.getBoundingClientRect(),c=FB[f];
   var x1=qr.left+qr.width/2-r.left,y1=qr.bottom-r.top+1,x2=br.left+br.width/2-r.left,y2=br.top-r.top-3;
   svg.innerHTML='<path d="M'+x1+','+y1+' C'+x1+','+(y1+(y2-y1)*.7)+' '+x2+','+(y1+(y2-y1)*.3)+' '+x2+','+(y2-8)+'" fill="none" stroke="'+c+'" stroke-width="2.5"/>'+
@@ -185,17 +191,20 @@ function gegen(v){ // Gegenüberstellung: deine Zahl rot durchgestrichen über d
   gT=setTimeout(weiter,3000);gTip=function(ev){if(ev.target.closest("#tasten")||ev.target.closest(".top"))return;weiter()};
   setTimeout(function(){if(gTip)document.addEventListener("click",gTip,true)},50);
 }
-function vereinfache(){ // Stufe 2: zweite Zeile, steht bis „weiter“; was sich ändert, ist in beiden Zeilen gleich unterlegt
-  var d=a.S[0],e=a.S[1];
-  $("ea").classList.add("weg");$("ep").classList.add("weg");
-  if(d<=0)$("td").classList.add("hd");if(e<=0)$("te").classList.add(e===0?"weg":"he");
-  var td=d===0?"<i>x</i>²":"(<i>x</i> "+(d>0?"− ":"+ ")+Math.abs(d)+")²",te=e?" "+(e>0?"+ ":"− ")+Math.abs(e):"";
-  // in einer Flucht: jeder Teil steht unter dem Teil, aus dem er entsteht; „1 ·“ fällt weg
-  $("gl").insertAdjacentHTML("beforeend",'<span></span><span class="neu erg">=</span><span></span><span></span>'+
-    '<span class="neu erg"><span'+(d<=0?' class="hd"':'')+'>'+td+'</span></span><span class="neu erg">'+(te?'<span'+(e<0?' class="he"':'')+'>'+te+'</span>':'')+'</span>');
+function vereinfache(){ // Stufe 2: zweite Zeile in denselben Spalten, steht bis →; was sich ändert, ist oben und unten gleich unterlegt
+  var d=a.S[0],e=a.S[1],u=["","=","","","(","<i>x</i>","","","","",")","²","","","",""],H={};
+  [2,3].forEach(function(m){$("g"+m).classList.add("weg")});
+  if(d===0){u[4]="";u[10]="";[4,6,8,10].forEach(function(m){H[m]="weg"})}
+  else{u[6]=d>0?"−":"+";u[8]=String(Math.abs(d));if(d<0)[6,7,8,9].forEach(function(m){H[m]="hd"})}
+  if(e===0)[12,14].forEach(function(m){H[m]="weg"});
+  else{u[12]=e>0?"+":"−";u[14]=String(Math.abs(e));if(e<0)[12,13,14,15].forEach(function(m){H[m]="he"})}
+  Object.keys(H).forEach(function(m){$("g"+m).classList.add(H[m])});
+  $("gl").insertAdjacentHTML("beforeend",u.map(function(x,m){var c=["neu","erg"];if(OP.indexOf(m)>=0)c.push("op");if(m===11)c.push("hoch");
+    if(x&&H[m]&&H[m]!=="weg")c.push(H[m]);return '<span class="'+c.join(" ")+'">'+x+'</span>'}).join(""));
 }
 function fertig(){
   geloest=true;$("pf").innerHTML="";zeichne(a.S,null);
+  ["kd","ke"].forEach(function(k){var el=$(k);if(el){el.classList.remove("an");el.style.color=""}});
   if(!abschluss){letzte.push({ok:ganz,S:a.S});n++;gez++;if(ganz)richtig++}
   punkte();
   if(st===2)vereinfache();
@@ -214,7 +223,7 @@ function weiter(){ // „weiter“: zur nächsten Stufe; nach Stufe 2 Ende (Stuf
 }
 function schluss(){ende=true;["feld","rech","tasten"].forEach(function(k){$(k).style.display="none"});$("unter").innerHTML="";$("weiter").hidden=true;$("auf").hidden=true;$("punkte").style.visibility="hidden";
   $("ende").style.display="flex";$("ergebnis").innerHTML=(durch?"Stufe 1 und 2 geschafft.<br>":"")+"<b>"+richtig+" von "+gez+"</b> beim ersten Versuch richtig."}
-function start(){st=location.hash==="#2"?2:1;n=0;letzte=[];abschluss=false;a=null;richtig=0;gez=0;durch=false;ende=false;["feld","rech","tasten"].forEach(function(k){$(k).style.display=""});$("weiter").hidden=false;$("auf").hidden=false;$("punkte").style.visibility="";$("ende").style.display="none";neueAufgabe()}
+function start(){st=/^#2/.test(location.hash)?2:1;n=0;letzte=[];abschluss=false;a=null;richtig=0;gez=0;durch=false;ende=false;["feld","rech","tasten"].forEach(function(k){$(k).style.display=""});$("weiter").hidden=false;$("auf").hidden=false;$("punkte").style.visibility="";$("ende").style.display="none";neueAufgabe()}
 // Tasten: zwei Reihen; → hervorgehoben (wertet sofort, nach einer gelösten Aufgabe wie „weiter“)
 var T=$("tasten");["1","2","3","4","5","6","7","8","9","0","−","⌫","→"].forEach(function(t){
   var b=document.createElement("button");b.type="button";b.textContent=t;b.dataset.t=t;
