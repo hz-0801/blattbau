@@ -11,8 +11,8 @@
      erst wenn beide Felder gefüllt sind, läuft der Ring (Register 22.11.1) und das Paar wird als Ganzes gewertet – ein
      Blitz, ein Haken. Falsch: zweiter Versuch, nur die falschen Felder leer; in Stufe 2 zeigen Pfeile, wohin die
      Koordinaten von S gehören. Wieder falsch oder „Lösung zeigen“: Gegenüberstellung (Register 22.11.2).
-     Stufe 2: nach dem Werten steht die Vereinfachung in einer Flucht darunter (Zeichen unter Zeichen, #373/#374),
-     4 s, dann geht es selbst weiter (→ schneller; Lehrer 29.11. W116 „muss flüssiger werden“). Stufe 1 schaltet selbst weiter. „weiter“ oben springt zur nächsten Stufe (#370).
+     Stufe 2: nach dem Werten Vereinfachung in Schritten, in einer Flucht (#373/#374, #381); ist nichts zu vereinfachen,
+     geht es nach 1,5 s selbst weiter, sonst mit →. Stufe 1 schaltet selbst weiter. „weiter“ oben springt zur nächsten Stufe (#370).
      Ablauf: Die App wählt die Aufgaben (rechts oben → mit Vorzeichen → auf einer Achse → beide negativ → gemischt); eine
      Stufe ist geschafft nach 3 Aufgaben in Folge beim ersten Versuch richtig, darunter ein negativer Wert (Stufe 2: ein
      negatives d); danach zum Abschluss die Normalparabel S(0 | 0).
@@ -22,7 +22,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f7fb;color:#18324a}
 body{display:flex;justify-content:center}
-main{width:100%;max-width:460px;height:100%;display:flex;flex-direction:column;padding:10px 14px calc(12px + env(safe-area-inset-bottom));gap:8px}
+main{width:100%;max-width:460px;height:100%;display:flex;flex-direction:column;padding:8px 14px calc(10px + env(safe-area-inset-bottom));gap:6px}
 .top{display:flex;align-items:center;gap:10px;font-size:.9rem;color:#5b7389;min-height:36px}
 .punkte{display:flex;gap:7px;flex:1}.punkte i{width:13px;height:13px;border-radius:50%;border:2px solid #9fb4c7;transition:background .25s,border-color .25s}
 .punkte i.an{background:#2a9d6a;border-color:#2a9d6a}
@@ -30,13 +30,13 @@ main{width:100%;max-width:460px;height:100%;display:flex;flex-direction:column;p
 .top #weiter{border:1.5px solid #9fb4c7;border-radius:18px;text-decoration:none;padding:6px 14px;color:#18324a;background:#fff}
 .auftrag{text-align:center;font-size:1rem;font-weight:600;margin:-2px 0 0}
 .feld{background:#fff;border-radius:12px}
-canvas{display:block;width:100%;height:auto;border-radius:12px}
+canvas{display:block;width:100%;height:auto;max-height:34vh;object-fit:contain;border-radius:12px}
 .rech{position:relative;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.55rem}
 svg.pf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .srow{text-align:center;padding:6px 0 14px;white-space:nowrap}
 .srow b{font-weight:700;position:relative;display:inline-block}
 .srow b .bu{position:absolute;left:50%;top:100%;transform:translateX(-50%);font:italic .8rem "Cambria Math","Times New Roman",serif;color:#8a9bab;font-weight:400}
-.gl{display:grid;grid-template-columns:repeat(16,auto);justify-content:center;column-gap:0;row-gap:16px;padding:34px 0 4px;white-space:nowrap;align-items:center}
+.gl{display:grid;grid-template-columns:repeat(16,auto);justify-content:center;column-gap:0;row-gap:8px;padding:30px 0 4px;white-space:nowrap;align-items:center}
 .gl>span{text-align:center}.gl>span:first-child{text-align:right}.gl .op{padding:0 .22em}.gl .hoch{align-self:start;font-size:.75em;padding-top:.05em}
 .gl .kl.zu{visibility:hidden;width:0;overflow:hidden}
 .box{display:inline-block;min-width:2.2rem;height:2.15rem;line-height:1.95rem;border:2.5px solid currentColor;border-radius:8px;text-align:center;font-weight:700;vertical-align:middle;margin:0 2px;padding:0 4px;position:relative;font-family:system-ui,sans-serif;font-size:1.25rem;cursor:pointer}
@@ -53,7 +53,7 @@ svg.pf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;over
 .erg{font-weight:700}
 .unter{text-align:center;min-height:1.4rem;font-size:.95rem}
 .tasten{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:auto}
-.tasten button{height:48px;border:1.5px solid #c5d5e4;background:#fff;border-radius:10px;font:inherit;font-size:1.3rem;color:#18324a;padding:0}
+.tasten button{height:44px;border:1.5px solid #c5d5e4;background:#fff;border-radius:10px;font:inherit;font-size:1.3rem;color:#18324a;padding:0}
 .tasten button:active{background:#e6eef6}
 .tasten button[data-t="→"]{grid-column:span 2;background:#1f6fb2;border-color:#1f6fb2;color:#fff;font-weight:700}
 .tasten button[data-t="→"]:active{background:#185a91}
@@ -186,23 +186,50 @@ function gegen(){ // Gegenüberstellung: deine Zahl rot durchgestrichen über de
   if(st===2)requestAnimationFrame(pfeile);
   geloest=true;markiere();gT=setTimeout(fertig,st===1?3000:900);
 }
-function vereinfache(){ // Stufe 2: zweite Zeile in denselben Spalten, steht bis →; was sich ändert, ist oben und unten gleich gefärbt
-  var d=a.S[0],e=a.S[1],u=["","=","","","(","<i>x</i>","","","","",")","²","","","",""],H={};
-  [2,3].forEach(function(m){$("g"+m).classList.add("weg")});
-  if(d===0){u[4]="";u[10]="";[4,6,8,10].forEach(function(m){H[m]="weg"})}
-  else{u[6]=d>0?"−":"+";u[8]=String(Math.abs(d));if(d<0)[6,7,8,9].forEach(function(m){H[m]="hd"})}
-  if(e===0)[12,14].forEach(function(m){H[m]="weg"});
-  else{u[12]=e>0?"+":"−";u[14]=String(Math.abs(e));if(e<0)[12,13,14,15].forEach(function(m){H[m]="he"})}
-  Object.keys(H).forEach(function(m){$("g"+m).classList.add(H[m])});
-  $("gl").insertAdjacentHTML("beforeend",u.map(function(x,m){var c=["neu","erg"];if(OP.indexOf(m)>=0)c.push("op");if(m===11)c.push("hoch");
-    if(x&&H[m]&&H[m]!=="weg")c.push(H[m]);return '<span class="'+c.join(" ")+'">'+x+'</span>'}).join(""));
+// Vereinfachung in Schritten (Lehrer 29.11. W116, „Ja“ auf den Rat): eine Zeile je Umformung, Zeichen unter Zeichen;
+// Zeile A: „1 ·“ fällt weg, Vorzeichen auflösen (− (−2) → + 2, + (−3) → − 3), „+ 0“ fällt weg; bei d = 0 Zeile B x − 0 → x,
+// Zeile C (x)² → x². Was sich ändert, ist in beiden Zeilen gleich gefärbt. Nichts zu vereinfachen (d > 0, e > 0): Endform kurz,
+// dann selbst weiter; sonst erscheinen die Zeilen nacheinander und die App wartet auf →.
+function schritte(S){
+  var d=S[0],e=S[1],z=function(v){return v<0?"−"+Math.abs(v):String(v)};
+  var r0=["f(x)","=","1","·","(","x","−",d<0?"(":"",z(d),d<0?")":"",")","²","+",e<0?"(":"",z(e),e<0?")":""];
+  var A=r0.slice();A[0]="";A[2]=A[3]="";
+  if(d<0){A[6]="+";A[7]=A[9]="";A[8]=String(-d)}
+  if(e<0){A[12]="−";A[13]=A[15]="";A[14]=String(-e)}
+  if(e===0){A[12]=A[14]=""}
+  var R=[r0];
+  if(d!==0)R.push(A);
+  else{
+    var B=A.slice();B[6]=B[8]="";
+    if(e!==0&&e>0)R.push(B);else{R.push(A);R.push(B)}
+    var Cz=B.slice();Cz[4]=Cz[10]="";R.push(Cz);
+  }
+  return {zeilen:R,echt:d<=0||e<=0};
+}
+function zelle(x){return x==="f(x)"?"<i>f</i>(<i>x</i>)":x==="x"?"<i>x</i>":x}
+function vereinfache(fertigDann){
+  var W=schritte(a.S),R=W.zeilen,k=1,oben=null;
+  function farbe(m){return m<=3?"weg":m<=11?"hd":"he"}
+  function zeig(){
+    var alt=R[k-1],neu=R[k],spans=[];
+    for(var m=0;m<16;m++){
+      var el=k===1?$("g"+m):oben[m];if(!el)continue;
+      if(m>0&&alt[m]!==neu[m])el.classList.add(neu[m]?farbe(m):"weg");
+    }
+    var html=neu.map(function(x,m){var c=["neu","erg"];if(OP.indexOf(m)>=0)c.push("op");if(m===11)c.push("hoch");
+      if(m===1)x="=";else if(m>0&&x&&x!==alt[m])c.push(farbe(m));return '<span class="'+c.join(" ")+'">'+zelle(x)+'</span>'}).join("");
+    var gl=$("gl"),vor=gl.children.length;gl.insertAdjacentHTML("beforeend",html);
+    oben=[].slice.call(gl.children,vor);
+    k++;if(k<R.length)gT=setTimeout(zeig,1100);else fertigDann(W.echt);
+  }
+  gT=setTimeout(zeig,500);
 }
 function fertig(){
   clearTimeout(gT);geloest=true;markiere();zeichne(a.S,null);$("unter").innerHTML="";$("pf").innerHTML="";
   if(!abschluss){letzte.push({ok:ganz,S:a.S});n++;gez++;if(ganz)richtig++}
   punkte();
   if(st===1)setTimeout(function(){if(geloest&&!ende)naechste()},ganz?900:1500);
-  else{vereinfache();tasteDran(true);gT=setTimeout(function(){if(geloest&&!ende)naechste()},4000)} // Vereinfachung steht 4 s, → schneller
+  else vereinfache(function(echt){if(echt)tasteDran(true);else gT=setTimeout(function(){if(geloest&&!ende)naechste()},1500)});
 }
 function naechste(){
   if(ende)return;clearTimeout(gT);
