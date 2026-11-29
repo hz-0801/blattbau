@@ -24,7 +24,8 @@
      Höchstens 10 Aufgaben je Stufe (Lehrer 29.11. W117 #427); Ende „✓ Fertig“ nur, wenn in beiden Stufen alle Punkte grün
      wurden, sonst „Fertig“ ohne ✓; „Aufhören“ → „Beendet“.
      ⌫ leert das ganze Feld samt Vorzeichen; Tippen auf ein Feld wählt es, − dreht dort das Vorzeichen.
-     → mit leerem Feld überspringt (zeigt die Lösung, zählt als falsch). Nichts zu vereinfachen → keine zweite Zeile.
+     → ohne Eingabe: in Stufe 1 gleich zu Stufe 2 („kann ich“, #433), in Stufe 2 Lösung zeigen (zählt als falsch).
+     e ohne Klammer, das Kästchen trägt das Vorzeichen (#432). Nichts zu vereinfachen → keine zweite Zeile.
      (alt:) Stufe ist geschafft nach 3 Aufgaben in Folge beim ersten Versuch richtig, darunter ein negativer Wert (Stufe 2: ein
      negatives d); danach zum Abschluss die Normalparabel S(0 | 0).
      Werkstatt 117 (Lehrer 29.11., Diktat, befunde-M10 #394–413): Signal am Feld statt Blitz über den ganzen Bildschirm –
@@ -177,14 +178,16 @@ function neueAufgabe(){
   var z=$("zeilen");
   if(st===1)z.innerHTML='<div class="srow" style="padding-top:14px"><i>S</i>( '+box("x")+' | '+box("y")+' )</div>';
   else z.innerHTML='<div class="srow geg"><span style="font:600 1rem system-ui,sans-serif;color:#5b7389">Gegeben:</span> <i>S</i>( <b class="cd" id="sd">'+zahl(a.S[0])+'</b> | <b class="ce" id="se">'+zahl(a.S[1])+'</b> )</div>'+
-    '<div class="gl" id="gl">'+zeile(["<i>f</i>(<i>x</i>)","=","1","·","(","<i>x</i>","−","(",box("d"),")",")","²","+","(",box("e"),")"],true)+'</div>';
+    '<div class="gl" id="gl">'+zeile(["<i>f</i>(<i>x</i>)","=","1","·","(","<i>x</i>","−","(",box("d"),")",")","²","","",box("e"),""],true)+'</div>';
   F.forEach(function(f){$("box-"+f).addEventListener("click",function(){if(!geloest&&!ende){fi=F.indexOf(f);markiere()}})});
   zeichne(a.S,null);markiere();
 }
 function markiere(){document.querySelectorAll(".box").forEach(function(b){b.classList.toggle("akt",!geloest&&b.dataset.f===F[fi])})}
 function setBox(f,txt){
   var b=$("box-"+f);if(!b)return;b.textContent=txt;
-  if(st===2){var neg=txt.charAt(0)==="−",k=f==="d"?[7,9]:[13,15];k.forEach(function(m){$("g"+m).classList.toggle("zu",!neg)})}
+  if(st===2&&f==="d"){var neg=txt.charAt(0)==="−";[7,9].forEach(function(m){$("g"+m).classList.toggle("zu",!neg)})}
+  // e ohne Klammer, das Kästchen trägt das Vorzeichen (Lehrer 29.11. W117 #432): „2“ → „+2“, „−2“ bleibt
+  if(st===2&&f==="e"&&txt&&txt.charAt(0)!=="−"&&txt.charAt(0)!=="+")b.textContent="+"+txt;
 }
 function voll(){return F.every(function(f){return ein[f]&&ein[f]!=="-"})}
 function pfeile(nur){ // Stufe 2: Pfeil von der Koordinate von S in ihre Lücke – immer nur einer zugleich
@@ -244,8 +247,10 @@ function vorfuehren(falsch){ // Stufe 2 nach falsch (Lehrer 29.11. W116): langsa
   }
   schritt();
 }
-function ueberspringen(){ // W117 #413: → ohne volle Eingabe = überspringen; Lösung zeigen, zählt als falsch
-  stopRing();ganz=false;if(st===2)return vorfuehren(F.filter(function(f){return Number(ein[f])!==a.soll[f]||!ein[f]||ein[f]==="-"}));gegen()}
+function ueberspringen(){ // W117 #413/#433: → ohne volle Eingabe – Stufe 1: „kann ich“, gleich zu Stufe 2 (zählt nicht
+  // gegen das ✓); Stufe 2: Lösung zeigen, zählt als falsch
+  stopRing();if(st===1&&!ein.x&&!ein.y){clearTimeout(gT);okSt[1]=true;st=2;stufe();return neueAufgabe()}
+  ganz=false;if(st===2)return vorfuehren(F.filter(function(f){return Number(ein[f])!==a.soll[f]||!ein[f]||ein[f]==="-"}));gegen()}
 function gegen(){ // Gegenüberstellung: deine Zahl rot durchgestrichen über der richtigen grün; nach 3 s weiter
   stopRing();ganz=false;$("unter").innerHTML="";
   zeichne(a.S,null,F.filter(function(f){return Number(ein[f])!==a.soll[f]||!ein[f]}));
@@ -259,11 +264,11 @@ function gegen(){ // Gegenüberstellung: deine Zahl rot durchgestrichen über de
 // dann selbst weiter; sonst erscheinen die Zeilen nacheinander und die App wartet auf →.
 function schritte(S){
   var d=S[0],e=S[1],z=function(v){return v<0?"−"+Math.abs(v):String(v)};
-  var r0=["f(x)","=","1","·","(","x","−",d<0?"(":"",z(d),d<0?")":"",")","²","+",e<0?"(":"",z(e),e<0?")":""];
+  var ez=(e<0?"− ":"+ ")+Math.abs(e); // e ohne Klammer, Vorzeichen wie in S (W117 #432)
+  var r0=["f(x)","=","1","·","(","x","−",d<0?"(":"",z(d),d<0?")":"",")","²","","",ez,""];
   var A=r0.slice();A[0]="";A[2]=A[3]="";
   if(d<0){A[6]="+";A[7]=A[9]="";A[8]=String(-d)}
-  if(e<0){A[12]="−";A[13]=A[15]="";A[14]=String(-e)}
-  if(e===0){A[12]=A[14]=""}
+  if(e===0)A[14]="";
   var R=[r0];
   if(d!==0)R.push(A);
   else{
@@ -271,7 +276,7 @@ function schritte(S){
     if(e!==0&&e>0)R.push(B);else{R.push(A);R.push(B)}
     var Cz=B.slice();Cz[4]=Cz[10]="";R.push(Cz);
   }
-  return {zeilen:R,echt:d<=0||e<=0};
+  return {zeilen:R,echt:d<=0||e===0};
 }
 function zelle(x){return x==="f(x)"?"<i>f</i>(<i>x</i>)":x==="x"?"<i>x</i>":x}
 function vereinfache(fertigDann){
