@@ -23,13 +23,19 @@ nachbestellen geht (allgemein.md 2.1). Gelobte Blätter sind Anschauung, nicht V
 - Ohne Rückfrage verständlich; der Auftrag steht bei der Teilaufgabe, nie vorab im Kopf der Nummer. Führen über mehr und
   kleinere Teilaufgaben, nicht über Hinweise (23.11.8).
 - Wählt der Schüler vor dem Rechnen das Werkzeug, steht Gegeben/Gesucht bei allen Aufgaben dieser Art (22.11.14).
+- Glatte Zahlen vorn: die ersten Teilaufgaben einer Art mit ganzen, glatten Werten; Kommazahl, Bruch, Einheit kommen
+  später als eigenes Merkmal (25.11.5).
+- Ein Verfahren steht als „So gehst du vor“ (Vorgehen in Etappen, Register 26.11.1, begriffe.md § 1), nicht als „Merke“.
+- Schreibweise der Geraden: y = m x + n (allgemein.md); Lösungen Sek II: Ansatz allgemein, dann mit Zahlen, Rechnung ⇒
+  Schluss (18.10.2, auftrag-kurvendiskussion.md „Form“).
 
 ## Bild und Formel
 - Fragt eine Aufgabe nach etwas, das man sehen muss (Quadrant, Einheitskreis, Koordinatensystem, Abbildung), steht die
   Skizze dabei (21.11.13). Sonst reichlich kleine Skizzen: überall, wo eine einen kleinen Vorteil bringt, in der
   Geometrie immer; keine, wo sie die Antwort verrät oder das Vorstellen geübt wird (29.11.8, auf Probe).
 - Eine Formel mit Namen steht abgesetzt vor der ersten Aufgabe, die sie braucht (12.11.1); Formel und Figur beieinander, wo
-  es passt; die Anordnung ist frei, kein Pflichtkasten (24.11.4).
+  es passt; die Anordnung ist frei, kein Pflichtkasten (24.11.4). Ein Kasten zeigt die Formel wie im Tafelwerk und nur
+  diese; was dort fehlt, rechnet das Beispiel als Tafelbild um (22.10.12).
 - Jede gezeigte Rechnung steht als Tafelbild: untereinander, jede Umformung sichtbar (Auftragsstrich), nie im Fließtext – im
   Beispiel, in der Lösung und in Aufgaben mit fremder Rechnung (Fehler finden). Kopfrechnen bleibt in einer Zeile (29.11.7,
   auf Probe).
@@ -40,9 +46,11 @@ steht, darüber zwei kleine Zeilen mit Gebiet und Blöcken (23.11.1, auf Probe);
 Stelle, zu der er passt (22.11.12); Ergebnisse kopfüber unten, nicht bei Test und Check (22.11.10).
 
 ## Seiten und Länge
-- Seite 1 ist der Einstieg und lässt sich abtrennen: Neu hier, Idee mit Skizze; darf halb leer bleiben. Ab Seite 2 wird
-  gearbeitet: Vorlauf, So gehst du vor, Beispiel, Aufgaben. Ab Seite 2 funktioniert das Stück auch ohne Seite 1
-  (Wiedereinstieg). Passt der Einstieg nicht auf Seite 1, wird zuerst die Idee gekürzt (29.11.11, auf Probe).
+- Der Einstieg steht vorn – Neu hier, Idee mit Skizze – und endet mit einem Seitenumbruch; er darf halb leer bleiben und
+  länger als eine Seite sein, gekürzt wird nie, um ihn auf eine Seite zu bringen. Danach der Arbeitsteil mit eigenem
+  kleinem Kopf (Titel, Lösungs-QR, Kennung): Vorlauf, Wörter, So gehst du vor, Beispiel, Aufgaben. Der Arbeitsteil
+  funktioniert ohne den Einstieg (Wiedereinstieg, vor der Klassenarbeit); beim Erstkontakt liegt der Einstieg immer dabei
+  (30.11.1, auf Probe).
 - Länge: 2 Seiten sind schön, 3 sind in Ordnung. Würden es 4 oder mehr, wird geschnitten – nach den Grundfällen, wo
   immer sie enden (auch auf Seite 2 oder 3); was danach kommt, wandert hinter den Lösungs-QR, auf dem Blatt steht an der
   Stelle ein Hinweis. Grundfall = was jeder können muss (etwa für eine 4), Marke `grundfall` je Teilaufgabe; Grundfälle
