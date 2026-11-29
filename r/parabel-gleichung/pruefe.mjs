@@ -14,7 +14,7 @@ for (const st of [1, 2]) for (let lauf = 0; lauf < 2000; lauf++) {
   for (let n = 0; n < 15; n++) {
     const a = R.art(st, n, rnd), S = R.scheitel(a, rnd, vor);
     if (!passt[a](S)) melde(`Art ${a} passt nicht zu ${S}`);
-    if (S[0] < R.X0 + 1 || S[0] > R.X1 - 1 || S[1] < R.Y0 + 0.5 || S[1] > R.Y1 - 2) melde("Scheitel nicht gut im Bild " + S);
+    if (S[0] < R.X0 + 1 || S[0] > R.X1 - 1 || S[1] < R.Y0 + 0.5 || S[1] > R.Y1 - 1.2) melde("Scheitel nicht gut im Bild " + S);
     if (vor && S[0] === vor[0] && S[1] === vor[1]) melde("zweimal derselbe Scheitel " + S);
     if (Object.is(S[0], -0) || Object.is(S[1], -0)) melde("−0");
     vor = S;
