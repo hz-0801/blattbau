@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Parabel: vom Graphen zur Gleichung</title>
+<!-- Graph → Scheitelpunktform (Werkstatt 115, 29.11.2026; Lehrer: „erst nur von Graph zur Funktionsgleichung“, befunde-M10
+     #346–354). Pilot: Stufe 1 Scheitel ablesen, Stufe 2 in f(x) = (x + d)² + e einsetzen (a = 1); Stufe 3 a mit
+     Steigungsdreieck und Stufe 4 alles folgen nach dem Urteil. Form einer App, nicht eines Blatts: ein Bildschirm je Aufgabe,
+     keine Kopfzeile, kein Erklärtext, keine Reiter; die Reihenfolge bestimmt die App. Vom Scheitel laufen Linien zu den
+     Achsen; dort stehen in Stufe 1 die Kästchen x und y, ab Stufe 2 −d und e, mit Pfeilen in die Lücken der Gleichung
+     („· (−1)“ am Pfeil zu d). Gesuchtes pulsiert (ohne Bewegung, wenn das Handy sie abgeschaltet hat).
+     Eingabe nach Register 22.11.1 (Ring statt „Prüfen“) und 22.11.2 (zweiter Versuch, „Lösung zeigen“, Gegenüberstellung),
+     Signal aus ../signal.js. Schreibweise der Schule f(x) = a(x + d)² + e, also d = −3 bei (x − 3)². Keine Meldung, keine Namen.
+     Prüfung: node r/parabel-gleichung/pruefe.mjs -->
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f7fb;color:#18324a}
+body{display:flex;justify-content:center}
+main{width:100%;max-width:460px;height:100%;display:flex;flex-direction:column;padding:10px 14px calc(12px + env(safe-area-inset-bottom));gap:8px}
+.top{display:flex;align-items:center;gap:10px;font-size:.82rem;color:#5b7389}
+.bar{flex:1;height:6px;background:#dbe5ee;border-radius:3px;overflow:hidden}.bar i{display:block;height:6px;background:#2a9d6a;width:0;transition:width .3s}
+.top button{background:none;border:0;color:#5b7389;font:inherit;font-size:.82rem;text-decoration:underline;padding:4px}
+.feld{position:relative;background:#fff;border-radius:12px}
+canvas{display:block;width:100%;height:auto;border-radius:12px}
+svg.pf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.lab{position:absolute;transform:translate(-50%,-50%);min-width:34px;padding:2px 6px;border:2.5px solid currentColor;border-radius:8px;background:#fff;font-weight:700;font-size:1.05rem;text-align:center;line-height:1.3}
+.zeile{position:relative;text-align:center;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.6rem;padding:16px 0 6px;white-space:nowrap}
+.box{display:inline-block;min-width:2.3rem;height:2.2rem;line-height:2rem;border:2.5px solid currentColor;border-radius:8px;text-align:center;font-weight:700;vertical-align:middle;margin:0 2px;padding:0 4px;position:relative;font-family:system-ui,sans-serif;font-size:1.3rem}
+.box.fest{border-color:transparent;font-family:"Cambria Math","Times New Roman",serif;font-size:1.6rem;font-weight:700}
+.box .dein{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-size:.85rem;color:#d23b3b;text-decoration:line-through;white-space:nowrap}
+.cd{color:#1f6fb2}.ce{color:#2a7d4f}
+.akt{box-shadow:0 0 0 4px rgba(24,50,74,.12)}
+@media (prefers-reduced-motion:no-preference){.akt,.lab.akt{animation:puls 1.1s ease-in-out infinite}
+ @keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(31,111,178,0)}50%{box-shadow:0 0 0 7px rgba(31,111,178,.28)}}}
+.box.ring{background:conic-gradient(rgba(42,157,106,.25) var(--p,0%),transparent 0)}
+.unter{text-align:center;min-height:1.6rem;font-size:.95rem}
+.tasten{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:auto}
+.tasten button{height:50px;border:1.5px solid #c5d5e4;background:#fff;border-radius:10px;font:inherit;font-size:1.3rem;color:#18324a}
+.tasten button:active{background:#e6eef6}
+.ende{display:none;flex-direction:column;gap:14px;align-items:center;justify-content:center;flex:1;text-align:center;font-size:1.1rem}
+.ende button{height:50px;border:0;border-radius:12px;background:#1f6fb2;color:#fff;font:inherit;font-size:1.05rem;font-weight:600;padding:0 28px}
+:focus-visible{outline:3px solid #f0a202;outline-offset:2px}
+</style></head>
+<body><main>
+<div class="top"><span id="nr"></span><div class="bar"><i id="bar"></i></div><button id="skip" type="button" hidden>kann ich schon →</button><button id="auf" type="button">Aufhören</button></div>
+<div class="feld" id="feld"><canvas id="c" width="760" height="720"></canvas><div id="labs"></div><svg class="pf" id="pf"></svg>
+<div class="zeile" id="zeile"></div></div>
+<div class="unter" id="unter"></div>
+<div class="tasten" id="tasten"></div>
+<div class="ende" id="ende"><div id="ergebnis"></div><button id="nochmal" type="button">Noch einmal</button></div>
+</main>
+<script src="../signal.js"></script>
+<script>
+(function(){
+"use strict";
+/* RECHNUNG – Anfang (pruefe.mjs liest diesen Block; kein DOM) */
+var X0=-5.5,X1=5.5,Y0=-4.2,Y1=6.2;
+// Reihe: Stufe 1 Scheitel ablesen (Normalparabel, nur y, nur x, beides), Stufe 2 einsetzen (nur e, nur d, beides)
+var REIHE=[{st:1,f:["x","y"],art:"null"},{st:1,f:["y"],art:"y"},{st:1,f:["y"],art:"y"},{st:1,f:["x"],art:"x"},{st:1,f:["x"],art:"x"},{st:1,f:["x","y"],art:"xy"},
+           {st:2,f:["e"],art:"y"},{st:2,f:["e"],art:"y"},{st:2,f:["d"],art:"x"},{st:2,f:["d"],art:"x"},{st:2,f:["d","e"],art:"xy"},{st:2,f:["d","e"],art:"xy"}];
+function reihe(rnd){
+  var w=function(l){return l[Math.floor(rnd()*l.length)]},vy=[w([1,2,3]),-w([1,2,3])],vx=[w([1,2,3,4]),-w([1,2,3,4])],z={};
+  return REIHE.map(function(r,i){
+    var S;
+    if(r.art==="null")S=[0,0];
+    else if(r.art==="y"){var k="y"+r.st;z[k]=(z[k]||0);S=[0,(z[k]++%2?-1:1)*w([1,2,3])]}
+    else if(r.art==="x"){var k2="x"+r.st;z[k2]=(z[k2]||0);S=[(z[k2]++%2?-1:1)*w([1,2,3,4]),0]}
+    else S=[w([1,2,3,4])*w([1,-1]),w([1,2,3])*w([1,-1])];
+    return {st:r.st,f:r.f,S:S,soll:{x:S[0],y:S[1],d:-S[0]===0?0:-S[0],e:S[1]}};
+  });
+}
+function fw(S,x){return (x-S[0])*(x-S[0])+S[1]}
+function kurz(S){ // übliche Form: (x − 3)² − 2
+  var s="f(x) = ",d=-S[0];s+=d===0?"x²":"(x "+(d>0?"+ ":"− ")+Math.abs(d)+")²";if(S[1])s+=" "+(S[1]>0?"+ ":"− ")+Math.abs(S[1]);return s;
+}
+/* RECHNUNG – Ende */
+var $=function(id){return document.getElementById(id)},C=$("c"),G=C.getContext("2d"),W=C.width,H=C.height;
+var FB={x:"#1f6fb2",d:"#1f6fb2",y:"#2a7d4f",e:"#2a7d4f"};
+var px=function(x){return (x-X0)/(X1-X0)*W},py=function(y){return H-(y-Y0)/(Y1-Y0)*H};
+function zeichne(S){
+  G.fillStyle="#fff";G.fillRect(0,0,W,H);G.strokeStyle="#e3ebf2";G.lineWidth=1.5;G.beginPath();
+  for(var i=Math.ceil(X0);i<=X1;i++){G.moveTo(px(i),0);G.lineTo(px(i),H)}for(var j=Math.ceil(Y0);j<=Y1;j++){G.moveTo(0,py(j));G.lineTo(W,py(j))}G.stroke();
+  G.strokeStyle="#18324a";G.lineWidth=2.5;G.beginPath();G.moveTo(0,py(0));G.lineTo(W,py(0));G.moveTo(px(0),0);G.lineTo(px(0),H);G.stroke();
+  G.font="21px system-ui,sans-serif";G.fillStyle="#7a8ea1";G.textAlign="center";G.textBaseline="top";
+  for(i=Math.ceil(X0);i<=X1;i++)if(i)G.fillText(String(i).replace("-","−"),px(i),py(0)+5);
+  G.textAlign="right";G.textBaseline="middle";for(j=Math.ceil(Y0);j<=Y1;j++)if(j)G.fillText(String(j).replace("-","−"),px(0)-7,py(j));
+  function k(f,col,w,d){G.save();G.beginPath();for(var n=0;n<=500;n++){var x=X0+n/500*(X1-X0);n?G.lineTo(px(x),py(f(x))):G.moveTo(px(x),py(f(x)))}G.strokeStyle=col;G.lineWidth=w;G.setLineDash(d||[]);G.stroke();G.restore()}
+  k(function(x){return x*x},"#9aa9b6",3,[10,9]);k(function(x){return fw(S,x)},"#18324a",5);
+  G.lineWidth=4;G.setLineDash([10,8]);
+  if(S[0]!==0&&S[1]!==0){G.strokeStyle=FB.x;G.beginPath();G.moveTo(px(S[0]),py(S[1]));G.lineTo(px(S[0]),py(0));G.stroke();
+    G.strokeStyle=FB.y;G.beginPath();G.moveTo(px(S[0]),py(S[1]));G.lineTo(px(0),py(S[1]));G.stroke();}
+  G.setLineDash([]);G.beginPath();G.arc(px(S[0]),py(S[1]),11,0,7);G.fillStyle="#18324a";G.fill();G.lineWidth=4;G.strokeStyle="#fff";G.stroke();
+}
+// Kästchen an den Achsen (HTML, damit sie pulsieren können); Lage in Canvas-Pixeln
+function labOrt(S,welche){
+  var x=S[0],y=S[1];
+  // nicht auf die Achsenzahlen: unten liegen die x-Zahlen, links die y-Zahlen
+  if(welche==="x"){if(x===0&&y===0)return [px(0)+40,py(0)+52];return [px(x),py(0)+(y<0?-28:54)]}
+  if(x===0&&y===0)return [px(0)-62,py(0)-30];return [px(0)+(x>0?-66:38),py(y)];
+}
+var A=[],i=0,fi=0,ein="",versuch=1,erste=0,wertet=null,ringT=null,ruheT=null,aktFeld=null,ganz=true,ende=false;
+var NAME={x:"x",y:"y",d:"−d",e:"e"};
+function istAchse(f){return f==="x"||f==="y"||f==="d"||f==="e"}
+function zeige(){
+  aufraeumen();stopRing();var a=A[i];fi=0;ganz=true;zeichne(a.S);
+  $("nr").textContent=(i+1)+" / "+A.length;$("bar").style.width=(i/A.length*100)+"%";$("skip").hidden=!(i<6&&A[i].st===1);
+  aufbau();naechstesFeld(true);
+}
+function aufbau(){
+  var a=A[i],labs=$("labs"),z=$("zeile");labs.innerHTML="";$("pf").innerHTML="";$("unter").innerHTML="";
+  var sc=C.clientWidth/W;
+  // Achsen-Kästchen: in Stufe 1 die gefragten (x, y); in Stufe 2 −d und e
+  a.f.forEach(function(f){
+    var wo=(f==="x"||f==="d")?"x":"y",o=labOrt(a.S,wo),el=document.createElement("div");
+    el.className="lab";el.id="lab-"+f;el.style.color=FB[f];el.style.left=(o[0]*sc)+"px";el.style.top=(o[1]*sc)+"px";
+    el.textContent=NAME[f];
+    labs.appendChild(el);
+  });
+  if(a.st===1){
+    var bx=function(f,v){return a.f.indexOf(f)>=0?'<span class="box" id="box-'+f+'" style="color:'+FB[f]+'"></span>':'<span class="box fest">'+String(v).replace("-","−")+'</span>'};
+    z.innerHTML='S( '+bx("x",a.S[0])+' | '+bx("y",a.S[1])+' )';
+  } else {
+    var bd=a.f.indexOf("d")>=0?'<span class="box" id="box-d" style="color:'+FB.d+'"></span>':'<span class="box fest">0</span>';
+    var be=a.f.indexOf("e")>=0?'<span class="box" id="box-e" style="color:'+FB.e+'"></span>':'<span class="box fest">0</span>';
+    z.innerHTML='<i>f</i>(<i>x</i>) = (<i>x</i> + '+bd+')² + '+be;
+    // an den Achsen steht in Stufe 2 die Zahl; daneben klein, wofür sie steht
+    requestAnimationFrame(pfeile);
+  }
+}
+function pfeile(){
+  var a=A[i];if(a.st!==2)return;var svg=$("pf"),r=$("feld").getBoundingClientRect(),h="";
+  a.f.forEach(function(f){
+    if(f!==aktFeld)return;var l=$("lab-"+f),b=$("box-"+f);if(!l||!b)return;var lr=l.getBoundingClientRect(),br=b.getBoundingClientRect();
+    var x1=lr.left+lr.width/2-r.left,y1=lr.bottom-r.top+2,x2=br.left+br.width/2-r.left,y2=br.top-r.top-4,c=FB[f];
+    h+='<path d="M'+x1+','+y1+' C'+x1+','+(y1+60)+' '+x2+','+(y2-70)+' '+x2+','+y2+'" fill="none" stroke="'+c+'" stroke-width="2.5"/>';
+    h+='<path d="M'+x2+','+(y2+1)+' l-6,-11 l12,0 z" fill="'+c+'"/>';
+    if(f==="d")h+='<text x="'+((x1+x2)/2+(x2>x1?-58:8))+'" y="'+((y1+y2)/2)+'" fill="'+c+'" stroke="#fff" stroke-width="4" paint-order="stroke" font-size="15" font-weight="700" font-family="system-ui">· (−1)</text>';
+  });
+  svg.innerHTML=h;
+}
+function naechstesFeld(erst){
+  var a=A[i];if(!erst)fi++;
+  document.querySelectorAll(".akt").forEach(function(e){e.classList.remove("akt")});
+  if(fi>=a.f.length){$("pf").innerHTML="";return fertig();}
+  aktFeld=a.f[fi];ein="";versuch=1;var b=$("box-"+aktFeld),l=$("lab-"+aktFeld);
+  b.classList.add("akt");if(l)l.classList.add("akt");b.textContent="";$("unter").innerHTML="";if(a.st===2)requestAnimationFrame(pfeile);
+}
+function soll(){return A[i].soll[aktFeld]}
+function zeigeEin(){var b=$("box-"+aktFeld);b.textContent=ein.replace("-","−")}
+function stopRing(){clearTimeout(ringT);clearTimeout(ruheT);cancelAnimationFrame(wertet);var b=$("box-"+aktFeld);if(b){b.classList.remove("ring");b.style.removeProperty("--p")}}
+function ring(){ // Register 22.11.1: Ring 1,5 s füllt sich, dann wird gewertet
+  var b=$("box-"+aktFeld),t0=performance.now();b.classList.add("ring");
+  (function lauf(t){var p=Math.min(1,(t-t0)/1500);b.style.setProperty("--p",(p*100)+"%");if(p<1)wertet=requestAnimationFrame(lauf);else{stopRing();werte()}})(t0);
+}
+function nachTaste(){
+  stopRing();if(!ein||ein==="-")return;
+  if(ein.length>=String(soll()).length)ring();else ruheT=setTimeout(ring,3000);
+}
+function werte(){
+  var v=Number(ein),ok=v===soll(),b=$("box-"+aktFeld),a=A[i];
+  Signal.blitz(ok);
+  if(ok){
+    b.classList.remove("akt");var l=$("lab-"+aktFeld);
+    if(l){l.textContent=String(aktFeld==="d"?-soll():soll()).replace("-","−");l.classList.remove("akt")}
+    setTimeout(function(){naechstesFeld(false)},600);return;
+  }
+  ganz=false;
+  if(versuch===1){versuch=2;ein="";zeigeEin();var u=$("unter");u.innerHTML="";Signal.knopf(u,"",function(){gegen(null)});return}
+  gegen(v);
+}
+var gT=null,gTip=null;
+function aufraeumen(){clearTimeout(gT);gT=null;if(gTip)document.removeEventListener("click",gTip,true);gTip=null}
+function gegen(v){if(!$("box-"+aktFeld))return; // Gegenüberstellung: deine Zahl rot durchgestrichen über der richtigen grün; nach 3 s weiter, Tippen schneller
+  stopRing();var b=$("box-"+aktFeld),a=A[i];b.classList.remove("akt");
+  b.innerHTML=String(soll()).replace("-","−")+(v!==null&&!isNaN(v)?'<span class="dein">'+String(v).replace("-","−")+'</span>':'');
+  b.style.color="#16a34a";var l=$("lab-"+aktFeld);if(l){l.textContent=String(aktFeld==="d"?-soll():soll()).replace("-","−");l.classList.remove("akt")}
+  var u=$("unter");u.innerHTML="";var weiter=function(){aufraeumen();naechstesFeld(false)};
+  gT=setTimeout(weiter,3000);gTip=function(ev){if(ev.target.closest("#tasten")||ev.target.closest(".top"))return;weiter()};
+  setTimeout(function(){if(gTip)document.addEventListener("click",gTip,true)},50);
+}
+function fertig(){
+  var a=A[i];if(ganz)erste++;
+  if(a.st===2){$("zeile").innerHTML='<span style="color:#16a34a">'+kurz(a.S).replace("f(x)","<i>f</i>(<i>x</i>)").replace(/x(?=[ ²)])/g,"<i>x</i>")+'</span>';$("pf").innerHTML=""}
+  setTimeout(function(){i++;if(i>=A.length)return schluss();zeige()},a.st===2?1400:700);
+}
+function schluss(){ende=true;$("feld").style.display="none";$("tasten").style.display="none";$("unter").innerHTML="";$("skip").hidden=true;$("auf").hidden=true;
+  $("bar").style.width="100%";$("nr").textContent="Fertig";$("ende").style.display="flex";$("ergebnis").innerHTML="<b>"+erste+" von "+i+"</b> beim ersten Versuch richtig."}
+function start(){A=reihe(Math.random);i=0;erste=0;ende=false;$("feld").style.display="";$("tasten").style.display="";$("ende").style.display="none";$("auf").hidden=false;zeige()}
+// Tasten
+var T=$("tasten");["7","8","9","⌫","4","5","6","−","1","2","3","→","0"].forEach(function(t){
+  var b=document.createElement("button");b.type="button";b.textContent=t;b.dataset.t=t;if(t==="0")b.style.gridColumn="1 / span 4";
+  if(t==="⌫")b.setAttribute("aria-label","löschen");if(t==="→")b.setAttribute("aria-label","fertig");T.appendChild(b)});
+T.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b||ende||!$("box-"+aktFeld)||!$("box-"+aktFeld).classList.contains("akt"))return;var t=b.dataset.t;
+  if(t==="⌫")ein=ein.slice(0,-1);else if(t==="−")ein=ein.charAt(0)==="-"?ein.slice(1):"-"+ein;else if(t==="→"){if(ein&&ein!=="-"){stopRing();werte()}return}else if(ein.replace("-","").length<2)ein+=t;
+  zeigeEin();nachTaste()});
+$("skip").addEventListener("click",function(){stopRing();while(i<A.length&&A[i].st===1)i++;zeige()});
+$("auf").addEventListener("click",function(){stopRing();aufraeumen();schluss()});
+$("nochmal").addEventListener("click",start);
+window.addEventListener("resize",function(){if(!ende)pfeile()});
+start();
+})();
+</script>
+</body></html>
