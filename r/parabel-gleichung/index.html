@@ -21,6 +21,8 @@
      Versuch richtig färbt einen Punkt grün, eine falsche kommt mit neuen Zahlen hinten wieder; alle Punkte grün = Stufe
      geschafft (ersetzt „3 in Folge“ und die angehängte Normalparabel). Stufe 2: q1, d negativ, e negativ, d = 0, e = 0, S(0|0).
      Gestrichelte Linien nur nach falsch, nur zur falschen Koordinate, nur Stufe 1. Rot blinkt länger (4 × 0,8 s).
+     Höchstens 10 Aufgaben je Stufe (Lehrer 29.11. W117 #427); Ende „✓ Fertig“ nur, wenn in beiden Stufen alle Punkte grün
+     wurden, sonst „Fertig“ ohne ✓; „Aufhören“ → „Beendet“.
      ⌫ leert das ganze Feld samt Vorzeichen; Tippen auf ein Feld wählt es, − dreht dort das Vorzeichen.
      → mit leerem Feld überspringt (zeigt die Lösung, zählt als falsch). Nichts zu vereinfachen → keine zweite Zeile.
      (alt:) Stufe ist geschafft nach 3 Aufgaben in Folge beim ersten Versuch richtig, darunter ein negativer Wert (Stufe 2: ein
@@ -156,7 +158,7 @@ function zeichne(S,akt,lin){ // lin: Koordinaten, zu denen gestrichelt geführt 
   if(S[0]!==0&&lin.indexOf("y")>=0){G.strokeStyle=FB.y;G.lineWidth=(akt==="y"||akt==="e")?7:3.5;G.beginPath();G.moveTo(px(S[0]),py(S[1]));G.lineTo(px(0),py(S[1]));G.stroke()}
   G.setLineDash([]);G.beginPath();G.arc(px(S[0]),py(S[1]),12,0,7);G.fillStyle="#18324a";G.fill();G.lineWidth=4;G.strokeStyle="#fff";G.stroke();
 }
-var st=1,n=0,Q=[],gruen=0,a=null,F=[],fi=0,ein={},versuch=1,ganz=true,geloest=false,ende=false,wertet=null,ringT=null,ruheT=null,gT=null,richtig=0,gez=0,durch=false;
+var bereit=false,MAX=10,st=1,n=0,Q=[],gruen=0,okSt={},a=null,F=[],fi=0,ein={},versuch=1,ganz=true,geloest=false,ende=false,wertet=null,ringT=null,ruheT=null,gT=null,richtig=0,gez=0,durch=false;
 var AUFTRAG={1:"Lies den Scheitelpunkt ab.",2:"Bestimme die Scheitelpunktform."};
 // Stufe 2 in einer Flucht: 16 Spalten – f(x) = 1 · ( x − (d) ) ² + (e); die Vereinfachung nutzt dieselben Spalten
 var KL=[7,9,13,15],OP=[1,3,6,12];
@@ -170,7 +172,7 @@ function tasteDran(an){var t=document.querySelector('#tasten button[data-t="→"
 function neueAufgabe(){
   var vor=a?a.S:null,ar=Q[n],fest=!a&&/^#2\/(-?\d)\/(-?\d)$/.exec(location.hash);
   a={st:st,art:ar,S:fest?[+fest[1],+fest[2]]:scheitel(ar,Math.random,vor)};a.soll={x:a.S[0],y:a.S[1],d:a.S[0],e:a.S[1]};
-  F=st===1?["x","y"]:["d","e"];fi=0;ein={};versuch=1;ganz=true;geloest=false;
+  bereit=false;F=st===1?["x","y"]:["d","e"];fi=0;ein={};versuch=1;ganz=true;geloest=false;
   stopRing();clearTimeout(gT);$("unter").innerHTML="";$("pf").innerHTML="";tasteDran(false);punkte();$("auftrag").textContent=AUFTRAG[st];document.querySelector("main").className="st"+st;
   var z=$("zeilen");
   if(st===1)z.innerHTML='<div class="srow" style="padding-top:14px"><i>S</i>( '+box("x")+' | '+box("y")+' )</div>';
@@ -292,26 +294,26 @@ function vereinfache(fertigDann){
 }
 function fertig(){
   clearTimeout(gT);geloest=true;markiere();$("unter").innerHTML="";$("pf").innerHTML="";
-  n++;gez++;if(ganz){richtig++;gruen++}else Q.push(a.art); // falsch: dieselbe Art kommt hinten wieder
+  bereit=true;n++;gez++;if(ganz){richtig++;gruen++}else Q.push(a.art); // falsch: dieselbe Art kommt hinten wieder
   punkte();
   if(st===1)gT=setTimeout(function(){if(geloest&&!ende)naechste()},ganz?2000:2200); // W117: länger stehen lassen
   else vereinfache(function(echt){if(echt)tasteDran(true);else gT=setTimeout(function(){if(geloest&&!ende)naechste()},2000)});
 }
 function naechste(){
   if(ende)return;clearTimeout(gT);
-  if(n>=Q.length){if(st===1){st=2;stufe()}else{durch=true;return schluss()}}
+  if(n>=Q.length||n>=MAX){okSt[st]=gruen>=FOLGE[st].length;if(st===1){st=2;stufe()}else{durch=true;return schluss()}}
   neueAufgabe();
 }
 function schluss(){ende=true;stopRing();clearTimeout(gT);["feld","rech","tasten","auftrag"].forEach(function(k){$(k).style.display="none"});$("unter").innerHTML="";$("auf").hidden=true;$("punkte").style.visibility="hidden";
-  $("ende").style.display="flex";$("ergebnis").innerHTML=durch?'<div class="gross">✓</div><h2>Fertig</h2>':'<h2>Beendet</h2>'} // W117 #407: ohne Kommentar
-function start(){st=/^#2/.test(location.hash)?2:1;stufe();a=null;richtig=0;gez=0;durch=false;ende=false;
+  $("ende").style.display="flex";$("ergebnis").innerHTML=!durch?'<h2>Beendet</h2>':okSt[1]&&okSt[2]?'<div class="gross">✓</div><h2>Fertig</h2>':'<h2>Fertig</h2>'} // W117 #407: ohne Kommentar
+function start(){st=/^#2/.test(location.hash)?2:1;stufe();okSt={1:st===2};a=null;richtig=0;gez=0;durch=false;ende=false;
   ["feld","rech","tasten","auftrag"].forEach(function(k){$(k).style.display=""});$("auf").hidden=false;$("punkte").style.visibility="";$("ende").style.display="none";neueAufgabe()}
 // Tasten: zwei Reihen; eine Ziffer füllt das Feld und springt ins nächste leere; → wertet sofort, nach Stufe 2 geht es damit weiter
 var T=$("tasten");["1","2","3","4","5","6","7","8","9","0","−","⌫","→"].forEach(function(t){
   var b=document.createElement("button");b.type="button";b.textContent=t;b.dataset.t=t;
   if(t==="⌫")b.setAttribute("aria-label","löschen");if(t==="→")b.setAttribute("aria-label","fertig");T.appendChild(b)});
 T.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b||ende)return;var t=b.dataset.t,f=F[fi],v=ein[f]||"";
-  if(geloest){if(t==="→"&&st===2)naechste();return}
+  if(geloest){if(t==="→"&&st===2&&bereit)naechste();return} // erst nach fertig(), sonst zählt die Aufgabe nicht
   stopRing();
   if(t==="→"){if(voll())werte();else ueberspringen();return}
   if(t==="⌫"){if(!v&&fi>0){fi--;f=F[fi]}ein[f]="";setBox(f,"");markiere()} // W117 #422: ⌫ leert das ganze Feld, Vorzeichen mit
