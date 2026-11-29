@@ -185,6 +185,9 @@ Am 17.11. hat der Lehrer vorsorglich bestellt und dann umbestellt, weil den Sch�
   wie der Zettel einer Runde aus `runde.py`); Signal und „Lösung zeigen“ haben alle Seiten unter `r/` gemeinsam (`r/signal.js`). Warum – ein paar Minuten Ruhe am
   Tisch und eine Rückmeldung, wie es sitzt (Lehrer 17.11. W58). Grenze – nur wenn es „problemlos passt“; Neues lernen, Skizzen und
   Begründen bleiben Papier. Neue Seiten unter `r/` melden noch nichts zurück (offen/betrieb.md [206]); Runden aus `runde.py` schon.
+  Zum Prüfen am Handy bekommt der Lehrer jede Seite, die du baust oder anbietest, als QR-Code im Bild – auf der Artefaktseite
+  des Chats, wo es eine gibt, sonst als Dateikarte –, nie nur den Link; die Adresse mit `?v=<TTMM>`, damit das Handy keine alte
+  Fassung zeigt. Warum – er sitzt am PC und prüft am Handy (Lehrer 29.11. W116, Register 29.11.2).
 - **Einstieg (Bestellung „<Name> Einstieg“).** Die Werkstatt trägt nach jedem Unterrichtstag in aufgabenbank-privat
   `bau/tagesseite/empfehlung.json` unter dem Namen `einstieg.detail` ein, was aus der letzten Stunde zu Beginn wiederholt wird.
   Bau daraus ein kurzes Stück – höchstens eine halbe Seite, einfachste Zahlen, je genannter Punkt eine Aufgabe, mit QR – und nenn
