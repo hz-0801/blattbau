@@ -12,7 +12,8 @@
      Blitz, ein Haken; der Ring läuft um beide Felder. Stufe 1 falsch: zweiter Versuch, nur die falschen Felder leer; wieder
      falsch oder „Lösung zeigen“: Gegenüberstellung (Register 22.11.2). Stufe 2 falsch: die App führt langsam vor – Pfeil von
      der x-Koordinate von S in die Lücke d, Zahl blinkt ein, dann Pfeil von y nach e, nie zwei Pfeile zugleich – und zeigt
-     die Vereinfachung (Lehrer 29.11. W116, ersetzt dort den zweiten Versuch).
+     die Vereinfachung (Lehrer 29.11. W116, ersetzt dort den zweiten Versuch). Fehlerart je Feld: nur das Vorzeichen falsch →
+     das Vorzeichen blinkt rot; nur die Zahl falsch → die Zahl blinkt rot; beides → die falsche Zahl klein durchgestrichen.
      Stufe 2: nach dem Werten Vereinfachung in Schritten, in einer Flucht (#373/#374, #381); ist nichts zu vereinfachen,
      geht es nach 1,5 s selbst weiter, sonst mit →. Stufe 1 schaltet selbst weiter. „weiter“ oben springt zur nächsten Stufe (#370).
      Ablauf: Die App wählt die Aufgaben (rechts oben → mit Vorzeichen → auf einer Achse → beide negativ → gemischt); eine
@@ -43,7 +44,7 @@ svg.pf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;over
 .gl .kl.zu{visibility:hidden;width:0;overflow:hidden}
 .box{display:inline-block;min-width:2.2rem;height:2.15rem;line-height:1.95rem;border:2.5px solid currentColor;border-radius:8px;text-align:center;font-weight:700;vertical-align:middle;margin:0 2px;padding:0 4px;position:relative;font-family:system-ui,sans-serif;font-size:1.25rem;cursor:pointer}
 .box .dein{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-size:.85rem;color:#d23b3b;text-decoration:line-through;white-space:nowrap}
-.gl .box .dein{left:auto;right:-16px;bottom:auto;top:-15px;transform:none}
+.gl .box .dein{left:auto;right:-20px;bottom:auto;top:-19px;transform:none}
 .cd{color:#1f6fb2}.ce{color:#2a7d4f}
 .akt{box-shadow:0 0 0 4px rgba(24,50,74,.12)}
 @media (prefers-reduced-motion:no-preference){.akt{animation:puls 1.1s ease-in-out infinite}
@@ -51,6 +52,7 @@ svg.pf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;over
  .neu{animation:auf .5s ease-out both}@keyframes auf{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
  .tasten button.dran{animation:puls 1.1s ease-in-out infinite}}
 .box.ring{background:conic-gradient(rgba(42,157,106,.25) var(--p,0%),transparent 0)}
+@keyframes rb{50%{opacity:.15}}.rotblink{color:#d23b3b;animation:rb .45s 3}
 @keyframes blink{0%,100%{background:transparent}50%{background:rgba(42,157,106,.35)}}.box.blink{animation:blink .45s 3}
 .weg{color:#b3c0cc;transition:color .4s}
 .hd{color:#1f6fb2;font-weight:700}.he{color:#2a7d4f;font-weight:700}
@@ -147,7 +149,7 @@ function neueAufgabe(){
   stopRing();clearTimeout(gT);$("unter").innerHTML="";$("pf").innerHTML="";tasteDran(false);punkte();$("auftrag").textContent=AUFTRAG[st];
   var z=$("zeilen");
   if(st===1)z.innerHTML='<div class="srow" style="padding-top:14px"><i>S</i>( '+box("x")+' | '+box("y")+' )</div>';
-  else z.innerHTML='<div class="srow"><i>S</i>( <b class="cd" id="sd">'+zahl(a.S[0])+'</b> | <b class="ce" id="se">'+zahl(a.S[1])+'</b> )</div>'+
+  else z.innerHTML='<div class="srow"><span style="font:600 1rem system-ui,sans-serif;color:#5b7389">Gegeben:</span> <i>S</i>( <b class="cd" id="sd">'+zahl(a.S[0])+'</b> | <b class="ce" id="se">'+zahl(a.S[1])+'</b> )</div>'+
     '<div class="gl" id="gl">'+zeile(["<i>f</i>(<i>x</i>)","=","1","·","(","<i>x</i>","−","(",box("d"),")",")","²","+","(",box("e"),")"],true)+'</div>';
   F.forEach(function(f){$("box-"+f).addEventListener("click",function(){if(!geloest&&!ende){fi=F.indexOf(f);markiere()}})});
   zeichne(a.S,null);markiere();
@@ -183,16 +185,26 @@ function werte(){
   }
   gegen();
 }
+function fehlerArt(dein,soll){ // Lehrer 29.11. W116: Vorzeichen falsch, Zahl falsch oder beides – jedes anders zeigen
+  var v=Number(dein);if(dein===undefined||dein===""||dein==="-"||isNaN(v))return "leer";if(v===soll)return "ok";
+  if(Math.abs(v)===Math.abs(soll))return "vz";if(v===0||soll===0||(v<0)===(soll<0))return "zahl";return "beides";
+}
 function vorfuehren(falsch){ // Stufe 2 nach falsch (Lehrer 29.11. W116): langsam zeigen – Pfeil von x nach d, Zahl blinkt ein;
   // danach Pfeil von y nach e; nie zwei Pfeile zugleich; dann die Vereinfachung
   stopRing();geloest=true;markiere();$("unter").innerHTML="";var k=0;
   function schritt(){
     if(k>=F.length){$("pf").innerHTML="";return fertig()}
-    var f=F[k],b=$("box-"+f),dein=ein[f];pfeile(f);
-    gT=setTimeout(function(){setBox(f,zahl(a.soll[f]));b.style.color="#16a34a";
-      if(falsch.indexOf(f)>=0&&dein&&dein!=="-")b.insertAdjacentHTML("afterbegin",'<span class="dein">'+zahl(dein)+'</span>');
+    var f=F[k],b=$("box-"+f),dein=ein[f],soll=a.soll[f],art=fehlerArt(dein,soll);pfeile(f);
+    function richtigEin(){setBox(f,zahl(soll));b.style.color="#16a34a";
+      if(art==="beides")b.insertAdjacentHTML("afterbegin",'<span class="dein">'+zahl(dein)+'</span>');
       b.classList.remove("blink");void b.offsetWidth;b.classList.add("blink");
-      gT=setTimeout(function(){$("pf").innerHTML="";k++;gT=setTimeout(schritt,400)},1800)},700);
+      gT=setTimeout(function(){$("pf").innerHTML="";k++;gT=setTimeout(schritt,400)},1800)}
+    gT=setTimeout(function(){
+      if(art!=="vz"&&art!=="zahl")return richtigEin();
+      // nur das Vorzeichen oder nur die Zahl falsch: genau dieser Teil blinkt rot, dann kommt die richtige Zahl
+      var v=Number(dein),zif=String(Math.abs(v)),vz=v<0?"−":"+";setBox(f,zahl(v));
+      b.innerHTML=art==="vz"?'<span class="rotblink">'+vz+'</span>'+zif:(v<0?"−":"")+'<span class="rotblink">'+zif+'</span>';
+      gT=setTimeout(richtigEin,1500)},700);
   }
   schritt();
 }
