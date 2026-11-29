@@ -31,8 +31,8 @@ canvas{display:block;width:100%;height:auto;border-radius:12px}
 svg.pf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .srow{text-align:center;padding:6px 0 2px;white-space:nowrap}
 .srow b{font-weight:700}
-.gl{display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:.25em;row-gap:18px;padding:26px 0 4px;white-space:nowrap}
-.gl>span:nth-child(odd){text-align:right}
+.gl{display:grid;grid-template-columns:repeat(6,auto);justify-content:center;column-gap:.3em;row-gap:18px;padding:26px 0 4px;white-space:nowrap;align-items:center}
+.gl>span{text-align:center}.gl>span:first-child{text-align:right}
 .box{display:inline-block;min-width:2.2rem;height:2.15rem;line-height:1.95rem;border:2.5px solid currentColor;border-radius:8px;text-align:center;font-weight:700;vertical-align:middle;margin:0 2px;padding:0 4px;position:relative;font-family:system-ui,sans-serif;font-size:1.25rem}
 .box .dein{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-size:.85rem;color:#d23b3b;text-decoration:line-through;white-space:nowrap}
 .box .bu{position:absolute;left:50%;top:100%;transform:translateX(-50%);font:italic .85rem "Cambria Math","Times New Roman",serif;color:#8a9bab;margin-top:1px}
@@ -137,9 +137,9 @@ function aufbau(){
   if(st===1){z.innerHTML='<div class="gl" style="grid-template-columns:auto"><span style="text-align:center"><i>S</i>( '+box("x")+' | '+box("y")+' )</span></div>';}
   else{
     z.innerHTML='<div class="srow"><i>S</i>( <b class="cd" id="sd">'+zahl(a.S[0])+'</b> | <b class="ce" id="se">'+zahl(a.S[1])+'</b> )</div>'+
-      '<div class="gl" id="gl"><span><i>f</i>(<i>x</i>)</span><span id="konkret">= <span class="eins" id="ea">1<span class="bu">a</span></span> <span id="ep">·</span> '+
-      '<span id="td">(<i>x</i> − <span class="kl" id="kd1">(</span>'+box("d")+'<span class="kl" id="kd2">)</span>)²</span> '+
-      '<span id="te">+ <span class="kl" id="ke1">(</span>'+box("e")+'<span class="kl" id="ke2">)</span></span></span></div>';
+      '<div class="gl" id="gl"><span><i>f</i>(<i>x</i>)</span><span>=</span><span class="eins" id="ea">1<span class="bu">a</span></span><span id="ep">·</span>'+
+      '<span id="td">(<i>x</i> − <span class="kl" id="kd1">(</span>'+box("d")+'<span class="kl" id="kd2">)</span>)²</span>'+
+      '<span id="te">+ <span class="kl" id="ke1">(</span>'+box("e")+'<span class="kl" id="ke2">)</span></span></div>';
   }
 }
 function setBox(f,txt){ // Inhalt einer Lücke; in Stufe 2 Klammern um negative Zahlen, Buchstabe d/e grau darunter
@@ -190,8 +190,9 @@ function vereinfache(){ // Stufe 2: zweite Zeile, steht bis „weiter“; was si
   $("ea").classList.add("weg");$("ep").classList.add("weg");
   if(d<=0)$("td").classList.add("hd");if(e<=0)$("te").classList.add(e===0?"weg":"he");
   var td=d===0?"<i>x</i>²":"(<i>x</i> "+(d>0?"− ":"+ ")+Math.abs(d)+")²",te=e?" "+(e>0?"+ ":"− ")+Math.abs(e):"";
-  var s='<span class="erg">= <span'+(d<=0?' class="hd"':'')+'>'+td+'</span>'+(te?'<span'+(e<0?' class="he"':'')+'>'+te+'</span>':'')+'</span>';
-  $("gl").insertAdjacentHTML("beforeend",'<span class="neu"></span><span class="neu">'+s+'</span>');
+  // in einer Flucht: jeder Teil steht unter dem Teil, aus dem er entsteht; „1 ·“ fällt weg
+  $("gl").insertAdjacentHTML("beforeend",'<span></span><span class="neu erg">=</span><span></span><span></span>'+
+    '<span class="neu erg"><span'+(d<=0?' class="hd"':'')+'>'+td+'</span></span><span class="neu erg">'+(te?'<span'+(e<0?' class="he"':'')+'>'+te+'</span>':'')+'</span>');
 }
 function fertig(){
   geloest=true;$("pf").innerHTML="";zeichne(a.S,null);
