@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>sin x verändern: a, b, c, d</title>
+<!-- Teil 1 der Sinus-Apps (r/sinus/welle.js): was a, b, c, d mit sin x machen. Für Einsteiger, die höchstens sin x kennen
+     (Lehrer 29.11. W115: „für jemanden, der sich damit noch nicht beschäftigt hat … Übersicht … vor allen Dingen über die Grafik
+     … sin x die Normalform, und alles andere bezieht sich darauf“; Aufgaben „mit einem Anstieg im Schwierigkeitsgrad“, keine Reiter).
+     Aufbau: Übersicht in Bildern (Normalform, je Parameter ein Bild, zusammen Schritt für Schritt), dann eine Reihe Aufgaben ohne
+     Reiter, je Art ein neues Merkmal: Gleichung gegeben, den passenden Graphen antippen (drei Karten, falsche = typische Fehler).
+     Ablauf nach signal.js (Register 21.11.11): richtig → Blitz, weiter von selbst; falsch → übrige Karten weg, Rückmeldung,
+     „Lösung zeigen“; „Aufhören“ ohne Gegenfrage. Keine Namen, keine Meldung. Prüfung: node r/sinus/veraendern/pruefe.mjs -->
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f3f7fb;color:#18324a}
+body{display:flex;justify-content:center}
+main{width:100%;max-width:460px;padding:12px 14px calc(20px + env(safe-area-inset-bottom))}
+.kopf{font-size:.78rem;color:#5b7389;line-height:1.45;margin:0 2px 6px}.kopf b{color:#18324a}
+h1{font-size:1.2rem;margin:2px 2px 6px}
+h2{font-size:1.05rem;margin:16px 2px 4px}
+.k{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(24,50,74,.12);padding:8px;margin-top:8px}
+.t{font-family:"Cambria Math","Times New Roman",serif;font-size:1.15rem;text-align:center;margin:2px 0 4px;white-space:nowrap}
+.u{font-size:.85rem;text-align:center;color:#3d566c;margin:4px 0 0;line-height:1.35}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+canvas{display:block;width:100%;height:auto;border-radius:8px}
+.br{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.74em;line-height:1.05;margin:0 1px}
+.br span:first-child{border-bottom:1.3px solid currentColor;padding:0 2px}
+.schritt{width:100%;margin-top:8px;height:46px;border:1.5px solid #c5d5e4;border-radius:12px;background:#fff;color:#18324a;font:inherit;font-size:.98rem;font-weight:600}
+.st{font-size:.85rem;color:#5b7389;display:flex;justify-content:space-between;align-items:center;margin:0 2px}
+.neu{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.78rem;margin-left:6px;color:#fff;background:#18324a}
+.bar{height:8px;background:#dbe5ee;border-radius:4px;margin:6px 2px 2px;overflow:hidden}.bar i{display:block;height:8px;background:#2a9d6a;border-radius:4px;width:0;transition:width .3s}
+.gl{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.5rem;text-align:center;margin:10px 0 2px;white-space:nowrap;overflow-x:auto}
+.fr{font-size:.95rem;text-align:center;margin:2px 0 6px;color:#3d566c}
+.wahl{display:grid;gap:10px}
+.wahl button{border:2.5px solid #c5d5e4;background:#fff;border-radius:14px;padding:6px;display:block;width:100%}
+.wahl button[hidden]{display:none}
+.wahl button.r{border-color:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.25)}
+.wahl button.f{border-color:#d23b3b;box-shadow:0 0 0 3px rgba(210,59,59,.2)}
+.wahl .unter{font-family:"Cambria Math","Times New Roman",serif;font-size:1.05rem;margin:4px 0 0;text-align:center}
+.meld{margin-top:10px;font-size:.95rem;line-height:1.45}
+.meld .hilfe{background:#eef5fc;border-left:5px solid #1f6fb2;border-radius:10px;padding:8px 10px;margin-top:8px}
+.haupt{width:100%;margin-top:12px;height:50px;border:0;border-radius:12px;background:#1f6fb2;color:#fff;font:inherit;font-size:1.05rem;font-weight:600}
+.leise{display:block;margin:12px auto 0;background:none;border:0;color:#5b7389;font:inherit;font-size:.9rem;text-decoration:underline}
+:focus-visible{outline:3px solid #f0a202;outline-offset:2px}
+</style></head>
+<body><main>
+<div class="kopf">Trigonometrie · Rechtwinkliges Dreieck · Beliebiges Dreieck · <b>Sinusfunktion</b><br>
+Einheitskreis · Sinus und Kosinus · <b>Parameter a, b, c, d</b> · Periodische Vorgänge</div>
+<h1>sin x verändern: a, b, c, d</h1>
+
+<h2>Übersicht: alles geht von sin x aus</h2>
+<div class="k"><div class="t"><i>y</i> = sin <i>x</i></div><canvas id="n" width="840" height="330"></canvas>
+<p class="u">Hochpunkt bei 1, Tiefpunkt bei −1, nach 2π wiederholt sich alles.</p></div>
+<div class="g2">
+  <div class="k"><div class="t" id="ta"></div><canvas id="pa" width="400" height="300"></canvas><p class="u"><b style="color:#d1342b">a</b> streckt: höher und tiefer</p></div>
+  <div class="k"><div class="t" id="tb"></div><canvas id="pb" width="400" height="300"></canvas><p class="u"><b style="color:#1f5fbf">b</b> staucht: Periode <span id="ub"></span></p></div>
+  <div class="k"><div class="t" id="tc"></div><canvas id="pc" width="400" height="300"></canvas><p class="u"><b style="color:#1d8a4b">c</b> schiebt: <i>x</i> − <i>c</i> nach rechts</p></div>
+  <div class="k"><div class="t" id="td"></div><canvas id="pd" width="400" height="300"></canvas><p class="u"><b style="color:#c26a05">d</b> hebt an: Mittellinie <i>y</i> = <i>d</i></p></div>
+</div>
+<div class="k"><div class="t" id="tz"></div><canvas id="pz" width="840" height="400"></canvas>
+<p class="u" id="uz"></p><button class="schritt" id="schritt" type="button"></button></div>
+<button class="schritt" id="zuden" type="button" style="background:#1f6fb2;color:#fff;border:0">Zu den Aufgaben ↓</button>
+
+<h2 id="aufg">Aufgaben</h2>
+<div class="st"><span><span id="nr"></span><span class="neu" id="neu" hidden></span></span><span id="ri"></span></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="k" id="aufgabe">
+  <div class="gl" id="gl"></div>
+  <p class="fr" id="fr">Welcher Graph gehört dazu? Grau: sin <i>x</i>.</p>
+  <div class="wahl" id="wahl"></div>
+  <div class="meld" id="meld"></div>
+  <button class="haupt" id="weiter" hidden>Weiter</button>
+</div>
+<button class="leise" id="auf" type="button">Aufhören</button>
+</main>
+<script src="../../signal.js"></script>
+<script src="../welle.js"></script>
+<script>
+(function(){
+"use strict";
+var W=Welle,PI=W.PI,F=W.FARBE,$=function(id){return document.getElementById(id)};
+/* AUFGABEN – Anfang (pruefe.mjs liest diesen Block; braucht nur W.gleich) */
+// Reihe mit Anstieg: je Art ein neues Merkmal, dann zwei zusammen, dann alle vier. Die falschen Karten sind typische Fehler.
+var REIHE=["a","a","a","d","d","b","b","c","c","c","neg","bd","ac","bc","ad","alle","alle"];
+var NEU={a:"neu: a",d:"neu: d",b:"neu: b",c:"neu: c",neg:"neu: a negativ",bd:"zwei zusammen",alle:"alle vier"};
+function mische(l,rnd){l=l.slice();for(var i=l.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),t=l[i];l[i]=l[j];l[j]=t}return l}
+function reihe(rnd){ // die Werte je Art, ohne Wiederholung innerhalb einer Art
+  var w=function(l){return l[Math.floor(rnd()*l.length)]};
+  var va=mische([2,3,0.5],rnd),vd=mische(w([[1,-2],[2,-1]]),rnd),vb=mische([2,0.5],rnd),vc=mische([PI/2,-PI/2,w([PI/4,-PI/4])],rnd),z={a:0,d:0,b:0,c:0};
+  return REIHE.map(function(art){
+    var p={a:1,b:1,c:0,d:0},s;
+    if(art==="a")p.a=va[z.a++];
+    else if(art==="d")p.d=vd[z.d++];
+    else if(art==="b")p.b=vb[z.b++];
+    else if(art==="c")p.c=vc[z.c++];
+    else if(art==="neg")p.a=-w([1,2]);
+    else if(art==="bd"){p.b=w([2,0.5]);p.d=w([1,-1])}
+    else if(art==="ac"){p.a=w([2,3]);p.c=w([PI/2,-PI/2])}
+    else if(art==="bc"){p.b=2;p.c=w([PI/4,-PI/4])}
+    else if(art==="ad"){p.a=w([2,0.5]);p.d=w([1,-1])}
+    else {p.a=2;p.b=w([2,0.5]);p.c=(p.b===2?w([PI/4,-PI/4]):w([PI/2,-PI/2]));p.d=w([1,-1])}
+    return {art:art,soll:p,falsch:falsche(art,p,rnd)};
+  });
+}
+function mit(p,q){var r={a:p.a,b:p.b,c:p.c,d:p.d};for(var k in q)r[k]=q[k];return r}
+function falsche(art,p,rnd){
+  var l;
+  if(art==="a")l=[mit(p,{a:1,d:p.a}),mit(p,{a:1,b:p.a})];                       // verschoben statt gestreckt; gestaucht statt gestreckt
+  else if(art==="d")l=[mit(p,{d:0,a:1+Math.abs(p.d)}),mit(p,{d:-p.d})];          // gestreckt statt angehoben; falsche Richtung
+  else if(art==="b")l=[mit(p,{b:1/p.b}),mit(p,{b:1,a:p.b})];                     // breiter statt enger; gestreckt statt gestaucht
+  else if(art==="c")l=[mit(p,{c:-p.c}),mit(p,{c:0,d:p.c>0?1:-1})];              // falsche Richtung; nach oben statt nach rechts
+  else if(art==="neg")l=[mit(p,{a:-p.a}),mit(p,{a:1,d:-Math.abs(p.a)})];         // nicht gespiegelt; nach unten statt gespiegelt
+  else if(art==="bd")l=[mit(p,{b:1/p.b}),mit(p,{d:-p.d})];
+  else if(art==="ac")l=[mit(p,{c:-p.c}),mit(p,{a:-p.a})];
+  else if(art==="bc")l=[mit(p,{c:-p.c}),mit(p,{b:1/p.b})];
+  else if(art==="ad")l=[mit(p,{d:-p.d}),mit(p,{a:p.a===2?0.5:2})];
+  else l=[mit(p,{c:-p.c}),rnd()<0.5?mit(p,{b:1/p.b}):mit(p,{d:-p.d})];
+  var gut=[],reserve=[mit(p,{d:p.d+1}),mit(p,{a:-p.a}),mit(p,{b:p.b*2})];
+  l.concat(reserve).forEach(function(q){if(gut.length<2&&!W.gleich(q,p)&&!gut.some(function(g){return W.gleich(g,q)}))gut.push(q)});
+  return gut;
+}
+/* AUFGABEN – Ende */
+
+// ---------- Übersicht ----------
+var GR={a:1,b:1,c:0,d:0};
+var klein={x0:-0.75,x1:2*PI+0.3,y0:-2.4,y1:2.4,ly:1,schrift:22};
+(function(){
+  var b=W.bild($("n"),{x0:-PI-0.3,x1:2*PI+0.3,y0:-1.6,y1:1.6,lx:1,ly:1,schrift:24});
+  b.gitter();b.kurve(GR,F.f,null,5);
+  var X=$("n").getContext("2d");X.strokeStyle="#5b7389";X.lineWidth=3;var yk=b.py(1.35);X.beginPath();X.moveTo(b.px(0),yk+10);X.lineTo(b.px(0),yk);X.lineTo(b.px(2*PI),yk);X.lineTo(b.px(2*PI),yk+10);X.stroke();
+  b.halo("2π",b.px(PI),yk,"#5b7389","bold 26px system-ui,sans-serif","center","middle");
+  [["a",{a:2},function(b){b.pfeil(PI/2,1,PI/2,2,F.a);b.pfeil(3*PI/2,-1,3*PI/2,-2,F.a)}],
+   ["b",{b:2},function(b){b.pfeil(2*PI,-1.9,PI,-1.9,F.b)}],
+   ["c",{c:PI/2},function(b){b.pfeil(PI/2,1.7,PI,1.7,F.c)}],
+   ["d",{d:1},function(b){b.pfeil(PI/2,1,PI/2,2,F.d);b.pfeil(3*PI/2,-1,3*PI/2,0,F.d)}]].forEach(function(e){
+    var p=Object.assign({},GR,e[1]),bb=W.bild($("p"+e[0]),klein);bb.gitter();bb.kurve(GR,F.grau,[8,8],3);bb.kurve(p,F[e[0]],null,4);e[2](bb);
+    $("t"+e[0]).innerHTML=W.glHTML(p,true,false).replace(/^/,"<i>y</i> = ");
+  });
+  $("ub").innerHTML=W.bruch("2π","2")+" = π";
+})();
+// zusammen, Schritt für Schritt: sin x → b → c → a → d
+var ZS=[{p:{a:1,b:1,c:0,d:0},k:"f",t:"Start: sin x"},{p:{a:1,b:2,c:0,d:0},k:"b",t:"b = 2 staucht: Periode π"},
+        {p:{a:1,b:2,c:PI/4,d:0},k:"c",t:"c = π/4 schiebt nach rechts"},{p:{a:2,b:2,c:PI/4,d:0},k:"a",t:"a = 2 streckt: bis 2 und −2"},
+        {p:{a:2,b:2,c:PI/4,d:1},k:"d",t:"d = 1 hebt an: Mittellinie y = 1"}],zi=0;
+function zusammen(){
+  var b=W.bild($("pz"),{x0:-PI-0.3,x1:2*PI+0.3,y0:-2.6,y1:3.6,lx:1,ly:1,schrift:24}),s=ZS[zi];b.gitter();
+  if(zi>0)b.kurve(ZS[zi-1].p,F.grau,[10,9],3);
+  if(s.k==="d")b.waag(1,F.d);
+  b.kurve(s.p,F[s.k],null,5);
+  $("tz").innerHTML=W.glHTML(s.p,true,false).replace(/^/,"<i>y</i> = ");
+  $("uz").innerHTML=zi?'<b style="color:'+F[s.k]+'">'+s.t+'</b>'+(zi>0?" – grau: der Schritt davor":""):"Alles zusammen, Schritt für Schritt";
+  $("schritt").textContent=zi<ZS.length-1?"Nächster Schritt ("+(zi+1)+" von "+(ZS.length-1)+") →":"Noch einmal von vorn";
+}
+$("schritt").addEventListener("click",function(){zi=(zi+1)%ZS.length;zusammen()});zusammen();
+$("zuden").addEventListener("click",function(){$("aufg").scrollIntoView({behavior:"smooth",block:"start"})});
+
+// ---------- Aufgaben ----------
+var A=[],i=0,richtig=0,ende=false,fertig=false;
+function fenster(l){var hi=1.4,lo=-1.4;l.forEach(function(p){hi=Math.max(hi,p.d+Math.abs(p.a));lo=Math.min(lo,p.d-Math.abs(p.a))});
+  return {x0:-PI-0.25,x1:2*PI+0.25,y0:Math.floor(lo)-0.5,y1:Math.ceil(hi)+0.5,lx:1,ly:1,schrift:22}}
+function karte(p,o){var b=document.createElement("button");b.type="button";var c=document.createElement("canvas");c.width=820;c.height=Math.round(820*(o.y1-o.y0)/(o.x1-o.x0)*0.62);
+  b.appendChild(c);var g=W.bild(c,o);g.gitter();g.kurve(GR,F.grau,[10,9],3);g.kurve(p,"#1f6fb2",null,5);b._p=p;return b}
+function hilfe(a){var p=a.soll,l=[];var t=function(k,s){return '<b style="color:'+F[k]+'">'+s+'</b>'};
+  if(p.a!==1&&p.a>0)l.push(t("a","a = "+W.zahlText(p.a))+" streckt: Hochpunkt bei "+W.zahlText(p.a+p.d)+", Tiefpunkt bei "+W.zahlText(p.d-p.a)+".");
+  if(p.a<0)l.push(t("a","a negativ")+" spiegelt die Welle an der Mittellinie: Sie startet abwärts.");
+  if(p.b!==1)l.push(t("b","b = "+W.zahlH(p.b))+(p.b>1?" staucht":" dehnt")+": Periode "+W.bruch("2π",W.zahlH(p.b))+" = "+W.piText(2*PI/p.b)+".");
+  if(p.c!==0)l.push(t("c",(p.c>0?"x − ":"x + ")+W.piH(Math.abs(p.c)))+" schiebt um "+W.piH(Math.abs(p.c))+" nach "+(p.c>0?"rechts":"links")+".");
+  if(p.d!==0)l.push(t("d","d = "+W.zahlText(p.d))+(p.d>0?" hebt":" senkt")+" die ganze Welle: Mittellinie y = "+W.zahlText(p.d)+".");
+  return l.join("<br>");
+}
+function zeige(){
+  var a=A[i],o=fenster([a.soll].concat(a.falsch)),w=$("wahl");
+  $("nr").textContent="Aufgabe "+(i+1)+" von "+A.length;
+  var erst=REIHE.indexOf(a.art)===i&&NEU[a.art];$("neu").hidden=!erst;if(erst)$("neu").textContent=NEU[a.art];
+  $("ri").textContent=richtig+" richtig";$("bar").style.width=(i/A.length*100)+"%";
+  $("gl").innerHTML=W.glHTML(a.soll,false);$("fr").hidden=false;$("meld").innerHTML="";$("weiter").hidden=true;
+  w.innerHTML="";var l=[a.soll].concat(a.falsch);l=mische(l,Math.random);
+  l.forEach(function(p){var b=karte(p,o);b.addEventListener("click",function(){tipp(b)});w.appendChild(b)});
+  fertig=false;
+}
+function tipp(b){
+  if(fertig)return;fertig=true;var a=A[i],ok=W.gleich(b._p,a.soll),w=$("wahl");
+  Signal.blitz(ok);
+  if(ok){richtig++;b.className="r";$("ri").textContent=richtig+" richtig";setTimeout(naechste,1000);return}
+  b.className="f";[].forEach.call(w.children,function(c){if(c!==b)c.hidden=true});$("fr").hidden=true;
+  var m=$("meld");m.innerHTML='Dein Graph gehört zu <span style="font-family:Cambria Math,Times New Roman,serif;white-space:nowrap">'+W.glHTML(b._p,false,false).replace(/^/,"<i>y</i> = ")+'</span>.';
+  Signal.knopf(m,function(span){span.innerHTML='<div class="hilfe">'+hilfe(a)+'</div>'},function(){
+    [].forEach.call(w.children,function(c){if(W.gleich(c._p,a.soll)){c.hidden=false;c.className="r";w.insertBefore(c,w.firstChild)}});
+  });
+  $("weiter").hidden=false;$("weiter").textContent=i<A.length-1?"Weiter":"Auswerten";
+}
+function naechste(){i++;if(i>=A.length){fertig=false;return schluss()}zeige()}
+function schluss(){
+  ende=true;$("bar").style.width="100%";$("nr").textContent="Fertig";$("neu").hidden=true;$("gl").innerHTML="";$("fr").hidden=true;$("wahl").innerHTML="";
+  var n=Math.min(A.length,i+(fertig?1:0));
+  $("meld").innerHTML='<b>'+richtig+' von '+n+'</b> beim ersten Tippen richtig.'+(n===A.length&&richtig>=A.length-2?' Die vier Parameter sitzen.':' Schau dir oben die Übersicht noch einmal an und starte neu.');
+  $("weiter").hidden=false;$("weiter").textContent="Noch einmal";$("auf").hidden=true;
+}
+$("weiter").addEventListener("click",function(){if(ende){start();return}naechste()});
+$("auf").addEventListener("click",function(){if(!ende)schluss()});
+function start(){A=reihe(Math.random);i=0;richtig=0;ende=false;$("auf").hidden=false;zeige()}
+start();
+})();
+</script>
+</body></html>
