@@ -1,39 +1,92 @@
-# Bauanweisung Alltagsblatt und Block – Zwischenstand bis v4 (24.11.2026)
+# Bauanweisung Alltagsblatt und Block – Stand: 30.11.2026 (Register bis 30.11.3)
 
 Die eine Stelle für die Form (mathe-nachhilfe plan.md Register 24.11.5): Werkstatt und Bestellung bauen danach; der
-Bestellauftrag verweist nur hierher. Zwischenstand, gesammelt aus dem Register; wird durch v4 ersetzt, sobald der Lehrer den
-Pilot abnimmt. Schreibweise und Lösungen wie bisher: mathe-nachhilfe allgemein.md 2.3a, Sek II fhr/loesung/
-auftrag-kurvendiskussion.md; Aufgabenstellung: alltagsblatt.md 4.2a.
+Bestellauftrag verweist nur hierher. Jede Formentscheidung des Registers („Wirkt: … bauanweisung“) steht hier mit ihrer
+Nummer; mathe-nachhilfe werkzeuge/form-gleich.py prüft das und die Stand-Zeile (Register bis = letzte Formnummer).
+Zwischenstand, gesammelt aus dem Register; wird durch v4 ersetzt, sobald der Lehrer den Pilot abnimmt. Schreibweise und
+Lösungen wie bisher: mathe-nachhilfe allgemein.md 2.3a, Sek II fhr/loesung/auftrag-kurvendiskussion.md; Aufgabenstellung:
+alltagsblatt.md 4.2a. Widersprechen sich zwei Registerzeilen, gilt die jüngere; die ältere steht hier als „ersetzt“.
 
 ## Wofür
 Ein Stück für eine Stunde am Tisch: ein abgeschlossener Schritt, den der normale Schüler seiner Klasse in einem Zug schafft.
 Der Starke nimmt weniger, der Schwache bekommt auf Bestellung mehr oder ein Stück davor. Kurz ist besser als lang –
 nachbestellen geht (allgemein.md 2.1). Gelobte Blätter sind Anschauung, nicht Vorlage (24.11.4).
+- Lagen: Erstkontakt (neu: verstehen und sicher können), Fortsetzung (kurz aufgreifen, weiter im Faden), Wiedereinstieg
+  (vergessen: knapp abrufen, dann Verbinden und Ende); schwach/normal/stark sind Ausprägungen, die Stoffart gehört zum Thema
+  (24.11.8 Richtung, 25.11.6).
+- Rolle: Berater. Vorschläge des Lehrers sind Anregung, nicht Wortlaut; eigene Meinung mit Grund (30.11.3).
+
+## Stück und Lieferung
+- Geliefert wird ein Stück je Bestellung: die erste Station eines vorher geplanten Weges, ein abgeschlossener Schritt mit
+  Anfang und Ende; geschnitten wird nur am Blockende, jeder Block beginnt auf neuer Seite (16.11.16, 17.11.11, 14.11.26).
+  Auf ausdrückliches Wort das ganze Blatt; Prüfungsblatt und Basiszettel bleiben ganz.
+- Jeder Schüler bekommt sein eigenes Blatt mit eigenem QR-Code, auch zwei Schüler desselben Kurses (11.11.2).
+- Wiederholung der letzten Stunde („<Name> Einstieg“): höchstens eine halbe Seite (17.11.16).
+- Eine Web-App als Pflicht-Stück ist ein eigenes Stück zwischen den Seiten (QR-Zettel), nicht auf dem Blatt (13.11.10; für
+  das freiwillige Angebot ersetzt durch 22.11.12, siehe Kopf und Rand).
 
 ## Aufbau
-- Sichtbar gegliedert, wenig Text. Zwischen den Aufgaben kein Kommentar.
+- Sichtbar gegliedert, wenig Text. Auf dem Blatt keine Kommentare, Hinweise, Erklärtexte, Entwurfsvermerke oder
+  Zusatzfragen – auch nicht zwischen den Aufgaben (30.11.3).
 - Was der Schüler schon können muss, steht als Aufgaben am Anfang („Das kennst du schon“), nicht am Ende.
 - Wenige Nummern; Varianten derselben Sache sind Teilaufgaben einer Nummer, die ihre Form wechseln.
-- Am Ende eines Teilgebiets die Übersicht statt Merkseite und Zusammenfassung (22.11.13); ein Check mit Stufen, bei dem
-  Fehler in abhängigen Aufgaben vorgemerkt werden (22.11.15).
+- Am Ende eines Teilgebiets die Übersicht statt Merkseite und Zusammenfassung: aus der Datei des Gebiets, Wortlaut auf Blatt
+  und Übersicht derselbe, „Das kennst du schon“ trägt ihre Zeilen wörtlich; eine Seite, ohne Prosa (22.11.13). Ein Check mit
+  Stufen, bei dem Fehler in abhängigen Aufgaben vorgemerkt werden; die Abhängigkeit steht beim Bau im Check (22.11.15).
 - Jeder Block mit neuem Vorgehen („So gehst du vor“) hat ein vorgerechnetes Beispiel als Tafelbild; Blöcke nur zum Üben
-  oder Deuten ohne. „Mit Beispiel“ und „ohne Beispiel“ in der Bestellung gehen vor (30.11.2, ersetzt 14.11.24).
-  Im Arbeitsteil steht es nach „So gehst du vor“ (30.11.1).
+  oder Deuten ohne. „Mit Beispiel“ und „ohne Beispiel“ in der Bestellung gehen vor (30.11.2, ersetzt 14.11.24 und „ohne
+  Beispiel“ aus 12.11.1). Im Arbeitsteil steht es nach „So gehst du vor“ (30.11.1).
+- Die festen Bausteine des Erstkontakts (17.11.4) sind ersetzt durch Einstieg und Arbeitsteil (30.11.1), Vorgehen und
+  Musterlösung (26.11.1) und Gegeben/Gesucht nach 22.11.14.
+- Wiedereinstieg: Übersicht → Antippen (je Handgriff eine Teilaufgabe, Unterschiede durch Auswahl, nicht durch Erklären) →
+  Verbinden und Ende als dieselben Blöcke wie im Erstkontakt. Gebaut werden immer Antippen und ein Auffang-Block (Erkennen und
+  Aufstellen, glatte Zahlen, dieselben Nummern); was wegfällt (stark ohne Antippen, schwach mit Auffangen), setzt das
+  Programm. Keine Diagnose; Handwerk (Umformen, Wurzel) nicht im Gebiet (25.11.4, auf Probe).
+- Fassungen schwach/normal/stark: ein fein gestufter Block, Marken an Teilaufgaben und ganzen Nummern; das Programm druckt
+  drei Fassungen; die Schulform teilt nur das Ende (25.11.5, auf Probe).
+- Kein Block mit Lückenschema; eine einzelne Aufgabe damit darf vorkommen. Testblatt und Heft zum Alleinlernen nur live
+  (25.11.6).
+
+## Vorgehen, Musterlösung, Kasten (begriffe.md § 1, 26.11.1)
+- Vorgehen, auf dem Blatt „So gehst du vor: <wofür>“: das Rezept eines Verfahrens – wenige Etappen, allgemein, ohne Zahlen;
+  jede Etappe heißt nach ihrem Zwischenziel. Nie als „Merke“ (26.11.1, 30.11.3).
+- Musterlösung, auf dem Blatt „Beispiel“: eine Aufgabe mit Zahlen, die dem Vorgehen folgt, mit den Etappennamen, links mit
+  Balken abgesetzt; Tafelbild, der Grund jeder Zeile rechts daneben. Gleichartiges gleich behandelt, jede Zeile zeigt, woher
+  sie kommt (30.11.3, 29.11.7).
+- Kasten: nur was man auswendig weiß – Formel, Definition, Regel; nicht jedes Verfahren hat einen (26.11.1). Höchstens eine
+  Formel zum Merken, hervorgehoben; alle anderen Formen entstehen durch Umstellen (α/360° = x/2π statt x = α/180° · π); keine
+  Fallregeln „X gesucht → Rechenart“ (30.11.3, 14.11.8; ersetzt „ohne Kasten“ aus 12.11.1).
 
 ## Aufgaben
 - Ohne Rückfrage verständlich; der Auftrag steht bei der Teilaufgabe, nie vorab im Kopf der Nummer. Führen über mehr und
   kleinere Teilaufgaben, nicht über Hinweise (23.11.8).
-- Wählt der Schüler vor dem Rechnen das Werkzeug, steht Gegeben/Gesucht bei allen Aufgaben dieser Art (22.11.14).
+- Wenige Aufgaben je Punkt (30.11.3).
+- Wählt der Schüler vor dem Rechnen das Werkzeug, steht Gegeben/Gesucht bei allen Aufgaben dieser Art (22.11.14); sonst nur,
+  wo er auswählen oder übersetzen muss, nie als bloßes Abschreiben (19.11.8).
 - Glatte Zahlen vorn: die ersten Teilaufgaben einer Art mit ganzen, glatten Werten; Kommazahl, Bruch, Einheit kommen
   später als eigenes Merkmal (25.11.5).
-- Ein Verfahren steht als „So gehst du vor“ (Vorgehen in Etappen, Register 26.11.1, begriffe.md § 1), nicht als „Merke“.
-- Schreibweise der Geraden: y = m x + n (allgemein.md); Lösungen Sek II: Ansatz allgemein, dann mit Zahlen, Rechnung ⇒
-  Schluss (18.10.2, auftrag-kurvendiskussion.md „Form“).
+- Tabellen zum Ausfüllen statt Wertreihen (30.11.3); Wertetabellen zum Ankreuzen tragen a), b), c) (13.11.8).
+- Bogenmaß immer exakt; gerundet wird höchstens einmal je Blatt (30.11.3).
+- Zusammengehöriges bevorzugt am selben Platz, Richtung über Pfeil oder Wort (19.11.3, allgemein.md 2.9).
+- Stolperstellen und Eselsbrücken nur aus aufgabenbank tabellen/tischwissen.csv (Verweis auf die id); Gestrichenes nie
+  (23.11.5).
+- Schreibweisen: Gerade y = m x + n (allgemein.md); Scheitelpunktform y = a(x − d)² + e mit S(d | e), a immer genannt
+  (18.11.9); Sinusfunktion f(x) = a · sin(b(x − c)) + d, Periode 2π/|b| als Bruch (29.11.1); Exponentialfunktion nach dem
+  Sachzusammenhang, in einer Aufgabe eine Form (16.11.17). Originale behalten ihren Wortlaut.
+
+## Satz
+- Gebaut wird von Anfang an in LaTeX, auch Entwurf und Vorschlag an den Lehrer; Brüche als Bruch, nie mit Schrägstrich
+  (30.11.3).
+- Arbeitsraum immer kariert, über die volle Breite (nicht eingerückt) und ausreichend: bemessen an der Lösungsfassung, sonst
+  Nebenblatt (27.11.2, gemeinsam.md „Antwortfeld“). Kein Arbeitsraum, wo nur ein kurzer Eintrag nötig ist – die kurze
+  Antwort steht rechts in derselben Zeile (30.11.3).
 
 ## Bild und Formel
 - Fragt eine Aufgabe nach etwas, das man sehen muss (Quadrant, Einheitskreis, Koordinatensystem, Abbildung), steht die
   Skizze dabei (21.11.13). Sonst reichlich kleine Skizzen: überall, wo eine einen kleinen Vorteil bringt, in der
-  Geometrie immer; keine, wo sie die Antwort verrät oder das Vorstellen geübt wird (29.11.8, auf Probe).
+  Geometrie immer; keine, wo sie die Antwort verrät oder das Vorstellen geübt wird (29.11.8, auf Probe; schärft 19.11.9).
+- Vorgegeben wird nur, was der Schüler nicht selbst zeichnen soll (Einheitskreis: Achsen und Kreis, ohne 1 und Marken;
+  Koordinatensystem: Achsen ohne Einteilung); die Skizze steht rechts neben der Aufgabe; Farbe nur mit Grund (30.11.3).
 - Eine Formel mit Namen steht abgesetzt vor der ersten Aufgabe, die sie braucht (12.11.1); Formel und Figur beieinander, wo
   es passt; die Anordnung ist frei, kein Pflichtkasten (24.11.4). Ein Kasten zeigt die Formel wie im Tafelwerk und nur
   diese; was dort fehlt, rechnet das Beispiel als Tafelbild um (22.10.12).
@@ -42,9 +95,30 @@ nachbestellen geht (allgemein.md 2.1). Gelobte Blätter sind Anschauung, nicht V
   auf Probe).
 
 ## Kopf und Rand (machen die Werkzeuge)
-Titel nur das Thema; Initialen oben links, QR mit L oben rechts, Kennung unten rechts (21.11.12); wo eine Gebietsdatei
-steht, darüber zwei kleine Zeilen mit Gebiet und Blöcken (23.11.1, auf Probe); höchstens ein A-Code für eine Web-App an der
-Stelle, zu der er passt (22.11.12); Ergebnisse kopfüber unten, nicht bei Test und Check (22.11.10).
+Titel nur das Thema; Initialen oben links, QR mit L oben rechts (20 mm, daneben nichts), Kennung unten rechts (21.11.12,
+ersetzt 11.11.6). Kein Blatt ohne Lösungs-QR – auch Muster und Einzelblätter der Werkstatt; ohne nur Lösungsseiten für den
+Lehrer und reine Durchsichten (10.11.9, 12.11.6, 17.11.12; Pflicht auch im Bestell-Chat, 30.11.3). Beim Test heißt der Titel
+„Warm-up“, nicht „5-Minuten-Test“ (13.11.11). Wo eine Gebietsdatei steht, darüber zwei kleine Zeilen mit Gebiet und Blöcken
+(23.11.1, auf Probe); Zeile 2 zeigt die Blöcke in Gruppen, je Gruppe vorn ein kleiner grauer Name aus dem Gerüst (29.11.9, auf
+Probe). Höchstens ein A-Code für eine Web-App an der Stelle, zu der er passt (22.11.12): der Blatt-Bau vermerkt, wo eine App
+passt und ob es eine ähnliche schon gibt – vorher `ls blattbau/r/` und die Kopfkommentare der passenden Seiten lesen –; der
+A-Code mit fester Adresse steht von Anfang an auf dem Blatt (25.11.9, 30.11.3). Ergebnisse kopfüber unten, nicht bei Test und
+Check (22.11.10, ersetzt den Wegfall des Fußes aus 10.11.9). Ein Blatt mit CC-BY-SA-Anteil trägt unten den Quellenvermerk
+(„Aufgabe 3 nach LISUM, CC BY-SA 4.0, bearbeitet“), steht selbst unter BY-SA und nie zusammen mit NC (14.11.4).
+
+## Lösung und Lösungsseite
+- Lösungsseite hinter dem QR: Ergebnis und aufklappbarer Rechenweg je Teilaufgabe, bei Zeichenaufgaben mit Lösungsbild
+  (12.11.6); ein Urteil (✓ ✗ ?) beim Warm-up je Frage, beim Übungsblatt nur an den Stellen, die zeigen, ob der Abschnitt
+  sitzt; Titel ohne Schülernummer, keine Erklärzeile (10.11.11). Absenden ab einer gewählten Zeile, nicht Angetipptes geht
+  als „-“ (10.11.8). Link „Blatt mit Lösungen speichern (PDF)“ nur bei Blättern aus eigenen Aufgaben (10.11.12).
+  Lehreransicht #t=<Kennung>&l=1 ohne Knöpfe (22.11.11).
+- Rechenweg auf der Lösungsseite: Pünktchen ⋮ zwischen den „=“ markieren fehlende Zeilen und klappen sie auf; in der Zeile
+  x₁ = ⋯ = 2; Sek I gerundet vorn, exakt hinter ⋯; Sek II, „exakt“ verlangt und Bogenmaß: exakt sichtbar; die Ansatzzeile
+  bleibt sichtbar (26.11.2, 26.11.3, auf Probe; Bogenmaß 30.11.3).
+- Lösungen Sek II: Ansatz allgemein, dann mit Zahlen, Rechnung ⇒ Schluss (18.10.2, auftrag-kurvendiskussion.md „Form“).
+- Hefte Tipps und Lösungen GK/LK nach pruefung.md § 8 (Bauauftrag Fassung 4): Lösung als Gedankenkette, knapp gegliedert
+  (17.11.3); Aufgabenkopf mit den gegebenen Objekten als Daten, Stichworten je Teilaufgabe nach Bedarf, Teilaufgaben
+  untereinander, schwarze Linie links ohne Farbe (16.11.20).
 
 ## Seiten und Länge
 - Der Einstieg steht vorn – Neu hier, Idee mit Skizze – und endet mit einem Seitenumbruch; er darf halb leer bleiben und
@@ -52,9 +126,18 @@ Stelle, zu der er passt (22.11.12); Ergebnisse kopfüber unten, nicht bei Test u
   kleinem Kopf (Titel, Lösungs-QR, Kennung): Vorlauf, Wörter, So gehst du vor, Beispiel (nur bei neuem Vorgehen), Aufgaben. Der Arbeitsteil
   funktioniert ohne den Einstieg (Wiedereinstieg, vor der Klassenarbeit); beim Erstkontakt liegt der Einstieg immer dabei
   (30.11.1, auf Probe).
+- Die Idee kommt aus Quellen und ist grafisch gestützt, mit Motivation, kein Fließtext aus eigener Hand; je Block einmal
+  (27.11.3, auf Probe; gemeinsam.md).
 - Länge: 2 Seiten sind schön, 3 sind in Ordnung. Würden es 4 oder mehr, wird geschnitten – nach den Grundfällen, wo
   immer sie enden (auch auf Seite 2 oder 3); was danach kommt, wandert hinter den Lösungs-QR, auf dem Blatt steht an der
   Stelle ein Hinweis. Grundfall = was jeder können muss (etwa für eine 4), Marke `grundfall` je Teilaufgabe; Grundfälle
   werden nie ausgelagert (29.11.11).
 - Ein Verfahren aus einem früheren Gebiet wird dort gebaut; ein späterer Block verweist im Vorlauf darauf und baut nur
   das Neue (29.11.12). Beispiel: Tangentengleichung verweist auf Geradengleichung bestimmen (lineare Funktionen, Einheit 4).
+
+## Testvorbereitung nach Liste der Schule (auf Probe, 30.11.3)
+Gilt, wenn ein Blatt auf einen Test nach der Ich-kann-Liste der Schule vorbereitet.
+- Seite „Aus der Formelsammlung“: nur der Wortlaut der Formelsammlung (gerahmt erlaubt), darunter ein Satz „Mehr steht …
+  nicht in der Formelsammlung“; keine eigenen Ergänzungen.
+- Je Punkt der Liste erst der Balken (Abhakkästchen, Nummer am Balken, „Ich kann …“), dann eine Aufgabe in der Form, wie der
+  Test sie verlangt. Aufzählungen aus dem Punkt nicht doppelt – lieber als Tabelle.
