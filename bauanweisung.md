@@ -1,4 +1,4 @@
-# Bauanweisung Alltagsblatt und Block – Stand: 30.11.2026 (Register bis 30.11.5)
+# Bauanweisung Alltagsblatt und Block – Stand: 30.11.2026 (Register bis 30.11.7)
 
 Die eine Stelle für die Form (mathe-nachhilfe plan.md Register 24.11.5): Werkstatt und Bestellung bauen danach; der
 Bestellauftrag verweist nur hierher. Jede Formentscheidung des Registers („Wirkt: … bauanweisung“) steht hier mit ihrer
@@ -33,9 +33,9 @@ nachbestellen geht (allgemein.md 2.1). Gelobte Blätter sind Anschauung, nicht V
 - Am Ende eines Teilgebiets die Übersicht statt Merkseite und Zusammenfassung: aus der Datei des Gebiets, Wortlaut auf Blatt
   und Übersicht derselbe, „Das kennst du schon“ trägt ihre Zeilen wörtlich; ohne Prosa (22.11.13; „eine Seite“ ersetzt durch 30.11.5). Ein Check mit
   Stufen, bei dem Fehler in abhängigen Aufgaben vorgemerkt werden; die Abhängigkeit steht beim Bau im Check (22.11.15).
-- Jeder Block mit neuem Vorgehen („So gehst du vor“) hat ein vorgerechnetes Beispiel als Tafelbild; Blöcke nur zum Üben
+- Jeder Block mit neuem Vorgehen („Algorithmus“) hat ein vorgerechnetes Beispiel als Tafelbild; Blöcke nur zum Üben
   oder Deuten ohne. „Mit Beispiel“ und „ohne Beispiel“ in der Bestellung gehen vor (30.11.2, ersetzt 14.11.24 und „ohne
-  Beispiel“ aus 12.11.1). Im Arbeitsteil steht es nach „So gehst du vor“ (30.11.1).
+  Beispiel“ aus 12.11.1). Im Arbeitsteil steht es nach dem Algorithmus (30.11.1).
 - Die festen Bausteine des Erstkontakts (17.11.4) sind ersetzt durch Einstieg und Arbeitsteil (30.11.1), Vorgehen und
   Musterlösung (26.11.1) und Gegeben/Gesucht nach 22.11.14.
 - Wiedereinstieg: Übersicht → Antippen (je Handgriff eine Teilaufgabe, Unterschiede durch Auswahl, nicht durch Erklären) →
@@ -48,7 +48,7 @@ nachbestellen geht (allgemein.md 2.1). Gelobte Blätter sind Anschauung, nicht V
   (25.11.6).
 
 ## Vorgehen, Musterlösung, Kasten (begriffe.md § 1, 26.11.1)
-- Vorgehen, auf dem Blatt „So gehst du vor: <wofür>“: das Rezept eines Verfahrens – wenige Etappen, allgemein, ohne Zahlen;
+- Vorgehen, auf dem Blatt „Algorithmus: <wofür>“ (30.11.7, ersetzt „So gehst du vor“ aus 26.11.1): das Rezept eines Verfahrens – wenige Etappen, allgemein, ohne Zahlen;
   jede Etappe heißt nach ihrem Zwischenziel. Nie als „Merke“ (26.11.1, 30.11.3).
 - Musterlösung, auf dem Blatt „Beispiel“: eine Aufgabe mit Zahlen, die dem Vorgehen folgt, mit den Etappennamen, links mit
   Balken abgesetzt; Tafelbild, der Grund jeder Zeile rechts daneben. Gleichartiges gleich behandelt, jede Zeile zeigt, woher
@@ -123,7 +123,7 @@ Check (22.11.10, ersetzt den Wegfall des Fußes aus 10.11.9). Ein Blatt mit CC-B
 ## Seiten und Länge
 - Der Einstieg steht vorn – Neu hier, Idee mit Skizze – und endet mit einem Seitenumbruch; er darf halb leer bleiben und
   länger als eine Seite sein, gekürzt wird nie, um ihn auf eine Seite zu bringen. Danach der Arbeitsteil mit eigenem
-  kleinem Kopf (Titel, Lösungs-QR, Kennung): Vorlauf, Wörter, So gehst du vor, Beispiel (nur bei neuem Vorgehen), Aufgaben. Der Arbeitsteil
+  kleinem Kopf (Titel, Lösungs-QR, Kennung): Vorlauf, Wörter, Algorithmus, Beispiel (nur bei neuem Vorgehen), Aufgaben. Der Arbeitsteil
   funktioniert ohne den Einstieg (Wiedereinstieg, vor der Klassenarbeit); beim Erstkontakt liegt der Einstieg immer dabei
   (30.11.1, auf Probe).
 - Die Idee kommt aus Quellen und ist grafisch gestützt, mit Motivation, kein Fließtext aus eigener Hand; je Block einmal
