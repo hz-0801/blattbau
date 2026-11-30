@@ -1,4 +1,4 @@
-# Bauanweisung Alltagsblatt und Block – Stand: 30.11.2026 (Register bis 30.11.3)
+# Bauanweisung Alltagsblatt und Block – Stand: 30.11.2026 (Register bis 30.11.5)
 
 Die eine Stelle für die Form (mathe-nachhilfe plan.md Register 24.11.5): Werkstatt und Bestellung bauen danach; der
 Bestellauftrag verweist nur hierher. Jede Formentscheidung des Registers („Wirkt: … bauanweisung“) steht hier mit ihrer
@@ -21,7 +21,7 @@ nachbestellen geht (allgemein.md 2.1). Gelobte Blätter sind Anschauung, nicht V
   Anfang und Ende; geschnitten wird nur am Blockende, jeder Block beginnt auf neuer Seite (16.11.16, 17.11.11, 14.11.26).
   Auf ausdrückliches Wort das ganze Blatt; Prüfungsblatt und Basiszettel bleiben ganz.
 - Jeder Schüler bekommt sein eigenes Blatt mit eigenem QR-Code, auch zwei Schüler desselben Kurses (11.11.2).
-- Wiederholung der letzten Stunde („<Name> Einstieg“): höchstens eine halbe Seite (17.11.16).
+- Wiederholung der letzten Stunde („<Name> Einstieg“): kurz (17.11.16; Seitenzahl ersetzt durch 30.11.5).
 - Eine Web-App als Pflicht-Stück ist ein eigenes Stück zwischen den Seiten (QR-Zettel), nicht auf dem Blatt (13.11.10; für
   das freiwillige Angebot ersetzt durch 22.11.12, siehe Kopf und Rand).
 
@@ -31,7 +31,7 @@ nachbestellen geht (allgemein.md 2.1). Gelobte Blätter sind Anschauung, nicht V
 - Was der Schüler schon können muss, steht als Aufgaben am Anfang („Das kennst du schon“), nicht am Ende.
 - Wenige Nummern; Varianten derselben Sache sind Teilaufgaben einer Nummer, die ihre Form wechseln.
 - Am Ende eines Teilgebiets die Übersicht statt Merkseite und Zusammenfassung: aus der Datei des Gebiets, Wortlaut auf Blatt
-  und Übersicht derselbe, „Das kennst du schon“ trägt ihre Zeilen wörtlich; eine Seite, ohne Prosa (22.11.13). Ein Check mit
+  und Übersicht derselbe, „Das kennst du schon“ trägt ihre Zeilen wörtlich; ohne Prosa (22.11.13; „eine Seite“ ersetzt durch 30.11.5). Ein Check mit
   Stufen, bei dem Fehler in abhängigen Aufgaben vorgemerkt werden; die Abhängigkeit steht beim Bau im Check (22.11.15).
 - Jeder Block mit neuem Vorgehen („So gehst du vor“) hat ein vorgerechnetes Beispiel als Tafelbild; Blöcke nur zum Üben
   oder Deuten ohne. „Mit Beispiel“ und „ohne Beispiel“ in der Bestellung gehen vor (30.11.2, ersetzt 14.11.24 und „ohne
@@ -128,9 +128,13 @@ Check (22.11.10, ersetzt den Wegfall des Fußes aus 10.11.9). Ein Blatt mit CC-B
   (30.11.1, auf Probe).
 - Die Idee kommt aus Quellen und ist grafisch gestützt, mit Motivation, kein Fließtext aus eigener Hand; je Block einmal
   (27.11.3, auf Probe; gemeinsam.md).
-- Länge: 2 Seiten sind schön, 3 sind in Ordnung. Würden es 4 oder mehr, wird geschnitten – nach den Grundfällen, wo
-  immer sie enden (auch auf Seite 2 oder 3); was danach kommt, wandert hinter den Lösungs-QR, auf dem Blatt steht an der
-  Stelle ein Hinweis. Grundfall = was jeder können muss (etwa für eine 4), Marke `grundfall` je Teilaufgabe; Grundfälle
+- Keine Seitenzahl als Ziel oder Grenze: so viele Seiten wie nötig (30.11.5). Vorrang vor der Länge haben: auf einen
+  Blick lesbar, jede Rechnung als Tafelbild, Rechenraum nach dem Tafelbild der Lösung, Skizzen in der Geometrie, erst
+  definieren, dann fragen. Kurz wird ein Blatt durch Auswahl, nie durch Pressen: nur was der Auftrag oder der Punkt der
+  Liste fordert („antippen reicht“), der Aufgabentext wiederholt den Balken nicht. Leser und Kritiker prüfen zuerst:
+  „Liest ein Schüler das auf einen Blick?“ Nennt der Lehrer in der Bestellung eine Seitenzahl, gilt sie.
+- Zu viel Stoff für die Stunde: geschnitten wird nach den Grundfällen, wo immer sie enden; was danach kommt, wandert hinter
+  den Lösungs-QR, auf dem Blatt steht an der Stelle ein Hinweis (29.11.11; Auslöser „4 Seiten“ ersetzt durch 30.11.5). Grundfall = was jeder können muss (etwa für eine 4), Marke `grundfall` je Teilaufgabe; Grundfälle
   werden nie ausgelagert (29.11.11).
 - Ein Verfahren aus einem früheren Gebiet wird dort gebaut; ein späterer Block verweist im Vorlauf darauf und baut nur
   das Neue (29.11.12). Beispiel: Tangentengleichung verweist auf Geradengleichung bestimmen (lineare Funktionen, Einheit 4).
