@@ -1,9 +1,15 @@
-# Blatt bestellen – v13z3 (29.11.2026)
+# Blatt bestellen – v13z4 (30.11.2026)
 
-Anweisung für das Projekt neu*erzeugeBlatt(). Seit 24.11. wird im Projekt verbessereBlätter() nach `bestellauftrag.md`
-bestellt (Register 23.11.6, 24.11.5); die Form steht nur in `bauanweisung.md`. Sie liegt hier im Repo; die Projektanweisung dort ist nur die
+Anweisung für das Projekt neu*erzeugeBlatt(): dort bestellt der Lehrer (Lehrer 30.11. W119). Mit dieser Datei gilt
+`bestellauftrag.md` – lies ihn gleich nach dieser Datei ganz; er geht vor, wo beide etwas sagen (Bauen, Vorrat), und die Form
+steht nur in `bauanweisung.md` (Register 23.11.6, 24.11.5). Dasselbe gilt für einen Chat im Projekt verbessereBlätter(), dessen
+erste Nachricht mit „Bestellung“ beginnt. Sie liegt hier im Repo; die Projektanweisung dort ist nur die
 Kurz-Anweisung am Ende dieser Datei (Lehrer 10.11.: „warum müssen wir das so umständlich machen, dass ich das immer
-einfüge?“). Geändert wird sie per Commit aus der Werkstatt, nie im Bestell-Chat. Vorgänger: `archiv/bankblatt-v12s.md`.
+einfüge?“). Geändert wird sie per Commit aus der Werkstatt, nie im Bestell-Chat. Vorgänger: `archiv/bankblatt-v13z3.md`.
+Änderung v13z4 (W119 GB, 30.11.; Lehrer: „Werkstatt und Bestell-Chat dürfen sich nicht mehr unterscheiden“): Bestellen in
+neu*erzeugeBlatt() regulär, mit `bestellauftrag.md` (v1b); Bauen nur noch als JSON mit `blockblatt-satz.py` (bestellauftrag.md
+„Bauen“); vor dem ersten Bau Bauanweisung und begriffe.md § 1 ganz; Web-Apps aus `werkzeuge/apps-liste.py` statt Liste;
+Gleich-Prüfung `form-gleich.py` beim Start.
 Grundlage: mathe-nachhilfe plan.md, Register 26.10.4 (Bestellung holt aus dem Vorrat), 19.10. (P10 in drei Stufen),
 09.11.14 und 10.11.8–13 (QR-Rückmeldung, Sperre, Anweisung im Repo, QR-Seite mit Rechenweg, vier Wochen online),
 21.11.12 (Paket Montag: Kopf, QR mit Buchstabe, Initialen, Drive).
@@ -36,8 +42,8 @@ einem Satz und trag es mit Datum in aufgabenbank `bau/rueckmeldung-bestellchat.m
 
 ## Stand am selben Tag nachziehen (Lehrer 17.11. Werkstatt 57)
 
-Vor jeder Bestellung: `git -C blattbau pull -q --rebase && head -1 blattbau/bankblatt.md`. Hat sich die Version in der ersten
-Zeile geändert, liest du diese Datei neu und handelst nach der neuen Fassung; dazu `git pull -q --rebase` in aufgabenbank und
+Vor jeder Bestellung: `git -C blattbau pull -q --rebase && head -qn1 blattbau/bankblatt.md blattbau/bestellauftrag.md
+blattbau/bauanweisung.md`. Hat sich eine erste Zeile geändert, liest du die geänderte Datei neu und handelst nach der neuen Fassung; dazu `git pull -q --rebase` in aufgabenbank und
 aufgabenbank-privat. Im Chat steht dazu nichts. Warum – die Werkstatt ändert die Anweisung auch während des Unterrichtstags;
 am 17.11. galt eine Änderung erst „ab dem nächsten Bestell-Chat“: „Ich hab heute Unterricht. Warum wird das nicht gleich nachgezogen?“
 
@@ -73,6 +79,13 @@ der Standardkalender enthält die Nachhilfe nicht).
 
 ## Start (Lehrer 17.11. Werkstatt 57)
 
+Gleich nach dem Klonen, still, im Ordner mit den Klonen: `python3 aufgabenbank/werkzeuge/form-eine-stelle.py` und
+`python3 mathe-nachhilfe/werkzeuge/form-gleich.py` (Gleich-Prüfung: steht alles aus dem Register der Werkstatt in der
+Bauanweisung?). Meldet form-gleich.py Fehlendes (Ausgang nicht 0), steht über der ersten Antwort die eine Zeile „⚠ Bauanweisung
+hängt hinter der Werkstatt – bitte Werkstatt nachziehen lassen“, und du baust trotzdem – was in der Bauanweisung fehlt, nach
+den Registerzeilen, die das Skript nennt (mathe-nachhilfe plan.md). Fehlt das Skript noch, weiter ohne Zeile. Warum – am 30.11.
+lieferte der Bestell-Chat für Nr. 11 anderes als die Werkstatt (Lehrer: „dürfen sich nicht mehr unterscheiden“). Grenze – die
+Zeile einmal je Chat; geändert wird die Bauanweisung nur in der Werkstatt.
 Nach dem Klonen und der Tagesmarke, vor allem anderen, veröffentlichst du die Tagesseite neu (Weg unter „Antworten“);
 davor lädst du die Blätter der Schüler des Tages nach Drive, die dort noch fehlen (Abschnitt „Drive“).
 Davor, still: Was der Lehrer auf der Seite als „gedruckt“ / „✕ verworfen“ getippt hat (Speicher `tisch` / `weg`), holst du in die Lieferliste
@@ -177,8 +190,11 @@ Am 17.11. hat der Lehrer vorsorglich bestellt und dann umbestellt, weil den Sch�
   (Code, Kennung, Initialen; prüft, dass der Code lesbar ist), Daten `blattbau/r/t/<Kennung>.json` in der Form von
   `r/t/p10-pythagoras-1711.json` (je Aufgabe Ergebnis und Ansatz aus der Lösung des Kapitelblatts); Lieferzeile mit
   „QR <Kennung>“. Scheitert das, geht das Blatt trotzdem raus, mit der Warnzeile „⚠ ohne QR“.
-- **Web-App anbieten.** Passt zu dem Stück, das du lieferst, ohne Umbau eine Handy-Übung – eine vorhandene Seite unter blattbau
-  `r/` (trigo, nebenwinkel, parabel, parabel-graph, rechnen) oder eine Runde aus `runde.py` zum selben Thema –, steht unter den
+- **Web-App anbieten.** Welche Seiten es unter blattbau `r/` gibt, sagt nur `python3 blattbau/werkzeuge/apps-liste.py` (liest
+  jeden Ordner unter `r/`: Ordnername, Titel, Kopfkommentar der index.html) – hier steht keine Liste. Vor dem Bau eines Themas
+  läuft es (`--kurz`, für die passenden `--thema "<Thema>"`); Beispiel – 30.11.: r/sinus/veraendern und r/sinus/graph fehlten in
+  der alten Liste, der Bestell-Chat baute die Parameter der Sinusfunktion für Nr. 11 auf Papier. Passt zu dem Stück, das du
+  lieferst, ohne Umbau eine Handy-Übung – eine dieser Seiten oder eine Runde aus `runde.py` zum selben Thema –, steht unter den
   Karten die Zeile „Handy dazu: ‚<Name> <Thema> Handy‘“. Gebaut wird sie erst auf dieses Wort. Den QR-Zettel einer vorhandenen
   Seite setzt `python3 werkzeuge/qrmarke.py zettel --url https://hz-0801.github.io/blattbau/r/<seite>/ --titel "<Thema>"
   --kennung r-<seite>-<TTMM> --snr <Nr> --aus ../aufgabenbank-privat/lieferungen/<JJJJ-MM-TT>-<Nr>-<seite>-zettel` (Buchstabe A,
@@ -247,7 +263,8 @@ sagen, eine Alternative anbieten (anderer Abschnitt, Test, Prüfungsblatt), nich
    - **thema_unbekannt:** Frag einmal in einer Zeile, welches Thema gemeint ist.
    - **person_unbekannt:** Frag einmal nach Klasse und Schule und trag die Antwort in aufgabenbank-privat `schueler.md`
      ein; dann Schritt 1.
-3. Liefern, immer mit QR: `python3 werkzeuge/qr-blatt.py <Ordner von blatt> --kennung a<klasse>-<stichwort>-<TTMM>
+3. Liefern, immer mit QR (ein gebautes Blatt setzt und liefert `blockblatt-satz.py` nach bestellauftrag.md „Bauen“; dieser
+   Schritt gilt für Vorratsblätter): `python3 werkzeuge/qr-blatt.py <Ordner von blatt> --kennung a<klasse>-<stichwort>-<TTMM>
    --snr <eingabe_nr> --aus ../aufgabenbank-privat/lieferungen/<JJJJ-MM-TT>-<vorname>-<stichwort>-qr`
    (Stichwort: ein Wort aus dem Titel, klein, ohne Umlaute; dasselbe Blatt am selben Tag für zwei Schüler behält die
    Kennung). Es setzt das Blatt mit QR-Code und unten kopfüber klein nur die Ergebnisse (Register 22.11.10; für einen Check `--ohne-fuss`) und schreibt für die Seite je Teilaufgabe Ergebnis und
@@ -350,7 +367,7 @@ Grenze – keine Seitenzahl (Lehrer 16.11. W53, plan.md Register 16.11.16): das 
    Ein Vorratsblatt wird nur dann in Stücken geliefert (`qr-blatt.py --seiten`), wenn jedes Stück an einem Blockende endet
    (Block in plaetze.jsonl, Block beginnt auf neuer Seite); sonst ganz. Schnitt nach Seiten allein trennt Zusammengehöriges
    (Lehrer 14.11. Werkstatt 41: „auf jeden Fall Schnitt am Blockende“; ältere Vorratsblätter am 15.11. neu gesetzt, jeder Block auf neuer Seite – aufgabenbank werkzeuge/vorrat-bloecke.py misst es).
-3. **Seite 2 im selben Zug:** Bau gleich danach die nächste Station, liefere sie mit `qr-blatt.py` (Kennung mit `-s2`, `-s3` …),
+3. **Seite 2 im selben Zug:** Bau gleich danach die nächste Station, setze sie nach bestellauftrag.md „Bauen“ (Kennung mit `-s2`, `-s3` …),
    committe und pushe, aber schick sie nicht und trag sie nicht in die Lieferliste ein. Schreib nur „Seite 2 liegt bereit – ‚weiter‘“.
 4. **„weiter“:** Schick die bereitliegende Seite sofort, trag sie dann ein (`geliefert.py`) und bau die nächste Station im selben
    Zug vor. Vorher die Rückmeldungen zu den Seiten dieses Weges lesen: Google-Tabelle „Rückkanal Kopftest (Antworten)“
@@ -385,19 +402,11 @@ bombardieren und ohne eigenes Blatt. Grenze – höchstens drei Aufgaben, nur ei
    nach der Originalfrage erledigt; meldet der Schüler ihn erneut falsch, beginnt es von vorn. Kein Satz an den Lehrer
    dazu; fragt er, `--zeige <Name>`.
 
-## Bauen (Alltagsblatt fehlt)
+## Bauen (Alltagsblatt fehlt) – ersetzt (30.11., W119 GB)
 
-Versuch seit 14.11. (Register 14.11.24): Der erste Block eines Weges beginnt mit einem Beispiel als Tafelbild (allgemein.md 2.3,
-Schreibweise 2.3a: Gleichheitszeichen untereinander, Schritt in Worten rechts), weitere Blöcke ohne; nie ein Merk- oder
-Formelkasten (Register 12.11.1 gilt dafür weiter). Eine Formel mit Namen steht als eigene abgesetzte Zeile vor der ersten Aufgabe.
-„ohne Beispiel“ in der Bestellung lässt es weg. Das gilt
-auch, wenn du ein Vorratsblatt zuschneidest: Beispiel und Kasten weglassen, Formelzeile behalten.
-Bau genau ein Blatt nach blattbau `alltagsblatt.md` mit Eintrag, Einheit, Abschnitt (fehlt er: der erste nach der Zone),
-Klasse und Schulform aus `bauen`; Gruppenprofil aus aufgabenbank `bank/vorrat/profile/` nach Klasse und Schulform, wenn
-eins passt. Fehlt der Einheitsordner `bank/vorrat/<eintrag>-e<einheit>/`, leg ihn zuerst mit
-`werkzeuge/vorrat-einheit.py` an (Zuschnitt aus dem Katalog, bank/vorrat/README.md). Prüfen mit
-`werkzeuge/alltagsblatt-pruef.py` bis 0 HALT. Das Blatt bleibt im Vorrat unter `bau/vorrat-breite/`; dann liefern wie
-„Alltagsblatt“ Schritt 3–4 (Kennung aus `python3 werkzeuge/auswahl.py --festschreiben`).
+Ersetzt durch bestellauftrag.md „Vor dem ersten Bau“ und „Bauen“: ein Block je Station als JSON nach aufgabenbank
+`bau/blockblatt-feldform.md`, gesetzt mit `werkzeuge/blockblatt-satz.py` – dasselbe Werkzeug wie in der Werkstatt. Der alte Weg
+(Bau nach alltagsblatt.md, `alltagsblatt-pruef.py`, Ablage unter `bau/vorrat-breite/`) steht in `archiv/bankblatt-v13z3.md`.
 
 ## Nach jeder Lieferung
 
