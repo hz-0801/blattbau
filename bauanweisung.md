@@ -16,8 +16,9 @@ nachbestellen geht (allgemein.md 2.1). Gelobte Blätter sind Anschauung, nicht V
 - Wenige Nummern; Varianten derselben Sache sind Teilaufgaben einer Nummer, die ihre Form wechseln.
 - Am Ende eines Teilgebiets die Übersicht statt Merkseite und Zusammenfassung (22.11.13); ein Check mit Stufen, bei dem
   Fehler in abhängigen Aufgaben vorgemerkt werden (22.11.15).
-- Der erste Block eines Weges beginnt mit einem vorgerechneten Beispiel als Tafelbild, weitere Blöcke ohne; „mit Beispiel“
-  und „ohne Beispiel“ in der Bestellung gehen vor (14.11.24, 12.11.1).
+- Jeder Block mit neuem Vorgehen („So gehst du vor“) hat ein vorgerechnetes Beispiel als Tafelbild; Blöcke nur zum Üben
+  oder Deuten ohne. „Mit Beispiel“ und „ohne Beispiel“ in der Bestellung gehen vor (30.11.2, ersetzt 14.11.24).
+  Im Arbeitsteil steht es nach „So gehst du vor“ (30.11.1).
 
 ## Aufgaben
 - Ohne Rückfrage verständlich; der Auftrag steht bei der Teilaufgabe, nie vorab im Kopf der Nummer. Führen über mehr und
@@ -48,7 +49,7 @@ Stelle, zu der er passt (22.11.12); Ergebnisse kopfüber unten, nicht bei Test u
 ## Seiten und Länge
 - Der Einstieg steht vorn – Neu hier, Idee mit Skizze – und endet mit einem Seitenumbruch; er darf halb leer bleiben und
   länger als eine Seite sein, gekürzt wird nie, um ihn auf eine Seite zu bringen. Danach der Arbeitsteil mit eigenem
-  kleinem Kopf (Titel, Lösungs-QR, Kennung): Vorlauf, Wörter, So gehst du vor, Beispiel, Aufgaben. Der Arbeitsteil
+  kleinem Kopf (Titel, Lösungs-QR, Kennung): Vorlauf, Wörter, So gehst du vor, Beispiel (nur bei neuem Vorgehen), Aufgaben. Der Arbeitsteil
   funktioniert ohne den Einstieg (Wiedereinstieg, vor der Klassenarbeit); beim Erstkontakt liegt der Einstieg immer dabei
   (30.11.1, auf Probe).
 - Länge: 2 Seiten sind schön, 3 sind in Ordnung. Würden es 4 oder mehr, wird geschnitten – nach den Grundfällen, wo
