@@ -1,8 +1,10 @@
-# Bauanweisung Alltagsblatt und Block – Stand: 30.11.2026 (Register bis 30.11.7)
+# Bauanweisung Alltagsblatt und Block – Stand: 01.12.2026 (Register bis 30.11.7)
 
 Die eine Stelle für die Form (mathe-nachhilfe plan.md Register 24.11.5): Werkstatt und Bestellung bauen danach; der
 Bestellauftrag verweist nur hierher. Jede Formentscheidung des Registers („Wirkt: … bauanweisung“) steht hier mit ihrer
-Nummer; mathe-nachhilfe werkzeuge/form-gleich.py prüft das und die Stand-Zeile (Register bis = letzte Formnummer).
+Nummer; mathe-nachhilfe werkzeuge/form-gleich.py prüft das, die Stand-Zeile (Register bis = letzte Formnummer), je
+Entscheidung ein Prüfwort im selben Absatz (werkzeuge/form-pruefwort.csv – der Inhalt, nicht nur die Nummer) und was hier
+einem Werkzeug zugeschrieben wird (werkzeuge/form-zusagen.csv).
 Zwischenstand, gesammelt aus dem Register; wird durch v4 ersetzt, sobald der Lehrer den Pilot abnimmt. Schreibweise und
 Lösungen wie bisher: mathe-nachhilfe allgemein.md 2.3a, Sek II fhr/loesung/auftrag-kurvendiskussion.md; Aufgabenstellung:
 alltagsblatt.md 4.2a. Widersprechen sich zwei Registerzeilen, gilt die jüngere; die ältere steht hier als „ersetzt“.
@@ -15,11 +17,16 @@ nachbestellen geht (allgemein.md 2.1). Gelobte Blätter sind Anschauung, nicht V
   (vergessen: knapp abrufen, dann Verbinden und Ende); schwach/normal/stark sind Ausprägungen, die Stoffart gehört zum Thema
   (24.11.8 Richtung, 25.11.6).
 - Rolle: Berater. Vorschläge des Lehrers sind Anregung, nicht Wortlaut; eigene Meinung mit Grund (30.11.3).
+- Themeneigenes steht nur in der Gebietsdatei seines Gebiets (aufgabenbank gebiete/); hierher kommt ein Satz nur, wenn ein
+  Bau ohne ihn danebenlag und er an zwei anderen Gebieten trägt (25.11.7, auf Probe).
 
 ## Stück und Lieferung
 - Geliefert wird ein Stück je Bestellung: die erste Station eines vorher geplanten Weges, ein abgeschlossener Schritt mit
   Anfang und Ende; geschnitten wird nur am Blockende, jeder Block beginnt auf neuer Seite (16.11.16, 17.11.11, 14.11.26).
   Auf ausdrückliches Wort das ganze Blatt; Prüfungsblatt und Basiszettel bleiben ganz.
+- Die Blöcke eines Gebiets stehen vorab fest, statt je Bestellung neu ausgedacht zu werden: Schnitte aus dem Lehrbuch der
+  Schüler und dem Katalog übereinandergelegt, abgeglichen mit dem Gerüst. Prüffrage am Schnitt: Passt der Folgeblock mit in
+  dieselbe Stunde? (25.11.3, auf Probe)
 - Jeder Schüler bekommt sein eigenes Blatt mit eigenem QR-Code, auch zwei Schüler desselben Kurses (11.11.2).
 - Wiederholung der letzten Stunde („<Name> Einstieg“): kurz (17.11.16; Seitenzahl ersetzt durch 30.11.5).
 - Eine Web-App als Pflicht-Stück ist ein eigenes Stück zwischen den Seiten (QR-Zettel), nicht auf dem Blatt (13.11.10; für
@@ -29,7 +36,8 @@ nachbestellen geht (allgemein.md 2.1). Gelobte Blätter sind Anschauung, nicht V
 - Sichtbar gegliedert, wenig Text. Auf dem Blatt keine Kommentare, Hinweise, Erklärtexte, Entwurfsvermerke oder
   Zusatzfragen – auch nicht zwischen den Aufgaben (30.11.3).
 - Was der Schüler schon können muss, steht als Aufgaben am Anfang („Das kennst du schon“), nicht am Ende.
-- Wenige Nummern; Varianten derselben Sache sind Teilaufgaben einer Nummer, die ihre Form wechseln.
+- Wenige Nummern; Varianten derselben Sache sind Teilaufgaben einer Nummer, die ihre Form wechseln. Derselbe Auftrag mit
+  kleinen Änderungen bleibt ein Päckchen; die nächste Nummer bringt einen neuen Auftrag zum selben Rechenweg (24.11.10).
 - Am Ende eines Teilgebiets die Übersicht statt Merkseite und Zusammenfassung: aus der Datei des Gebiets, Wortlaut auf Blatt
   und Übersicht derselbe, „Das kennst du schon“ trägt ihre Zeilen wörtlich; ohne Prosa (22.11.13; „eine Seite“ ersetzt durch 30.11.5). Ein Check mit
   Stufen, bei dem Fehler in abhängigen Aufgaben vorgemerkt werden; die Abhängigkeit steht beim Bau im Check (22.11.15).
@@ -41,9 +49,11 @@ nachbestellen geht (allgemein.md 2.1). Gelobte Blätter sind Anschauung, nicht V
 - Wiedereinstieg: Übersicht → Antippen (je Handgriff eine Teilaufgabe, Unterschiede durch Auswahl, nicht durch Erklären) →
   Verbinden und Ende als dieselben Blöcke wie im Erstkontakt. Gebaut werden immer Antippen und ein Auffang-Block (Erkennen und
   Aufstellen, glatte Zahlen, dieselben Nummern); was wegfällt (stark ohne Antippen, schwach mit Auffangen), setzt das
-  Programm. Keine Diagnose; Handwerk (Umformen, Wurzel) nicht im Gebiet (25.11.4, auf Probe).
+  Programm. Keine Diagnose; Handwerk (Umformen, Wurzel) nicht im Gebiet (25.11.4, auf Probe). Stand 01.12.: Der Setzer
+  kann Antippen und Auffang-Block noch nicht (mathe-nachhilfe plan.md § 4, Weg Schritt 3).
 - Fassungen schwach/normal/stark: ein fein gestufter Block, Marken an Teilaufgaben und ganzen Nummern; das Programm druckt
-  drei Fassungen; die Schulform teilt nur das Ende (25.11.5, auf Probe).
+  drei Fassungen; die Schulform teilt nur das Ende (25.11.5, auf Probe). Stand 01.12.: Der Setzer druckt noch keine
+  Fassungen; die Daten kennen `grundfall` und `stern`, nicht schwach/normal/stark (plan.md § 4, Weg Schritt 3).
 - Kein Block mit Lückenschema; eine einzelne Aufgabe damit darf vorkommen. Testblatt und Heft zum Alleinlernen nur live
   (25.11.6).
 
@@ -55,7 +65,8 @@ nachbestellen geht (allgemein.md 2.1). Gelobte Blätter sind Anschauung, nicht V
   sie kommt (30.11.3, 29.11.7).
 - Kasten: nur was man auswendig weiß – Formel, Definition, Regel; nicht jedes Verfahren hat einen (26.11.1). Höchstens eine
   Formel zum Merken, hervorgehoben; alle anderen Formen entstehen durch Umstellen (α/360° = x/2π statt x = α/180° · π); keine
-  Fallregeln „X gesucht → Rechenart“ (30.11.3, 14.11.8; ersetzt „ohne Kasten“ aus 12.11.1).
+  Fallregeln „X gesucht → Rechenart“, auch nicht in Idee oder Algorithmus – der Setzer meldet sie (30.11.3, 14.11.8;
+  ersetzt „ohne Kasten“ aus 12.11.1).
 
 ## Aufgaben
 - Ohne Rückfrage verständlich; der Auftrag steht bei der Teilaufgabe, nie vorab im Kopf der Nummer. Führen über mehr und
@@ -80,6 +91,8 @@ nachbestellen geht (allgemein.md 2.1). Gelobte Blätter sind Anschauung, nicht V
 - Arbeitsraum immer kariert, über die volle Breite (nicht eingerückt) und ausreichend: bemessen an der Lösungsfassung, sonst
   Nebenblatt (27.11.2, gemeinsam.md „Antwortfeld“). Kein Arbeitsraum, wo nur ein kurzer Eintrag nötig ist – die kurze
   Antwort steht rechts in derselben Zeile (30.11.3).
+- Die Werkzeuge halten nur bei Datenfehlern (Feld fehlt, Verweis ins Leere); was Richtung ist, melden sie, und der Kritiker
+  beurteilt jede Meldung (25.11.8, auf Probe).
 
 ## Bild und Formel
 - Fragt eine Aufgabe nach etwas, das man sehen muss (Quadrant, Einheitskreis, Koordinatensystem, Abbildung), steht die
@@ -135,7 +148,8 @@ Check (22.11.10, ersetzt den Wegfall des Fußes aus 10.11.9). Ein Blatt mit CC-B
   „Liest ein Schüler das auf einen Blick?“ Nennt der Lehrer in der Bestellung eine Seitenzahl, gilt sie.
 - Zu viel Stoff für die Stunde: geschnitten wird nach den Grundfällen, wo immer sie enden; was danach kommt, wandert hinter
   den Lösungs-QR, auf dem Blatt steht an der Stelle ein Hinweis (29.11.11; Auslöser „4 Seiten“ ersetzt durch 30.11.5). Grundfall = was jeder können muss (etwa für eine 4), Marke `grundfall` je Teilaufgabe; Grundfälle
-  werden nie ausgelagert (29.11.11).
+  werden nie ausgelagert (29.11.11). Den Schnitt entscheidet der Block: Jede Nummer nach dem letzten Grundfall trägt
+  `hinter_qr` – true oder false; fehlt die Angabe, meldet der Setzer es.
 - Ein Verfahren aus einem früheren Gebiet wird dort gebaut; ein späterer Block verweist im Vorlauf darauf und baut nur
   das Neue (29.11.12). Beispiel: Tangentengleichung verweist auf Geradengleichung bestimmen (lineare Funktionen, Einheit 4).
 
