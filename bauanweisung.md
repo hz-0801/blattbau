@@ -1,4 +1,4 @@
-# Bauanweisung Alltagsblatt und Block – Stand: 01.12.2026 (Register bis 30.11.7)
+# Bauanweisung Alltagsblatt und Block – Stand: 03.12.2026 (Register bis 03.12.1)
 
 Die eine Stelle für die Form (mathe-nachhilfe plan.md Register 24.11.5): Werkstatt und Bestellung bauen danach; der
 Bestellauftrag verweist nur hierher. Jede Formentscheidung des Registers („Wirkt: … bauanweisung“) steht hier mit ihrer
@@ -120,14 +120,41 @@ Check (22.11.10, ersetzt den Wegfall des Fußes aus 10.11.9). Ein Blatt mit CC-B
 („Aufgabe 3 nach LISUM, CC BY-SA 4.0, bearbeitet“), steht selbst unter BY-SA und nie zusammen mit NC (14.11.4).
 
 ## Lösung und Lösungsseite
-- Lösungsseite hinter dem QR: Ergebnis und aufklappbarer Rechenweg je Teilaufgabe, bei Zeichenaufgaben mit Lösungsbild
+- Lösungsseite hinter dem QR: je Teilaufgabe Tipp, Ergebnis und Lösungsweg in der Form 03.12.1 (vorher „Ergebnis und
+  aufklappbarer Rechenweg“), bei Zeichenaufgaben mit Lösungsbild
   (12.11.6); ein Urteil (✓ ✗ ?) beim Warm-up je Frage, beim Übungsblatt nur an den Stellen, die zeigen, ob der Abschnitt
   sitzt; Titel ohne Schülernummer, keine Erklärzeile (10.11.11). Absenden ab einer gewählten Zeile, nicht Angetipptes geht
   als „-“ (10.11.8). Link „Blatt mit Lösungen speichern (PDF)“ nur bei Blättern aus eigenen Aufgaben (10.11.12).
   Lehreransicht #t=<Kennung>&l=1 ohne Knöpfe (22.11.11).
 - Rechenweg auf der Lösungsseite: Pünktchen ⋮ zwischen den „=“ markieren fehlende Zeilen und klappen sie auf; in der Zeile
-  x₁ = ⋯ = 2; Sek I gerundet vorn, exakt hinter ⋯; Sek II, „exakt“ verlangt und Bogenmaß: exakt sichtbar; die Ansatzzeile
+  x₁ = ⋯ = 2; Sek I im Lösungsweg gerundet vorn, exakt hinter ⋯ – im Reiter Ergebnis steht
+  exakt, dann gerundet (03.12.1); Sek II, „exakt“ verlangt und Bogenmaß: exakt sichtbar; die Ansatzzeile
   bleibt sichtbar (26.11.2, 26.11.3, auf Probe; Bogenmaß 30.11.3).
+- Form der Lösungsseite, fest (03.12.1; Lehrer 03.12.: „die Regeln auf der QR-Seite, damit bin ich ja sehr zufrieden … das
+  musst du mal definitiv festhalten, damit, wenn ich ein neues Blatt bei dir bestelle, diese Regeln noch eingehalten
+  werden“). Gilt für jede Seite hinter einem Lösungs-QR: bestelltes Blatt, Vorrat, Prüfungsheft. Muster: aufgabenbank-privat
+  bau/darstellung-2026-11-24/9-loesungsseite-probe/loesungsseite-K5.html, erstes ganzes Heft bau/loesung-pruefung-w134/.
+  Je Teilaufgabe drei Reiter Tipp · Ergebnis · Lösungsweg, immer nur eine Aufgabe offen.
+  - Tipp, gestuft: sichtbar der Einstieg – Skizze, wo der Gedanke am Bild hängt, und Stichpunkte mit dem Begriff vorn,
+    keine ganzen Sätze; hinter ⋯ die Tiefe – die Formel oder der Satz in Worten. Er verrät weder Rechnung noch Ergebnis.
+    Keine Obergrenze in Zahlen (eine Obergrenze wird ausgeschöpft).
+  - Ergebnis: nur, was der Schüler mit seinem Heft vergleicht – kurz, ohne Satz und ohne Begründung; exakt, dann
+    gerundet; beim Ankreuzen das Kästchen und sein Inhalt in kürzester Form. Nichts fett: Rahmen und Doppelstrich tragen
+    die Hervorhebung.
+  - Lösungsweg: beginnt mit dem Gegebenen – Bild, Tabelle oder Diagramm der Aufgabe klein und selbst nachgezeichnet, das
+    Benutzte markiert, damit niemand blättert; „Gegeben/Gesucht“ nur, wo Angaben zu sammeln sind. Zeilen mit dem Befehl
+    am Strich; zugeklappt so knapp wie eine gute Papierlösung, antippbar die Zwischenzeilen, die ein Schwacher schreibt
+    (Befehl grob, dann fein; ⋮ zwischen den Zeilen, ⋯ in der Zeile). Die allgemeine Formel vor den Zahlen, wo man wählen
+    oder umstellen muss; keine Taschenrechner-Schritte; Antwortsatz bei Sachaufgaben. Der in der Schule gewohnte Weg steht
+    sichtbar, ein kürzerer oder anderer als Alternative hinter einer Marke, mit Namen, Ausgangszeile und allen Schritten
+    (Dreisatz als Tabelle über 1 % sichtbar, „· 5“ dahinter).
+  - Daten und Werkzeug: Die Lösung eines Blatts wird einmal geschrieben, je Lösungszeile eine Datenzeile (Kennung · Nr ·
+    Art · Text · Befehl grob · Befehl fein · Sicht · Pfeil · Markierung · Vorgabe); die Seite setzt das Programm aus den
+    Lösungsdaten, ohne Modell, und es hält an, wenn einer Teilaufgabe Tipp, Ergebnis oder Weg fehlt oder zum vorgegebenen
+    Bild die Skizze im Lösungsweg.
+  - Grenze: kein fremder Wortlaut und kein Ausschnitt aus Heft oder Buch auf der Seite; Stochastik, Vektorgeometrie und
+    Analysis Sek II sind am Muster noch nicht geprüft, dort zuerst eine Gegenprobe; Einzelheiten auf Probe – trägt ein Satz
+    am nächsten Blatt nicht, kommt die Revision.
 - Lösungen Sek II: Ansatz allgemein, dann mit Zahlen, Rechnung ⇒ Schluss (18.10.2, auftrag-kurvendiskussion.md „Form“).
 - Hefte Tipps und Lösungen GK/LK nach pruefung.md § 8 (Bauauftrag Fassung 4): Lösung als Gedankenkette, knapp gegliedert
   (17.11.3); Aufgabenkopf mit den gegebenen Objekten als Daten, Stichworten je Teilaufgabe nach Bedarf, Teilaufgaben
