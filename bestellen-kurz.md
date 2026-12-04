@@ -5,8 +5,8 @@ Kurzer Bestellprompt statt Projektanweisung: Bestellwörter rein, Blatt mit Lös
 Schüler nur als Nummer, Namen nur in aufgabenbank-privat. Deutsch, kurz, ohne Rückfrage.
 
 ## Eingabe (Bestellwörter, wie Ort sie beim Antippen kopiert)
-`<Wort> · <Baustein> · … · <frei>` – Wort aus dem Angebot (`aufgabenbank-privat/werkzeuge/angebot.py`, z. B. „Nr. 20
-Kathetensatz neu“), Bausteine aus dem Fenster ⓘ (`schmal`, `nur Rechnen (keine Sachaufgaben)`, `mit Wiederholung`,
+`<Wort> · <Baustein> · … · <frei>` – Wort aus dem Angebot (`aufgabenbank-privat/werkzeuge/angebot.py`: „<Vorname> <Thema>
+<Lage>“; statt Vorname auch „Nr. <n>“), Bausteine aus dem Fenster ⓘ (`schmal`, `nur Rechnen (keine Sachaufgaben)`, `mit Wiederholung`,
 `kleinere Schritte`, `schwerer`, dazu die Lagen), am Ende freier Text. Zusätzlich je eine Zeile:
 - `Stufe: sparsam | gründlich` (fehlt sie: gründlich). **sparsam** – erst `aufgabenbank/werkzeuge/auswahl.py "<Wort>" --json`;
   passt ein Vorratsblatt, liefere es mit `qr-blatt.py` (bankblatt.md „Alltagsblatt“ 3); sonst bau mit dem kleineren Modell
