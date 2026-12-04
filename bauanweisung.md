@@ -1,4 +1,4 @@
-# Bauanweisung Alltagsblatt und Block – Stand: 03.12.2026 (Register bis 03.12.1)
+# Bauanweisung Alltagsblatt und Block – Stand: 04.12.2026 (Register bis 04.12.1)
 
 Die eine Stelle für die Form (mathe-nachhilfe plan.md Register 24.11.5): Werkstatt und Bestellung bauen danach; der
 Bestellauftrag verweist nur hierher. Jede Formentscheidung des Registers („Wirkt: … bauanweisung“) steht hier mit ihrer
@@ -135,6 +135,11 @@ Check (22.11.10, ersetzt den Wegfall des Fußes aus 10.11.9). Ein Blatt mit CC-B
   werden“). Gilt für jede Seite hinter einem Lösungs-QR: bestelltes Blatt, Vorrat, Prüfungsheft. Muster: aufgabenbank-privat
   bau/darstellung-2026-11-24/9-loesungsseite-probe/loesungsseite-K5.html, erstes ganzes Heft bau/loesung-pruefung-w134/.
   Je Teilaufgabe drei Reiter Tipp · Ergebnis · Lösungsweg, immer nur eine Aufgabe offen.
+- Satz über der Teilaufgabe einer Prüfung (04.12.1; Lehrer 04.12. W140): Zum Erkennen steht über den Reitern ein Satz.
+  FHR und P10 (Aufgaben frei zugänglich): der Anfang der Teilaufgabe wörtlich, bis etwa 12 Wörter, dann „…“. Abitur
+  (Originalprüfungen des Verlags): eigener Satz mit den Daten der Aufgabe (Funktion, Punkt, Stelle), höchstens sechs Wörter am
+  Stück aus dem Heft. Beispiel GK 2025 1.1 b: „b) Skizziere die zweite Tangente an G, die parallel zu t (Tangente in
+  P(4|1)) verläuft.“ Grenze: kein Sachtext über den Satz hinaus; Stichwort allein reicht nicht.
   - Tipp, gestuft: sichtbar der Einstieg – Skizze, wo der Gedanke am Bild hängt, und Stichpunkte mit dem Begriff vorn,
     keine ganzen Sätze; hinter ⋯ die Tiefe – die Formel oder der Satz in Worten. Er verrät weder Rechnung noch Ergebnis.
     Keine Obergrenze in Zahlen (eine Obergrenze wird ausgeschöpft).
