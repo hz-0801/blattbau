@@ -1,8 +1,8 @@
 # Übergabe Bestellprompt Fassung 1 (05.12.2026, ~11:00 MEZ)
 
 1. **Ziel:** Fassung 1 des Bestellprompts mit Holger fertigstellen und freigeben; danach erste Probeläufe (P1–P5).
-2. **Grundlage:** `prompt/entwurf-f1.md` (Entwurf d, 4.790 Zeichen; Bau liest zusätzlich 27.663) · `prompt/zweck.md` (freigegeben, Maßstab + Anthropic-Prüfliste) · `/mnt/project-files/wissen.md` · `bauanweisung.md`/`blockblatt-feldform.md` (Form, hier nur gelesen).
-3. **Stand:** Entwurf a → d in drei Runden mit Holger; ein blinder Kritiker (Opus) lief über Entwurf b, Befunde 2–6 und 10–14 übernommen. Holger hat Entwurf d noch nicht beurteilt.
+2. **Grundlage:** `prompt/entwurf-f1.md` (Entwurf e, Zeichen siehe Commit; Bau liest zusätzlich 27.663) · `prompt/zweck.md` (freigegeben, Maßstab + Anthropic-Prüfliste) · `/mnt/project-files/wissen.md` · `bauanweisung.md`/`blockblatt-feldform.md` (Form, hier nur gelesen).
+3. **Stand (12 Uhr):** Zweck Satz 3 neu, Satz 8 (Buch/Prüfung/Foto) ergänzt, freigegeben. Entwurf e = d + Buchweg + Abschnitt „Originale“ (MSA/FHR frei, Abitur nicht; „Buch dabei“ → fremd, sonst Zwillinge) + Kritikerbefunde 1, 3–7, 9–16 (Bilder behalten, Grundfall-Bild bleibt). Davor: Entwurf a → d in drei Runden mit Holger; ein blinder Kritiker (Opus) lief über Entwurf b, Befunde 2–6 und 10–14 übernommen. Holger hat Entwurf d noch nicht beurteilt.
 4. **Entschieden (Holger, 05.12.):**
    - Form gehört nicht in den Prompt: Runden, Schreibweise, Musterlösung, Bausteinliste. Runden nicht wieder vorlegen.
    - Rolle: Brandenburg/Rahmenlehrplan ja; Klassenspanne und „3–5 Schüler“ nein.

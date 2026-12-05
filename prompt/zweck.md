@@ -1,6 +1,6 @@
 # Zweck des Bestellprompts
 
-Stand: 05.12.2026, von Holger freigegeben; Satz 3 neu gefasst 05.12. 12 Uhr. Maßstab für jede Fassung von bestellprompt.md; die Sätze bilden, an das Modell gerichtet, den Kern von Fassung 1.
+Stand: 05.12.2026, von Holger freigegeben; Satz 3 neu gefasst und Satz 8 ergänzt 05.12. 12 Uhr. Maßstab für jede Fassung von bestellprompt.md; die Sätze bilden, an das Modell gerichtet, den Kern von Fassung 1.
 
 Zum Lesen: Holger gibt Mathe-Nachhilfe und bestellt Arbeitsblätter; „der Bau“ ist das Modell, das aus seiner Bestellung Blatt und Lösung schreibt; „Bauanweisung“ ist die Datei, die Form und Satz der Blätter festlegt.
 
@@ -11,6 +11,7 @@ Zum Lesen: Holger gibt Mathe-Nachhilfe und bestellt Arbeitsblätter; „der Bau�
 5. Der Bau sieht für sich auf der Landkarte des Gebiets, was davor liegt und wohin es führt, weil sich nur daraus ein guter Aufbau ergibt; aufs Blatt kommt nur das Stück, das die bestellte Situation braucht, davon aber so viel, dass der Schüler es am Ende sicher kann.
 6. Ist keine Situation genannt, beginnt das Stück leicht und steigt bis zum Anspruch der Klassenstufe.
 7. Wie das Blatt aussieht, regelt die Bauanweisung, weil die Form an einer Stelle stehen muss; der Bau entscheidet, was auf das Blatt kommt und in welcher Folge. Das Nachbessern fertiger Blätter gehört nicht zu diesem Zweck.
+8. Kommt die Bestellung vom Buch, einer Prüfung oder einem Foto, sind die angetippten Aufgaben mit Holgers Wunsch der Kern des Blatts, weil es dann genau zu dem passt, was in der Schule läuft. Der Bau wählt aus, ordnet und ergänzt, bis ein Stück entsteht.
 
 ## Für Fassung 1 (aus dem Kritikerlauf)
 - Satz 3 beschreibt Holgers Bestellung; an das Modell gerichtet wird daraus „Lies aus der Bestellung: …“, sonst droht eine Geschichte auf dem Blatt.
