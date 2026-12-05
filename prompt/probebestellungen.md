@@ -12,7 +12,9 @@ verschiedenen.
 | P3 | Vergessenes mitten im Thema | `Nr. 7 · Klasse 10 · braucht für die quadratische Ergänzung wieder die binomischen Formeln · Wiedereinstieg` |
 | P4 | vor dem Test, Liste der Schule | `Nr. 12 · Klasse 8 Oberschule · Test am Donnerstag: lineare Funktionen – Steigung ablesen, Gerade zeichnen, Punktprobe · er verwechselt m und n` |
 | P5 | nicht die erste Stunde, mit Vorlauf | `Nr. 5 · Klasse 11 · Ableitungsregeln: Potenzregel sitzt, heute Summen- und Faktorregel · Fortsetzung · mit Wiederholung` |
-| P6 | Nachbessern | `Blatt <Kennung aus P1>: weniger Aufgaben, mehr Skizzen` |
+
+P6 (Nachbessern) ist herausgenommen (05.12., Holger): Nachbessern gehört nicht zum Zweck des Bestellprompts und
+bekommt einen eigenen Text.
 
 ## Prüffragen am PDF (aus „Was gute Blätter gut macht“)
 1. Sieht Holger auf einen Blick, für wen und wofür das Blatt ist?
