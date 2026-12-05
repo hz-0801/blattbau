@@ -8,5 +8,6 @@
    - Holger 05.12.: Ort kommt zuerst; die Form der Bestellung ergibt sich erst aus der Arbeit am Ort. Der Prompt wird später an den Bestellungen aus Ort gemessen und daran angepasst.
    - Holgers Urteil zu h; Restrisiken in `bewertung-g.md` (Handgriff-Satz, Anlaufzeit Landkarte, Seltenes beim Wiedereinstieg).
    - Werkstatt: Bauanweisung regelt in gelesenen Abschnitten selbst Inhalt/Folge, verweist auf private Dateien, Wiedereinstiegs-Folge kann der Setzer nicht; „kein Nachsatz runde auf“ fehlt dort.
+   - Abgleich mit der Werkstatt (bankblatt.md, bestellauftrag.md) in `prompt/abgleich-bankblatt.md`: 38 Punkte, 17 in h, 11 in Bauanweisung/Feldform/Setzer (3 davon in Abschnitten, die der Bau nicht liest), 10 fehlen. Echte Lücken: Bedeutung der Bestellwörter (mehr / schwerer / zu schwer) und Gebietsdateien (privat in aufgabenbank, Bau erreicht sie nicht). Entscheidung Holger offen.
    - Auftrag an baueOrt() wurde Holger am 05.12. im Thread gegeben.
 6. **Nächster Schritt:** Wenn Ort Bestellungen liefert: Probebestellungen daraus neu fassen, Entwurf h dagegen prüfen, dann P1 mit frischem Unteragenten (Kosten vorher nennen).
