@@ -24,3 +24,15 @@ verschiedenen.
 
 ## Ergebnisse
 Je Lauf eine Zeile: Datum · Fassung · Probe · Modell · Dauer · Token · Seiten · Urteil Holger · was folgt.
+
+- 05.12. · Fassung 0 · P1 · Opus hoch, Unteragent im Werkstatt-Chat · 7 min · 167.044 · 5 (Einstieg und 4 Seiten Arbeitsteil; Nr. 4 hinter dem QR) · Urteil offen · Daten und PDFs in `prompt/laeufe/2026-12-05-p1-fassung0/`; die Lösungsseite ist nicht online (der Push des Unteragenten wurde abgelehnt); Befunde unten.
+- 05.12. · Fassung 0 · P2 · Opus 5.5 · Mittel, Thread im Projekt bestelleBlatt() · Bestellung 04:16, Lösungsseite auf main 04:21 · Token: im Projekt unter Nutzung · Seiten: im Thread · Urteil offen · Kennung `a9-scheitelform-0512`; der Thread pushte direkt nach main.
+
+## Befunde aus P1 (Bericht des Laufs und Blick der Werkstatt, 05.12.) – noch ohne Urteil von Holger
+1. Gebietskopf: Die Feldform verlangt `kopf.gebiet`, wo eine Gebietsdatei steht. Die Gebietsdateien liegen nicht in blattbau, der Prompt erlaubt nur blattbau. Der Kopf blieb ohne Lage im Gebiet; den Weg hat der Lauf selbst entworfen.
+2. `schmal` gegen `hinter_qr`: „Nur Grundfälle aufs Blatt“ geht nur je Nummer. Eine Teilaufgabe ohne Grundfall in einer Nummer mit Grundfall bleibt stehen. Ob die leichte Schlussaufgabe bei `schmal` bleibt, steht nirgends. Am Blatt: Nummern 1, 2, 3, 5 – die 4 liegt hinter dem QR.
+3. Initialen und Nummer: Der Prompt sagt „Initialen aus der Bestellung“, P1 nennt nur eine Nummer. `--snr` steht nicht im Prompt.
+4. Felder fehlen: Die benannte, abgesetzte Formel (Bauanweisung) und der „Tipp“ der Lösungsseite (Form 03.12.1) haben kein Feld in der Feldform.
+5. Aufgehalten haben: sympy fehlte, die Installation wurde abgelehnt · die Lesbarkeitsprüfung meldet auf fast jeder Seite Textanteil über 40 %, sagt aber nicht, was zu ändern ist · die Skizzen sind in TikZ von Hand gerechnet, eine Vorlage für das rechtwinklige Dreieck mit p, q und h fehlt.
+6. Am PDF gesehen: Rechnungen und Kurzlösungen der Nummern 1, 2, 3 und 5 stimmen (nachgerechnet) · 5 Seiten für Stoff von etwa drei – der Einstieg ist halb leer, Seite 3/4 zu einem Drittel, Seite 4/4 zur Hälfte · der Blocksatz neben der Dachskizze reißt Lücken in Aufgabe 5.
+
