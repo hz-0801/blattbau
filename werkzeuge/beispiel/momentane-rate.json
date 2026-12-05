@@ -1,0 +1,287 @@
+{
+ "feldform": "blockblatt 2",
+ "block": "momentane-rate",
+ "art": "verfahren",
+ "wortlaut": "eigen",
+ "quelle": "Beispiel für den Setzer (W147, blattbau werkzeuge/beispiel): Runde W119 Block B4, Fassung b; Wortlaut eigen; Idee nach Fundamente 10 S. 220 Bsp. 3",
+ "lage": {
+  "situation": "Erstkontakt",
+  "niveau": "normal",
+  "klasse": "10 Gymnasium"
+ },
+ "kopf": {
+  "gebiet": "Differentialrechnung",
+  "teilgebiete": [
+   "Ableiten",
+   "Kurvendiskussion"
+  ],
+  "teilgebiet": "Ableiten",
+  "kette": [
+   "Mittlere Änderungsrate",
+   "Steigung am Graphen: Tangente",
+   "Ableitung mit der h-Methode",
+   "Momentane Änderungsrate in der Sache",
+   "Ableitungsfunktion",
+   "Tangentengleichung",
+   "Rechnung zur Frage wählen"
+  ],
+  "gruppen": [
+   {
+    "name": "an einer Stelle",
+    "bloecke": [
+     {
+      "name": "Mittlere Änderungsrate",
+      "kurz": "Mittlere Rate"
+     },
+     {
+      "name": "Steigung am Graphen: Tangente",
+      "kurz": "Tangente"
+     },
+     {
+      "name": "Ableitung mit der h-Methode",
+      "kurz": "h-Methode"
+     },
+     {
+      "name": "Momentane Änderungsrate in der Sache",
+      "kurz": "Momentane Rate"
+     }
+    ]
+   },
+   {
+    "name": "überall",
+    "bloecke": [
+     {
+      "name": "Ableitungsfunktion",
+      "kurz": "Ableitungsfunktion"
+     },
+     {
+      "name": "Tangentengleichung",
+      "kurz": "Tangentengleichung"
+     }
+    ]
+   },
+   {
+    "name": "verbinden",
+    "bloecke": [
+     {
+      "name": "Rechnung zur Frage wählen",
+      "kurz": "Rechnung wählen"
+     }
+    ]
+   }
+  ],
+  "aktuell": "Momentane Änderungsrate in der Sache",
+  "titel": "Momentane Änderungsrate"
+ },
+ "neu": [
+  "Bisher hast du die Ableitung an einer Stelle mit der h-Methode berechnet: die Steigung der Tangente.",
+  "Jetzt beschreibt die Funktion eine Größe in der Sache, oft über die Zeit $t$. Dann heißt dieselbe Zahl auch \\textbf{momentane Änderungsrate}."
+ ],
+ "idee": {
+  "frage": "Ein Radfahrer fährt los. Wie schnell ist er genau nach $4$ Sekunden? Der Graph zeigt seinen Weg $s$ in Metern nach $t$ Sekunden.",
+  "schritte": [
+   "Sekante von $0$ bis $4$: $8$\\,m in $4$ Sekunden, Steigung $2$. Im Mittel fährt er $2\\,\\tfrac{\\text{m}}{\\text{s}}$ – die \\textbf{mittlere} Änderungsrate.",
+   "Tangente bei $t_0 = 4$: Steigung $3$. Genau jetzt fährt er $3\\,\\tfrac{\\text{m}}{\\text{s}}$ – die \\textbf{momentane} Änderungsrate $s'(4)$. Das zeigt der Tacho.",
+   "Rechnen kannst du $s'(4)$ wie jede Ableitung: mit der h-Methode."
+  ],
+  "skizze_tikz": "\\begin{tikzpicture}[x=0.8cm,y=0.8cm]\n\\draw[mbgitter,line width=0.3pt,step=0.5] (0,0) grid (5,10.5);\n\\draw[->,line width=0.6pt] (0,0) -- (5.4,0) node[right,font=\\small] {$t$ \\scriptsize in Sekunden};\n\\draw[->,line width=0.6pt] (0,0) -- (0,10.9) node[above,font=\\small] {$s$ \\scriptsize in Metern};\n\\foreach \\x in {1,2,3,4} \\node[below,font=\\scriptsize] at (\\x,-0.05) {$\\x$};\n\\foreach \\y in {2,4,6,8,10} \\node[left,font=\\scriptsize] at (-0.03,\\y) {$\\y$};\n\\draw[line width=1.1pt,domain=0:4.75,samples=60] plot (\\x,{0.25*\\x*\\x+\\x});\n% Sekante von 0 bis 4: Steigung 2\n\\draw[line width=0.6pt,black!55] (0,0) -- (4.4,8.8) node[right,font=\\scriptsize,black!70] {Sekante};\n% Tangente bei t0 = 4: Steigung 3\n\\draw[line width=0.8pt,dashed] (2.4,3.2) -- (4.65,9.95) node[right,font=\\scriptsize] {Tangente};\n% Steigungsdreieck an der Tangente: 1 s nach rechts, 3 m nach oben\n\\draw[dotted,line width=0.8pt] (3,5) -- (4,5) -- (4,8);\n\\node[below,font=\\scriptsize] at (3.5,5) {$\\Delta t = 1$};\n\\node[right,font=\\scriptsize] at (4,6.5) {$\\Delta s = 3$};\n\\fill (0,0) circle (1.6pt);\n\\fill (4,8) circle (1.8pt) node[left,font=\\small,xshift=-2pt,yshift=3pt] {$P$};\n\\end{tikzpicture}",
+  "quellen": "Fundamente 10 (2024) S. 220 Bsp. 3, S. 221 Nr. 9 (Sekante – Durchschnittsgeschwindigkeit, Tangente – Momentangeschwindigkeit)"
+ },
+ "woerter": [
+  {
+   "wort": "Änderungsrate",
+   "schreibweise": "z.\\,B. $\\tfrac{\\text{m}}{\\text{s}}$",
+   "bedeutung": "wie stark sich eine Größe je Einheit einer anderen ändert, meist je Zeiteinheit"
+  },
+  {
+   "wort": "mittlere Änderungsrate",
+   "schreibweise": "$\\dfrac{s(b) - s(a)}{b - a}$",
+   "bedeutung": "im Mittel von $a$ bis $b$: Steigung der Sekante"
+  },
+  {
+   "wort": "momentane Änderungsrate",
+   "unter": "beim Weg: Momentangeschwindigkeit",
+   "schreibweise": "$s'(t_0)$",
+   "bedeutung": "genau bei $t_0$: Ableitung, Steigung der Tangente"
+  }
+ ],
+ "vorgehen": {
+  "titel": "Momentane Änderungsrate $s'(t_0)$ berechnen und deuten",
+  "etappen": [
+   {
+    "name": "Ansatz",
+    "text": "$s'(t_0) = \\lim\\limits_{h \\to 0}\\dfrac{s(t_0 + h) - s(t_0)}{h}$ hinschreiben"
+   },
+   {
+    "name": "rechnen",
+    "text": "$t_0$ einsetzen und rechnen wie bei der h-Methode"
+   },
+   {
+    "name": "deuten",
+    "text": "Zahl mit Einheit (Einheit von $s$ je Einheit von $t$) in einen Satz: „Genau nach … ist er … schnell“ oder „Genau nach … ändert sich … um … je …“"
+   }
+  ],
+  "schluss": "$s(t_0)$: wie viel. \\ $s'(t_0)$: wie schnell es sich genau dann ändert.\\\\ positiv: nimmt zu \\textperiodcentered\\ negativ: nimmt ab"
+ },
+ "beispiel": {
+  "aufgabe": "Ein Stein fällt in einen Brunnen. Nach $t$ Sekunden ist er $s(t) = 5t^2$ Meter tief gefallen. Wie schnell fällt er genau nach $1$ Sekunde?",
+  "gegeben": "$s(t) = 5t^2,\\quad t_0 = 1$",
+  "gesucht": "$s'(1)$ mit Einheit",
+  "zeilen": [
+   {
+    "etappe": "Ansatz",
+    "tex": "s'(t_0) = \\lim\\limits_{h \\to 0}\\dfrac{s(t_0 + h) - s(t_0)}{h}"
+   },
+   {
+    "etappe": "rechnen",
+    "tex": "s'(1) = \\lim\\limits_{h \\to 0}\\dfrac{\\bigl[5\\,(1 + h)^2\\bigr] - \\bigl[5 \\cdot 1^2\\bigr]}{h}",
+    "vermerk": "$t_0 = 1$ einsetzen"
+   },
+   {
+    "etappe": "rechnen",
+    "vermerk": "ausmultiplizieren",
+    "tex": "= \\lim\\limits_{h \\to 0}\\dfrac{\\bigl[5 + 10h + 5h^2\\bigr] - \\bigl[5\\bigr]}{h}"
+   },
+   {
+    "etappe": "rechnen",
+    "vermerk": "zusammenfassen",
+    "tex": "= \\lim\\limits_{h \\to 0}\\dfrac{10h + 5h^2}{h}"
+   },
+   {
+    "etappe": "rechnen",
+    "vermerk": "durch $h$ kürzen",
+    "tex": "= \\lim\\limits_{h \\to 0}\\,(10 + 5h)"
+   },
+   {
+    "etappe": "rechnen",
+    "vermerk": "$h \\to 0$",
+    "tex": "= 10"
+   },
+   {
+    "etappe": "deuten",
+    "tex": "s'(1) = 10\\,\\tfrac{\\text{m}}{\\text{s}}"
+   }
+  ],
+  "antwort": "Genau $1$ Sekunde nach dem Loslassen fällt der Stein mit $10\\,\\tfrac{\\text{m}}{\\text{s}}$.",
+  "skizze_tikz": "\\begin{tikzpicture}[x=1cm,y=1cm]\n\\fill[black!12] (-1.45,0) rectangle (-1.05,-2.4);\n\\fill[black!12] (1.05,0) rectangle (1.45,-2.4);\n\\draw[line width=0.6pt] (-1.05,0) -- (-1.05,-2.4) (1.05,0) -- (1.05,-2.4);\n\\draw[line width=0.6pt] (-1.8,0) -- (-1.05,0) (1.05,0) -- (1.8,0);\n\\draw[dotted,line width=0.6pt] (-1.05,0) -- (1.05,0);\n\\fill (0.05,-1.33) circle (2.2pt);\n\\draw[->,line width=0.6pt] (0.05,0) -- (0.05,-1.25) node[midway,right,font=\\scriptsize] {$s(t)$};\n\\end{tikzpicture}"
+ },
+ "vorab_verweis": [
+  {
+   "block": "Mittlere Änderungsrate",
+   "gebiet": "Differentialrechnung",
+   "vorhanden": true
+  },
+  {
+   "block": "Ableitung mit der h-Methode",
+   "gebiet": "Differentialrechnung",
+   "vorhanden": true
+  }
+ ],
+ "aufgaben": [
+  {
+   "nr": 1,
+   "ort": "vorab",
+   "kopf": "Das brauchst du gleich.",
+   "teile": [
+    {
+     "text": "Ein Radfahrer ist nach $2$ Sekunden $6$\\,m weit und nach $5$ Sekunden $21$\\,m weit gefahren. Wie schnell fährt er von Sekunde $2$ bis $5$ im Mittel?",
+     "musterloesung": [
+      "\\dfrac{s(b) - s(a)}{b - a} &= \\dfrac{21 - 6}{5 - 2}",
+      "&= \\dfrac{15}{3} = 5\\ \\tfrac{\\text{m}}{\\text{s}}"
+     ],
+     "ergebnis": "$5\\,\\tfrac{\\text{m}}{\\text{s}}$"
+    },
+    {
+     "text": "Wie schreibt man die Steigung der Tangente an den Graphen von $s$ an der Stelle $t_0$?",
+     "musterloesung_text": "$s'(t_0)$, die Ableitung von $s$ an der Stelle $t_0$",
+     "ergebnis": "$s'(t_0)$",
+     "raum": 1
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "kopf": "Ein Radfahrer rollt einen Hang hinunter. Nach $t$ Sekunden hat er $s(t) = t^2 + 2t$ Meter zurückgelegt.",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Berechne die momentane Änderungsrate genau nach $3$ Sekunden.",
+     "musterloesung": [
+      "s'(t_0) &= \\lim\\limits_{h \\to 0}\\dfrac{s(t_0 + h) - s(t_0)}{h}",
+      "s'(3) &= \\lim\\limits_{h \\to 0}\\dfrac{\\bigl[(3 + h)^2 + 2\\,(3 + h)\\bigr] - \\bigl[3^2 + 2 \\cdot 3\\bigr]}{h}",
+      "&= \\lim\\limits_{h \\to 0}\\dfrac{\\bigl[15 + 8h + h^2\\bigr] - \\bigl[15\\bigr]}{h} = \\dots = \\lim\\limits_{h \\to 0}\\,(8 + h)",
+      "&= 8\\ \\tfrac{\\text{m}}{\\text{s}}"
+     ],
+     "ergebnis": "$s'(3) = 8\\,\\tfrac{\\text{m}}{\\text{s}}$"
+    },
+    {
+     "grundfall": true,
+     "text": "Schreibe einen Satz: Was bedeutet $s'(3)$ für den Radfahrer?",
+     "musterloesung_text": "Genau nach $3$ Sekunden fährt er mit $8\\,\\tfrac{\\text{m}}{\\text{s}}$.",
+     "ergebnis": "genau nach 3 Sekunden fährt er mit 8\\,$\\tfrac{\\text{m}}{\\text{s}}$"
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "kopf": "In einer Badewanne sind nach $t$ Minuten $V(t)$ Liter Wasser. Es gilt $V(3) = 140$ und $V'(3) = -20$.",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Kreuze die richtige Aussage an.\\par\\smallskip\n$\\square$\\ Nach $3$ Minuten sind $20$ Liter in der Wanne.\\par\n$\\square$\\ Genau nach $3$ Minuten fließen $20$ Liter je Minute ab.\\par\n$\\square$\\ Genau nach $3$ Minuten fließt Wasser hinein.",
+     "musterloesung_text": "die zweite: $V'(3) = -20 < 0$, die Menge nimmt ab",
+     "ergebnis": "die zweite Aussage",
+     "raum": 1
+    },
+    {
+     "grundfall": true,
+     "text": "Schreibe einen Satz zu $V(3) = 140$.",
+     "musterloesung": [
+      "&\\text{Nach 3 Minuten sind 140 Liter in der Wanne.}"
+     ],
+     "ergebnis": "140 Liter sind in der Wanne"
+    }
+   ]
+  }
+ ],
+ "wozu": {
+  "nr": 4,
+  "text": "Auf der Autobahn misst eine Abschnittskontrolle die Zeit für eine lange Strecke, ein Blitzer misst an einer Stelle. Erlaubt sind $100\\,\\tfrac{\\text{km}}{\\text{h}}$. Ein Auto braucht für die $10$\\,km genau $6$ Minuten – im Mittel also $100\\,\\tfrac{\\text{km}}{\\text{h}}$.\\par\\smallskip\\noindent\\hspace*{1.6em}\\begin{tikzpicture}[x=1cm,y=1cm]\n\\draw[line width=2.2pt,black!25] (0,0) -- (7,0);\n\\draw[line width=0.8pt] (1,-0.35) -- (1,0.35) node[above,font=\\scriptsize] {Start};\n\\draw[line width=0.8pt] (6,-0.35) -- (6,0.35) node[above,font=\\scriptsize] {Ende};\n\\draw[<->,line width=0.5pt] (1,-0.55) -- (6,-0.55) node[midway,below,font=\\scriptsize] {$10$\\,km: Abschnittskontrolle};\n\\fill (3.8,0.25) rectangle (4.1,0.55);\n\\node[above,font=\\scriptsize] at (3.95,0.55) {Blitzer};\n\\end{tikzpicture}",
+  "teile": [
+   {
+    "text": "Kann der Blitzer dasselbe Auto mit $120\\,\\tfrac{\\text{km}}{\\text{h}}$ gemessen haben? Begründe mit mittlerer und momentaner Änderungsrate.",
+    "musterloesung": [
+     "&\\text{Ja. } 100\\ \\tfrac{\\text{km}}{\\text{h}} \\text{ ist nur die mittlere Änderungsrate über die ganze Strecke.}",
+     "&\\text{Der Blitzer misst die momentane – sie kann kurz höher sein.}"
+    ],
+    "ergebnis": "ja"
+   }
+  ]
+ },
+ "wiederholung": {
+  "teile": [
+   {
+    "grundfall": true,
+    "text": "Ein Ball rollt eine Rampe hinab: $s(t) = t^2$ ($s$ in Metern, $t$ in Sekunden). Berechne $s'(3)$ und schreibe einen Satz dazu.",
+    "musterloesung": [
+     "s'(t_0) &= \\lim\\limits_{h \\to 0}\\dfrac{s(t_0 + h) - s(t_0)}{h}",
+     "s'(3) &= \\lim\\limits_{h \\to 0}\\dfrac{\\bigl[(3 + h)^2\\bigr] - \\bigl[3^2\\bigr]}{h} = \\lim\\limits_{h \\to 0}\\dfrac{\\bigl[9 + 6h + h^2\\bigr] - \\bigl[9\\bigr]}{h}",
+     "&= \\dots = \\lim\\limits_{h \\to 0}\\,(6 + h) = 6\\ \\tfrac{\\text{m}}{\\text{s}}",
+     "&\\text{Genau nach 3 Sekunden rollt der Ball mit } 6\\ \\tfrac{\\text{m}}{\\text{s}}\\text{.}"
+    ],
+    "ergebnis": "$s'(3) = 6\\,\\tfrac{\\text{m}}{\\text{s}}$",
+    "raum": 5
+   },
+   {
+    "grundfall": true,
+    "text": "Im Tank sind nach $t$ Minuten $V(t)$ Liter; $V(2) = 50$ und $V'(2) = -10$. Schreibe je einen Satz.",
+    "musterloesung": [
+     "&\\text{Nach 2 Minuten sind 50 Liter im Tank.}",
+     "&\\text{Genau nach 2 Minuten fließen 10 Liter je Minute ab.}"
+    ],
+    "ergebnis": "50 Liter im Tank; genau dann fließen 10 Liter je Minute ab",
+    "raum": 2
+   }
+  ]
+ }
+}
