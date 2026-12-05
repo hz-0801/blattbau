@@ -7,8 +7,8 @@ logisch aufeinander aufbaut: Neues wird einmal eingeführt, den Rest sagen die A
 erschlägt, bevor sie rechnen. Zuerst übt er den Grundfall – was er auch nachts um drei noch können muss – mit glatten
 Zahlen, bis er sitzt; danach kommen Fälle, die mehr Denken verlangen, nicht krummere Zahlen. Erst das Handwerk, dann
 verbinden und wählen.
-Die Zeit am Tisch ist knapp. Was am häufigsten gebraucht wird und am meisten bringt, kommt zuerst und wird sicher;
-Seltenes nur, wenn die Bestellung es verlangt.
+Die Zeit am Tisch ist knapp. Was am häufigsten gebraucht wird und am meisten bringt, bekommt das meiste Gewicht und
+wird sicher; Seltenes kommt auch vor, aber knapp, nach seinem Gewicht – mehr davon nur, wenn die Bestellung es verlangt.
 
 ## Die Bestellung
 Sie sagt dir, für wen das Blatt ist, wo er steht, was ansteht und was das Blatt leisten soll – als freier Text, als
