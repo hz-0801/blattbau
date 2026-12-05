@@ -1,0 +1,310 @@
+{
+ "feldform": "blockblatt 2",
+ "block": "kathetensatz",
+ "art": "verfahren",
+ "wortlaut": "eigen",
+ "kennung": "a9-kathetensatz-b-0512",
+ "quelle": "Bestellung Nr. 20 (05.12.2026): Klasse 9 Gesamtschule, Kathetensatz neu, schmal, Ende leicht. Aufgaben eigen; keine Gebietsdatei einsehbar.",
+ "lage": {
+  "situation": "Erstkontakt",
+  "niveau": "normal, Ende leicht",
+  "klasse": "9 Gesamtschule"
+ },
+ "kopf": {
+  "titel": "Kathetensatz"
+ },
+ "neu": [
+  "Bisher: Im rechtwinkligen Dreieck rechnest du mit dem Satz des Pythagoras $a^2 + b^2 = c^2$.",
+  "Jetzt: Die Höhe $h$ teilt die Hypotenuse $c$ in die Abschnitte $p$ und $q$. Mit dem \\textbf{Kathetensatz} rechnest du mit einer Kathete, der Hypotenuse und einem Abschnitt."
+ ],
+ "idee": {
+  "frage": "Quadrat über der Kathete $a$ oder Rechteck aus $c$ und $p$: Welche Fläche ist größer?",
+  "schritte": [
+   "Die Höhe $h$ teilt die Hypotenuse $c$ in zwei Abschnitte: $p$ liegt an der Kathete $a$, $q$ liegt an der Kathete $b$.",
+   "Miss nach: $a = 3$, $c = 5$, $p = 1{,}8$. Quadrat: $3^2 = 9$. Rechteck: $5 \\cdot 1{,}8 = 9$. Beide sind gleich groß.",
+   "Das gilt in jedem rechtwinkligen Dreieck: $a^2 = c \\cdot p$ und genauso $b^2 = c \\cdot q$."
+  ],
+  "skizze_tikz": "\\begin{tikzpicture}[scale=0.62]\n\\fill[black!14] (5,0) -- (3.2,2.4) -- (5.6,4.2) -- (7.4,1.8) -- cycle;\n\\fill[black!14] (3.2,0) rectangle (5,-5);\n\\draw[line width=0.6pt] (5,0) -- (3.2,2.4) -- (5.6,4.2) -- (7.4,1.8) -- cycle;\n\\draw[line width=0.6pt] (3.2,0) rectangle (5,-5);\n\\draw[line width=0.9pt] (0,0) -- (5,0) -- (3.2,2.4) -- cycle;\n\\draw[dashed,line width=0.6pt] (3.2,2.4) -- (3.2,0);\n\\draw[line width=0.4pt] (2.92,2.19) -- (3.13,1.91) -- (3.41,2.12);\n\\node[below left,font=\\small] at (0,0) {$A$}; \\node[below right,font=\\small] at (5,0) {$B$}; \\node[above,font=\\small] at (3.2,2.4) {$C$};\n\\node[above left,font=\\small] at (1.6,1.2) {$b$}; \\node[font=\\small] at (3.95,0.95) {$a$};\n\\node[left,font=\\small] at (3.2,1.0) {$h$};\n\\node[above,font=\\small] at (1.6,0) {$q$}; \\node[above,font=\\small] at (4.25,0) {$p$};\n\\node[font=\\small] at (5.3,2.1) {$a^2$};\n\\node[font=\\small] at (4.1,-2.5) {$c \\cdot p$};\n\\draw[<->,line width=0.4pt] (2.8,0) -- (2.8,-5) node[midway,left,font=\\small] {$c$};\n\\end{tikzpicture}",
+  "quellen": "Flächenbeweis nach Euklid, Elemente I.47 (Quadrat über der Kathete = Rechteck aus Hypotenuse und anliegendem Abschnitt); übliche Darstellung im Schulbuch Klasse 9"
+ },
+ "woerter": [
+  {
+   "wort": "Hypotenuse",
+   "schreibweise": "$c$",
+   "bedeutung": "die Seite gegenüber dem rechten Winkel, die längste Seite"
+  },
+  {
+   "wort": "Katheten",
+   "schreibweise": "$a$, $b$",
+   "bedeutung": "die beiden Seiten am rechten Winkel"
+  },
+  {
+   "wort": "Hypotenusenabschnitte",
+   "unter": "$p + q = c$",
+   "schreibweise": "$p$, $q$",
+   "bedeutung": "die Höhe $h$ teilt $c$ in zwei Stücke; $p$ liegt an $a$, $q$ liegt an $b$"
+  },
+  {
+   "wort": "Kathetensatz",
+   "schreibweise": "$a^2 = c \\cdot p$\\quad $b^2 = c \\cdot q$",
+   "bedeutung": "Kathete hoch 2 = Hypotenuse mal der Abschnitt, der an dieser Kathete liegt"
+  }
+ ],
+ "vorgehen": {
+  "titel": "Eine Strecke mit dem Kathetensatz berechnen",
+  "etappen": [
+   {
+    "name": "zuordnen",
+    "text": "In der Skizze die Kathete suchen und den Abschnitt, der an ihr liegt"
+   },
+   {
+    "name": "Ansatz",
+    "text": "Kathete$^2$ = Hypotenuse $\\cdot$ anliegender Abschnitt hinschreiben, mit den Buchstaben"
+   },
+   {
+    "name": "einsetzen und lösen",
+    "text": "Werte einsetzen, nach der fehlenden Strecke umstellen, Einheit dazu"
+   }
+  ],
+  "schluss": "Probe: Jede Kathete ist kürzer als die Hypotenuse, jeder Abschnitt auch."
+ },
+ "beispiel": {
+  "aufgabe": "Berechne die Kathete $a$.",
+  "gegeben": "$c = 9$\\,cm,\\quad $p = 4$\\,cm",
+  "gesucht": "$a$",
+  "skizze_tikz": "\\begin{tikzpicture}[scale=0.62]\n\\coordinate (A) at (0,0); \\coordinate (B) at (5,0); \\coordinate (C) at (3.2,2.4); \\coordinate (F) at (3.2,0);\n\\draw[line width=0.9pt] (A) -- (B) -- (C) -- cycle;\n\\draw[dashed,line width=0.6pt] (C) -- (F);\n\\draw[line width=0.4pt] (2.92,2.19) -- (3.13,1.91) -- (3.41,2.12);\n\\draw[line width=0.4pt] (2.95,0) -- (2.95,0.25) -- (3.2,0.25);\n\\node[below left,font=\\small] at (A) {$A$}; \\node[below right,font=\\small] at (B) {$B$}; \\node[above,font=\\small] at (C) {$C$};\n\\node[above left,font=\\small] at (1.6,1.2) {$b$}; \\node[above right,font=\\small] at (4.1,1.2) {$a$};\n\\node[left,font=\\small] at (3.2,0.9) {$h$};\n\\node[below,font=\\small] at (1.6,0) {$q$}; \\node[below,font=\\small] at (4.1,0) {$4$\\,cm};\n\\draw[<->,line width=0.4pt] (0,-0.75) -- (5,-0.75) node[midway,below,font=\\small] {$c = 9$\\,cm};\n\\end{tikzpicture}",
+  "zeilen": [
+   {
+    "etappe": "zuordnen",
+    "tex": "p \\text{ liegt an } a"
+   },
+   {
+    "etappe": "Ansatz",
+    "tex": "a^2 = c \\cdot p"
+   },
+   {
+    "etappe": "einsetzen und lösen",
+    "vermerk": "einsetzen",
+    "tex": "a^2 = 9 \\cdot 4"
+   },
+   {
+    "etappe": "einsetzen und lösen",
+    "tex": "a^2 = 36 \\qquad \\mid \\sqrt{\\phantom{x}}"
+   },
+   {
+    "etappe": "einsetzen und lösen",
+    "tex": "a = 6\\ \\text{cm}"
+   }
+  ],
+  "antwort": "Die Kathete $a$ ist $6$\\,cm lang."
+ },
+ "aufgaben": [
+  {
+   "nr": 1,
+   "ort": "vorab",
+   "kopf": "Das brauchst du gleich.",
+   "teile": [
+    {
+     "text": "Löse die Gleichung $x^2 = 49$. Dabei ist $x$ eine Länge.",
+     "musterloesung": [
+      "x^2 &= 49 \\qquad \\mid \\sqrt{\\phantom{x}}",
+      "x &= 7"
+     ],
+     "ergebnis": "$x = 7$",
+     "raum": 2
+    },
+    {
+     "text": "Löse die Gleichung $36 = 12 \\cdot x$.",
+     "musterloesung": [
+      "36 &= 12 \\cdot x \\qquad \\mid :12",
+      "3 &= x"
+     ],
+     "ergebnis": "$x = 3$",
+     "raum": 2
+    },
+    {
+     "text": "Ein rechtwinkliges Dreieck hat die Katheten $6$\\,cm und $8$\\,cm. Berechne die Hypotenuse.",
+     "musterloesung": [
+      "c^2 &= a^2 + b^2",
+      "c^2 &= 6^2 + 8^2 = 100 \\qquad \\mid \\sqrt{\\phantom{x}}",
+      "c &= 10\\ \\text{cm}"
+     ],
+     "ergebnis": "$10$\\,cm",
+     "raum": 3
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "kopf": "Berechne die Kathete.",
+   "skizze_tikz": "\\begin{tikzpicture}[scale=0.5]\n\\coordinate (A) at (0,0); \\coordinate (B) at (5,0); \\coordinate (C) at (3.2,2.4); \\coordinate (F) at (3.2,0);\n\\draw[line width=0.9pt] (A) -- (B) -- (C) -- cycle;\n\\draw[dashed,line width=0.6pt] (C) -- (F);\n\\draw[line width=0.4pt] (2.92,2.19) -- (3.13,1.91) -- (3.41,2.12);\n\\draw[line width=0.4pt] (2.95,0) -- (2.95,0.25) -- (3.2,0.25);\n\\node[below left,font=\\small] at (A) {$A$}; \\node[below right,font=\\small] at (B) {$B$}; \\node[above,font=\\small] at (C) {$C$};\n\\node[above left,font=\\small] at (1.6,1.2) {$b$}; \\node[above right,font=\\small] at (4.1,1.2) {$a$};\n\\node[left,font=\\small] at (3.2,0.9) {$h$};\n\\node[below,font=\\small] at (1.6,0) {$q$}; \\node[below,font=\\small] at (4.1,0) {$p$};\n\\draw[<->,line width=0.4pt] (0,-0.75) -- (5,-0.75) node[midway,below,font=\\small] {$c$};\n\\end{tikzpicture}",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "$c = 8$\\,cm,\\quad $p = 2$\\,cm.\\quad Berechne $a$.",
+     "musterloesung": [
+      "a^2 &= c \\cdot p",
+      "a^2 &= 8 \\cdot 2 = 16 \\qquad \\mid \\sqrt{\\phantom{x}}",
+      "a &= 4\\ \\text{cm}"
+     ],
+     "ergebnis": "$a = 4$\\,cm",
+     "raum": 3
+    },
+    {
+     "grundfall": true,
+     "text": "$c = 12$\\,cm,\\quad $q = 3$\\,cm.\\quad Berechne $b$.",
+     "musterloesung": [
+      "b^2 &= c \\cdot q",
+      "b^2 &= 12 \\cdot 3 = 36 \\qquad \\mid \\sqrt{\\phantom{x}}",
+      "b &= 6\\ \\text{cm}"
+     ],
+     "ergebnis": "$b = 6$\\,cm",
+     "raum": 3
+    },
+    {
+     "text": "$c = 6{,}5$\\,cm,\\quad $p = 2$\\,cm.\\quad Berechne $a$. Runde auf zwei Stellen nach dem Komma.",
+     "musterloesung": [
+      "a^2 &= c \\cdot p",
+      "a^2 &= 6{,}5 \\cdot 2 = 13 \\qquad \\mid \\sqrt{\\phantom{x}}",
+      "a &= \\sqrt{13} \\approx 3{,}61\\ \\text{cm}"
+     ],
+     "ergebnis": "$a \\approx 3{,}61$\\,cm",
+     "raum": 3
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "kopf": "Jetzt fehlt keine Kathete. Gleiche Bezeichnungen wie in Nr. 2.",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "$a = 6$\\,cm,\\quad $c = 12$\\,cm.\\quad Berechne $p$.",
+     "musterloesung": [
+      "a^2 &= c \\cdot p",
+      "36 &= 12 \\cdot p \\qquad \\mid :12",
+      "3\\ \\text{cm} &= p"
+     ],
+     "ergebnis": "$p = 3$\\,cm",
+     "raum": 3
+    },
+    {
+     "grundfall": true,
+     "text": "$a = 10$\\,cm,\\quad $p = 5$\\,cm.\\quad Berechne $c$.",
+     "musterloesung": [
+      "a^2 &= c \\cdot p",
+      "100 &= c \\cdot 5 \\qquad \\mid :5",
+      "20\\ \\text{cm} &= c"
+     ],
+     "ergebnis": "$c = 20$\\,cm",
+     "raum": 3
+    },
+    {
+     "text": "$b = 12$\\,cm,\\quad $c = 16$\\,cm.\\quad Berechne $q$ und dann $p$.",
+     "musterloesung": [
+      "b^2 &= c \\cdot q",
+      "144 &= 16 \\cdot q \\qquad \\mid :16",
+      "9\\ \\text{cm} &= q",
+      "p &= c - q = 16 - 9 = 7\\ \\text{cm}"
+     ],
+     "ergebnis": "$q = 9$\\,cm, $p = 7$\\,cm",
+     "raum": 4
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "kopf": "Das Dreieck $RST$ hat den rechten Winkel bei $R$. Die Buchstaben sind anders.",
+   "skizze_tikz": "\\begin{tikzpicture}[scale=0.75]\n\\draw[line width=0.9pt] (0,0) -- (5,0) -- (1.8,2.4) -- cycle;\n\\draw[dashed,line width=0.6pt] (1.8,2.4) -- (1.8,0);\n\\draw[line width=0.4pt] (1.59,2.12) -- (1.87,1.91) -- (2.08,2.19);\n\\draw[line width=0.4pt] (1.8,0.25) -- (2.05,0.25) -- (2.05,0);\n\\node[below left,font=\\small] at (0,0) {$S$}; \\node[below right,font=\\small] at (5,0) {$T$}; \\node[above,font=\\small] at (1.8,2.4) {$R$};\n\\node[above left,font=\\small] at (0.9,1.2) {$t$}; \\node[above right,font=\\small] at (3.4,1.2) {$s$};\n\\node[below,font=\\small] at (0.9,0) {$m$}; \\node[below,font=\\small] at (3.4,0) {$n$};\n\\draw[<->,line width=0.4pt] (0,-0.75) -- (5,-0.75) node[midway,below,font=\\small] {$r$};\n\\end{tikzpicture}",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Ergänze die beiden Kathetensätze:\\quad $t^2 = r \\cdot \\underline{\\hspace{1.2em}}$ \\qquad $s^2 = r \\cdot \\underline{\\hspace{1.2em}}$",
+     "musterloesung_text": "$t^2 = r \\cdot m$ und $s^2 = r \\cdot n$ (an $t$ liegt $m$, an $s$ liegt $n$)",
+     "ergebnis": "$t^2 = r \\cdot m$,\\ $s^2 = r \\cdot n$",
+     "raum": 0
+    },
+    {
+     "text": "$r = 10$\\,cm,\\quad $n = 3{,}6$\\,cm.\\quad Berechne $s$.",
+     "musterloesung": [
+      "s^2 &= r \\cdot n",
+      "s^2 &= 10 \\cdot 3{,}6 = 36 \\qquad \\mid \\sqrt{\\phantom{x}}",
+      "s &= 6\\ \\text{cm}"
+     ],
+     "ergebnis": "$s = 6$\\,cm",
+     "raum": 3
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "hinter_qr": false,
+   "kopf": "Ein Dach hat am First einen rechten Winkel. Das Haus ist $10$\\,m breit. Das Lot vom First trifft den Boden $3{,}6$\\,m vom linken Rand.",
+   "skizze_tikz": "\\begin{tikzpicture}[scale=0.75]\n\\fill[black!10] (0,0) rectangle (5,-1.4);\n\\draw[line width=0.5pt] (0,0) rectangle (5,-1.4);\n\\draw[line width=1.2pt] (0,0) -- (1.8,2.4) -- (5,0);\n\\draw[dashed,line width=0.6pt] (1.8,2.4) -- (1.8,0);\n\\draw[line width=0.4pt] (1.59,2.12) -- (1.87,1.91) -- (2.08,2.19);\n\\node[above,font=\\scriptsize] at (1.8,2.4) {First};\n\\node[left,font=\\scriptsize,align=right] at (0.5,1.3) {linker\\\\Sparren}; \\node[above right,font=\\scriptsize] at (3.5,1.2) {rechter Sparren};\n\\draw[<->,line width=0.4pt] (0,-0.35) -- (1.8,-0.35) node[midway,below,font=\\scriptsize] {$3{,}6$\\,m};\n\\draw[<->,line width=0.4pt] (0,-1.75) -- (5,-1.75) node[midway,below,font=\\scriptsize] {$10$\\,m};\n\\end{tikzpicture}",
+   "teile": [
+    {
+     "text": "Berechne die Länge des linken Sparrens.",
+     "musterloesung": [
+      "a^2 &= c \\cdot p",
+      "a^2 &= 10 \\cdot 3{,}6 = 36 \\qquad \\mid \\sqrt{\\phantom{x}}",
+      "a &= 6\\ \\text{m}"
+     ],
+     "ergebnis": "$6$\\,m",
+     "raum": 3
+    },
+    {
+     "text": "Berechne die Länge des rechten Sparrens.",
+     "musterloesung": [
+      "q &= 10 - 3{,}6 = 6{,}4\\ \\text{m}",
+      "b^2 &= c \\cdot q",
+      "b^2 &= 10 \\cdot 6{,}4 = 64 \\qquad \\mid \\sqrt{\\phantom{x}}",
+      "b &= 8\\ \\text{m}"
+     ],
+     "ergebnis": "$8$\\,m",
+     "raum": 4
+    },
+    {
+     "text": "Der Zimmermann hat zwei Balken, jeder $7{,}5$\\,m lang. Reichen sie für beide Sparren? Begründe.",
+     "musterloesung_text": "Nein. Für den linken Sparren ($6$\\,m) reicht ein Balken, für den rechten ($8$\\,m) ist er zu kurz.",
+     "ergebnis": "nein, der rechte Sparren ist $8$\\,m lang",
+     "raum": 2
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "hinter_qr": true,
+   "kopf": "Gleiche Bezeichnungen wie in Nr. 2. Gegeben sind $p = 9$\\,cm und $q = 16$\\,cm.",
+   "teile": [
+    {
+     "text": "Berechne die Hypotenuse $c$.",
+     "musterloesung": [
+      "c &= p + q = 9 + 16 = 25\\ \\text{cm}"
+     ],
+     "ergebnis": "$c = 25$\\,cm",
+     "raum": 1
+    },
+    {
+     "text": "Berechne die Kathete $a$.",
+     "musterloesung": [
+      "a^2 &= c \\cdot p",
+      "a^2 &= 25 \\cdot 9 = 225 \\qquad \\mid \\sqrt{\\phantom{x}}",
+      "a &= 15\\ \\text{cm}"
+     ],
+     "ergebnis": "$a = 15$\\,cm",
+     "raum": 3
+    },
+    {
+     "text": "Berechne die Kathete $b$.",
+     "musterloesung": [
+      "b^2 &= c \\cdot q",
+      "b^2 &= 25 \\cdot 16 = 400 \\qquad \\mid \\sqrt{\\phantom{x}}",
+      "b &= 20\\ \\text{cm}"
+     ],
+     "ergebnis": "$b = 20$\\,cm",
+     "raum": 3
+    }
+   ]
+  }
+ ]
+}

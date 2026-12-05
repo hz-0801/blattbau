@@ -1,0 +1,268 @@
+{
+ "feldform": "blockblatt 2",
+ "block": "kathetensatz",
+ "art": "verfahren",
+ "wortlaut": "eigen",
+ "quelle": "Bestellung Nr. 20 (Klasse 9 Gesamtschule, Kathetensatz neu, schmal, Ende leicht); Gebietsdatei nicht einsehbar; Wortlaut und Zahlen eigen; Idee nach Euklids Flächenverwandlung",
+ "lage": {
+  "situation": "Erstkontakt",
+  "niveau": "schmal, Ende leicht",
+  "klasse": "9 Gesamtschule"
+ },
+ "kopf": {
+  "titel": "Der Kathetensatz"
+ },
+ "neu": [
+  "Bisher kennst du den Satz des Pythagoras: $a^2 + b^2 = c^2$ verbindet alle drei Seiten.",
+  "Jetzt teilst du die Hypotenuse mit der Höhe in zwei Abschnitte. Dann gilt: \\textbf{Eine Kathete im Quadrat} ist so groß wie ein \\textbf{Rechteck} aus der Hypotenuse und einem Abschnitt. Damit rechnest du mit nur zwei Angaben eine Kathete aus."
+ ],
+ "idee": {
+  "frage": "Ein rechtwinkliges Dreieck hat die Hypotenuse $c = 5$ und die Katheten $a = 3$ und $b = 4$. Die Höhe $h$ zerlegt $c$ in $p = 1{,}8$ und $q = 3{,}2$.",
+  "schritte": [
+   "Das Quadrat über der Kathete $a$ hat den Flächeninhalt $a^2 = 3^2 = 9$.",
+   "Das Rechteck aus $c$ und $p$ hat den Flächeninhalt $c \\cdot p = 5 \\cdot 1{,}8 = 9$.",
+   "Beide sind gleich groß, und das gilt in jedem rechtwinkligen Dreieck: $a^2 = c \\cdot p$. Für $b$ gilt ebenso $b^2 = c \\cdot q$."
+  ],
+  "skizze_tikz": "\\begin{tikzpicture}[x=0.620cm,y=0.620cm]\n\\draw[line width=0.9pt] (0.000,0.000) -- (5.000,0.000) -- (3.200,2.400) -- cycle;\n\\draw[dashed,line width=0.6pt] (3.200,2.400) -- (3.200,0.000);\n\\draw[line width=0.5pt] (2.920,2.190) -- (3.130,1.910) -- (3.410,2.120);\n\\draw[line width=0.5pt] (3.200,0.350) -- (3.550,0.350) -- (3.550,0.000);\n\\node[anchor=west,font=\\small,inner sep=1pt] at (4.255,1.316) {$a$};\n\\node[anchor=east,font=\\small,inner sep=1pt] at (1.484,1.355) {$b$};\n\\node[font=\\small,fill=white,inner sep=1pt] at (3.200,1.200) {$h$};\n\\draw[<->,line width=0.4pt] (5.000,-0.484) -- (3.200,-0.484);\n\\node[below,font=\\small,inner sep=1.5pt] at (4.100,-0.484) {$p$};\n\\draw[<->,line width=0.4pt] (0.000,-0.484) -- (3.200,-0.484);\n\\node[below,font=\\small,inner sep=1.5pt] at (1.600,-0.484) {$q$};\n\\draw[<->,line width=0.4pt] (0.000,-1.855) -- (5.000,-1.855);\n\\node[below,font=\\small,inner sep=1.5pt] at (2.500,-1.855) {$c$};\n\n\\fill[black!14] (0,-6.90) rectangle (3,-3.90);\n\\draw[line width=0.8pt] (0,-6.90) rectangle (3,-3.90);\n\\node[font=\\small] at (1.5,-5.40) {$a^2 = 9$};\n\\node[font=\\large] at (3.55,-5.40) {$=$};\n\\fill[black!14] (4.1,-5.70) rectangle (9.1,-3.90);\n\\draw[line width=0.8pt] (4.1,-5.70) rectangle (9.1,-3.90);\n\\node[font=\\small] at (6.6,-4.80) {$c \\cdot p = 9$};\n\\node[above,font=\\scriptsize] at (6.6,-3.90) {$c = 5$};\n\\node[right,font=\\scriptsize] at (9.1,-4.80) {$p$};\n\\end{tikzpicture}",
+  "quellen": "Euklid, Elemente I.47 und VI.8 (Flächenverwandlung im rechtwinkligen Dreieck); Wortlaut eigen"
+ },
+ "woerter": [
+  {
+   "wort": "Hypotenuse $c$",
+   "bedeutung": "die längste Seite, gegenüber dem rechten Winkel"
+  },
+  {
+   "wort": "Katheten $a$, $b$",
+   "bedeutung": "die beiden Seiten am rechten Winkel"
+  },
+  {
+   "wort": "Abschnitte $p$, $q$",
+   "schreibweise": "$c = p + q$",
+   "bedeutung": "Die Höhe $h$ teilt $c$ in zwei Stücke. $p$ liegt an der Kathete $a$, $q$ an der Kathete $b$."
+  },
+  {
+   "wort": "Kathetensatz",
+   "schreibweise": "$a^2 = c \\cdot p$ \\quad und \\quad $b^2 = c \\cdot q$",
+   "bedeutung": "Kathete im Quadrat gleich Hypotenuse mal der Abschnitt, der an dieser Kathete liegt"
+  }
+ ],
+ "vorgehen": {
+  "titel": "Kathetensatz anwenden",
+  "etappen": [
+   {
+    "name": "beschriften",
+    "text": "Skizze: Hypotenuse $c$, die Kathete und den Abschnitt an ihr markieren"
+   },
+   {
+    "name": "ansetzen",
+    "text": "Kathetensatz für diese Kathete hinschreiben, Zahlen einsetzen"
+   },
+   {
+    "name": "rechnen",
+    "text": "nach der gesuchten Größe umstellen, bei einer Kathete die Wurzel ziehen"
+   }
+  ],
+  "schluss": "Fehlt ein Abschnitt, gilt $c = p + q$."
+ },
+ "beispiel": {
+  "aufgabe": "In einem rechtwinkligen Dreieck ist die Hypotenuse $25\\,\\text{cm}$ lang. Die Höhe teilt sie in $p = 9\\,\\text{cm}$ und $q = 16\\,\\text{cm}$. Wie lang ist die Kathete $a$?",
+  "gegeben": "$c = 25\\,\\text{cm},\\quad p = 9\\,\\text{cm}$",
+  "gesucht": "$a$",
+  "zeilen": [
+   {
+    "etappe": "beschriften",
+    "tex": "a \\text{ liegt an } p",
+    "vermerk": "Abschnitt an $a$"
+   },
+   {
+    "etappe": "ansetzen",
+    "tex": "a^2 = c \\cdot p",
+    "vermerk": "Kathetensatz für $a$"
+   },
+   {
+    "etappe": "ansetzen",
+    "tex": "a^2 = 25 \\cdot 9",
+    "vermerk": "einsetzen"
+   },
+   {
+    "etappe": "rechnen",
+    "tex": "a^2 = 225",
+    "vermerk": "ausrechnen"
+   },
+   {
+    "etappe": "rechnen",
+    "tex": "a = \\sqrt{225} = 15",
+    "vermerk": "Wurzel ziehen"
+   }
+  ],
+  "antwort": "Die Kathete $a$ ist $15\\,\\text{cm}$ lang.",
+  "skizze_tikz": "\\begin{tikzpicture}[x=0.550cm,y=0.550cm]\n\\draw[line width=0.9pt] (0.000,0.000) -- (6.000,0.000) -- (3.840,2.880) -- cycle;\n\\draw[dashed,line width=0.6pt] (3.840,2.880) -- (3.840,0.000);\n\\draw[line width=0.5pt] (3.560,2.670) -- (3.770,2.390) -- (4.050,2.600);\n\\draw[line width=0.5pt] (3.840,0.350) -- (4.190,0.350) -- (4.190,0.000);\n\\node[anchor=west,font=\\small,inner sep=1pt] at (5.095,1.571) {$a = ?$};\n\\draw[<->,line width=0.4pt] (6.000,-0.545) -- (3.840,-0.545);\n\\node[below,font=\\small,inner sep=1.5pt] at (4.920,-0.545) {$9\\,\\text{cm}$};\n\\draw[<->,line width=0.4pt] (0.000,-2.091) -- (6.000,-2.091);\n\\node[below,font=\\small,inner sep=1.5pt] at (3.000,-2.091) {$25\\,\\text{cm}$};\n\n\\end{tikzpicture}"
+ },
+ "aufgaben": [
+  {
+   "nr": 1,
+   "ort": "vorab",
+   "kopf": "Das brauchst du gleich.",
+   "teile": [
+    {
+     "text": "Die Katheten eines rechtwinkligen Dreiecks sind $6\\,\\text{cm}$ und $8\\,\\text{cm}$ lang. Berechne die Hypotenuse.",
+     "musterloesung": [
+      "c^2 &= 6^2 + 8^2 = 36 + 64 = 100",
+      "c &= \\sqrt{100} = 10\\,\\text{cm}"
+     ],
+     "ergebnis": "$10\\,\\text{cm}$",
+     "raum": 2
+    },
+    {
+     "text": "Ein Quadrat hat den Flächeninhalt $49\\,\\text{cm}^2$. Wie lang ist eine Seite?",
+     "musterloesung": [
+      "a^2 &= 49",
+      "a &= \\sqrt{49} = 7\\,\\text{cm}"
+     ],
+     "ergebnis": "$7\\,\\text{cm}$",
+     "raum": 2
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "ort": "uebung",
+   "kopf": "Die Höhe $h$ teilt die Hypotenuse $c$ in $p$ und $q$.",
+   "skizze_tikz": "\\begin{tikzpicture}[x=0.600cm,y=0.600cm]\n\\draw[line width=0.9pt] (0.000,0.000) -- (6.000,0.000) -- (3.840,2.880) -- cycle;\n\\draw[dashed,line width=0.6pt] (3.840,2.880) -- (3.840,0.000);\n\\draw[line width=0.5pt] (3.560,2.670) -- (3.770,2.390) -- (4.050,2.600);\n\\draw[line width=0.5pt] (3.840,0.350) -- (4.190,0.350) -- (4.190,0.000);\n\\node[anchor=west,font=\\small,inner sep=1pt] at (5.080,1.560) {$a$};\n\\node[anchor=east,font=\\small,inner sep=1pt] at (1.800,1.600) {$b$};\n\\node[font=\\small,fill=white,inner sep=1pt] at (3.840,1.440) {$h$};\n\\draw[<->,line width=0.4pt] (6.000,-0.500) -- (3.840,-0.500);\n\\node[below,font=\\small,inner sep=1.5pt] at (4.920,-0.500) {$p$};\n\\draw[<->,line width=0.4pt] (0.000,-0.500) -- (3.840,-0.500);\n\\node[below,font=\\small,inner sep=1.5pt] at (1.920,-0.500) {$q$};\n\\draw[<->,line width=0.4pt] (0.000,-1.917) -- (6.000,-1.917);\n\\node[below,font=\\small,inner sep=1.5pt] at (3.000,-1.917) {$c$};\n\n\\end{tikzpicture}",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Schreibe den Kathetensatz für die Kathete $a$ auf.",
+     "musterloesung_text": "$a^2 = c \\cdot p$, denn $p$ liegt an $a$",
+     "ergebnis": "$a^2 = c \\cdot p$",
+     "raum": 1
+    },
+    {
+     "grundfall": true,
+     "text": "Schreibe den Kathetensatz für die Kathete $b$ auf.",
+     "musterloesung_text": "$b^2 = c \\cdot q$, denn $q$ liegt an $b$",
+     "ergebnis": "$b^2 = c \\cdot q$",
+     "raum": 1
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "ort": "uebung",
+   "kopf": "Rechtwinklige Dreiecke mit Höhe auf der Hypotenuse.",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Berechne die Kathete $a$.",
+     "skizze_tikz": "\\begin{tikzpicture}[x=0.550cm,y=0.550cm]\n\\draw[line width=0.9pt] (0.000,0.000) -- (6.000,0.000) -- (4.500,2.598) -- cycle;\n\\draw[dashed,line width=0.6pt] (4.500,2.598) -- (4.500,0.000);\n\\draw[line width=0.5pt] (4.197,2.423) -- (4.372,2.120) -- (4.675,2.295);\n\\draw[line width=0.5pt] (4.500,0.350) -- (4.850,0.350) -- (4.850,0.000);\n\\node[anchor=west,font=\\small,inner sep=1pt] at (5.439,1.408) {$a = ?$};\n\\draw[<->,line width=0.4pt] (6.000,-0.545) -- (4.500,-0.545);\n\\node[below,font=\\small,inner sep=1.5pt] at (5.250,-0.545) {$5\\,\\text{cm}$};\n\\draw[<->,line width=0.4pt] (0.000,-2.091) -- (6.000,-2.091);\n\\node[below,font=\\small,inner sep=1.5pt] at (3.000,-2.091) {$20\\,\\text{cm}$};\n\n\\end{tikzpicture}",
+     "musterloesung": [
+      "a^2 &= c \\cdot p = 20 \\cdot 5 = 100",
+      "a &= \\sqrt{100} = 10\\,\\text{cm}"
+     ],
+     "ergebnis": "$a = 10\\,\\text{cm}$",
+     "raum": 2
+    },
+    {
+     "grundfall": true,
+     "text": "Berechne die Kathete $b$.",
+     "skizze_tikz": "\\begin{tikzpicture}[x=0.550cm,y=0.550cm]\n\\draw[line width=0.9pt] (6.000,0.000) -- (0.000,0.000) -- (2.400,2.939) -- cycle;\n\\draw[dashed,line width=0.6pt] (2.400,2.939) -- (2.400,0.000);\n\\draw[line width=0.5pt] (2.671,2.718) -- (2.450,2.447) -- (2.179,2.668);\n\\draw[line width=0.5pt] (2.400,0.350) -- (2.050,0.350) -- (2.050,0.000);\n\\node[anchor=west,font=\\small,inner sep=1pt] at (4.338,1.639) {$b = ?$};\n\\draw[<->,line width=0.4pt] (6.000,-0.545) -- (2.400,-0.545);\n\\node[below,font=\\small,inner sep=1.5pt] at (4.200,-0.545) {$9\\,\\text{cm}$};\n\\draw[<->,line width=0.4pt] (6.000,-2.091) -- (0.000,-2.091);\n\\node[below,font=\\small,inner sep=1.5pt] at (3.000,-2.091) {$16\\,\\text{cm}$};\n\n\\end{tikzpicture}",
+     "musterloesung": [
+      "b^2 &= c \\cdot q = 16 \\cdot 9 = 144",
+      "b &= \\sqrt{144} = 12\\,\\text{cm}"
+     ],
+     "ergebnis": "$b = 12\\,\\text{cm}$",
+     "raum": 2
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "ort": "uebung",
+   "kopf": "Jetzt ist ein Abschnitt gesucht.",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Die Kathete $a$ ist $6\\,\\text{cm}$ lang, die Hypotenuse $c = 12\\,\\text{cm}$. Berechne den Abschnitt $p$.",
+     "skizze_tikz": "\\begin{tikzpicture}[x=0.550cm,y=0.550cm]\n\\draw[line width=0.9pt] (0.000,0.000) -- (6.000,0.000) -- (4.500,2.598) -- cycle;\n\\draw[dashed,line width=0.6pt] (4.500,2.598) -- (4.500,0.000);\n\\draw[line width=0.5pt] (4.197,2.423) -- (4.372,2.120) -- (4.675,2.295);\n\\draw[line width=0.5pt] (4.500,0.350) -- (4.850,0.350) -- (4.850,0.000);\n\\node[anchor=west,font=\\small,inner sep=1pt] at (5.439,1.408) {$6\\,\\text{cm}$};\n\\draw[<->,line width=0.4pt] (6.000,-0.545) -- (4.500,-0.545);\n\\node[below,font=\\small,inner sep=1.5pt] at (5.250,-0.545) {$p = ?$};\n\\draw[<->,line width=0.4pt] (0.000,-2.091) -- (6.000,-2.091);\n\\node[below,font=\\small,inner sep=1.5pt] at (3.000,-2.091) {$12\\,\\text{cm}$};\n\n\\end{tikzpicture}",
+     "musterloesung": [
+      "a^2 &= c \\cdot p",
+      "6^2 &= 12 \\cdot p",
+      "36 &= 12 \\cdot p \\qquad \\mid : 12",
+      "p &= 3\\,\\text{cm}"
+     ],
+     "ergebnis": "$p = 3\\,\\text{cm}$",
+     "raum": 4
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "ort": "uebung",
+   "kopf": "Eine typische Falle.",
+   "hinter_qr": false,
+   "teile": [
+    {
+     "text": "Gegeben sind $c = 25\\,\\text{cm}$ und $p = 16\\,\\text{cm}$. Berechne die Kathete $b$.",
+     "skizze_tikz": "\\begin{tikzpicture}[x=0.550cm,y=0.550cm]\n\\draw[line width=0.9pt] (0.000,0.000) -- (6.000,0.000) -- (2.160,2.880) -- cycle;\n\\draw[dashed,line width=0.6pt] (2.160,2.880) -- (2.160,0.000);\n\\draw[line width=0.5pt] (1.950,2.600) -- (2.230,2.390) -- (2.440,2.670);\n\\draw[line width=0.5pt] (2.160,0.350) -- (2.510,0.350) -- (2.510,0.000);\n\\node[anchor=east,font=\\small,inner sep=1pt] at (0.905,1.571) {$b = ?$};\n\\draw[<->,line width=0.4pt] (6.000,-0.545) -- (2.160,-0.545);\n\\node[below,font=\\small,inner sep=1.5pt] at (4.080,-0.545) {$16\\,\\text{cm}$};\n\\draw[<->,line width=0.4pt] (0.000,-2.091) -- (6.000,-2.091);\n\\node[below,font=\\small,inner sep=1.5pt] at (3.000,-2.091) {$25\\,\\text{cm}$};\n\n\\end{tikzpicture}",
+     "musterloesung": [
+      "q &= c - p = 25 - 16 = 9\\,\\text{cm}",
+      "b^2 &= c \\cdot q = 25 \\cdot 9 = 225",
+      "b &= \\sqrt{225} = 15\\,\\text{cm}"
+     ],
+     "ergebnis": "$b = 15\\,\\text{cm}$",
+     "raum": 3
+    }
+   ]
+  }
+ ],
+ "wozu": {
+  "nr": 6,
+  "titel": "Reicht der Zaun?",
+  "text": "Ein Beet ist ein rechtwinkliges Dreieck. Die lange Seite am Weg (Hypotenuse $c$) misst $20\\,\\text{m}$. Ein Steg vom rechten Winkel zum Weg (die Höhe) teilt sie in $p = 5\\,\\text{m}$ und $q = 15\\,\\text{m}$.",
+  "teile": [
+   {
+    "grundfall": true,
+    "text": "Die Seite $a$ soll eingezäunt werden, vorrätig sind $12\\,\\text{m}$ Zaun. Reicht er? Antworte mit einem Satz.",
+    "musterloesung": [
+     "a^2 &= c \\cdot p = 20 \\cdot 5 = 100",
+     "a &= \\sqrt{100} = 10\\,\\text{m}",
+     "&\\text{Ja, er reicht: } 10\\,\\text{m} < 12\\,\\text{m}."
+    ],
+    "ergebnis": "ja, $a = 10\\,\\text{m}$ (2 m bleiben übrig)",
+    "raum": 3
+   }
+  ]
+ },
+ "wiederholung": {
+  "teile": [
+   {
+    "grundfall": true,
+    "text": "Rechtwinkliges Dreieck mit $c = 9\\,\\text{cm}$ und $p = 4\\,\\text{cm}$. Berechne die Kathete $a$.",
+    "musterloesung": [
+     "a^2 &= c \\cdot p = 9 \\cdot 4 = 36",
+     "a &= \\sqrt{36} = 6\\,\\text{cm}"
+    ],
+    "ergebnis": "$a = 6\\,\\text{cm}$",
+    "raum": 2
+   },
+   {
+    "grundfall": true,
+    "text": "Schreibe den Kathetensatz für die Kathete $b$ auf.",
+    "musterloesung_text": "$b^2 = c \\cdot q$",
+    "ergebnis": "$b^2 = c \\cdot q$",
+    "raum": 1
+   },
+   {
+    "grundfall": true,
+    "text": "Die Kathete $a$ ist $6\\,\\text{cm}$ lang, die Hypotenuse $c = 9\\,\\text{cm}$. Berechne den Abschnitt $p$.",
+    "musterloesung": [
+     "a^2 &= c \\cdot p",
+     "36 &= 9 \\cdot p \\qquad \\mid : 9",
+     "p &= 4\\,\\text{cm}"
+    ],
+    "ergebnis": "$p = 4\\,\\text{cm}$",
+    "raum": 3
+   }
+  ]
+ }
+}
