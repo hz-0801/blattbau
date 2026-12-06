@@ -1,0 +1,369 @@
+{
+ "feldform": "blockblatt 2",
+ "block": "gauss-verfahren",
+ "art": "verfahren",
+ "wortlaut": "eigen",
+ "kennung": "a11-gauss-0612",
+ "quelle": "Bestellung Holger 06.12.2026: Klasse 11, LGS mit drei Unbekannten, Gauß-Verfahren. Alle Aufgaben eigen; ohne Gebietsdatei (aufgabenbank nicht lesbar).",
+ "lage": {
+  "situation": "keine genannt: Erstkontakt Gauß angenommen",
+  "niveau": "normal",
+  "klasse": "11 (Einführungsphase)"
+ },
+ "kopf": {
+  "titel": "LGS mit drei Unbekannten: Gauß-Verfahren"
+ },
+ "neu": [
+  "Bisher hast du Gleichungssysteme mit zwei Unbekannten gelöst, etwa mit dem Additionsverfahren.",
+  "Jetzt sind es drei Gleichungen mit drei Unbekannten $x$, $y$, $z$.",
+  "Das \\textbf{Gauß-Verfahren} bringt sie mit dem Additionsverfahren Schritt für Schritt in \\textbf{Stufenform}."
+ ],
+ "idee": {
+  "frage": "Drei Gleichungen, drei Unbekannte: Wild einsetzen wird schnell unübersichtlich. Mit welcher Ordnung geht es sicher?",
+  "schritte": [
+   "Mit Gleichung I entfernst du $x$ aus II und III: ein passendes Vielfaches von I addieren.",
+   "Mit der neuen II entfernst du $y$ aus der neuen III.",
+   "Jetzt steht das System in Stufenform: unten nur noch $z$. Du rechnest von unten nach oben: $z$, dann $y$, dann $x$."
+  ],
+  "skizze_tikz": "\\begin{tikzpicture}[x=0.6cm,y=0.6cm,every node/.style={font=\\small}]\n\\foreach \\c/\\t in {0/x,1/y,2/z} \\node at (\\c,0.8) {$\\t$};\n\\foreach \\r in {0,1,2} {\\foreach \\c in {0,1,2} \\draw[line width=0.4pt] (\\c-0.3,-\\r-0.3) rectangle (\\c+0.3,-\\r+0.3); \\node at (2.9,-\\r) {$=$}; \\draw[line width=0.4pt] (3.4,-\\r-0.3) rectangle (4.0,-\\r+0.3);}\n\\foreach \\r/\\l in {0/I,1/II,2/III} \\node[left] at (-0.4,-\\r) {\\scriptsize\\textrm{\\l}};\n\\fill[black!55] (0,-1) circle (3pt) (0,-2) circle (3pt) (1,-2) circle (3pt);\n\\draw[->,line width=0.8pt] (1.5,-2.55) -- (1.5,-3.85) node[midway,right,font=\\scriptsize] {Vielfache addieren};\n\\begin{scope}[yshift=-2.85cm]\n\\foreach \\r/\\l in {0/I,1/II$'$,2/III$''$} \\node[left] at (-0.4,-\\r) {\\scriptsize\\textrm{\\l}};\n\\foreach \\c in {0,1,2} \\draw[line width=0.4pt] (\\c-0.3,-0.3) rectangle (\\c+0.3,0.3);\n\\foreach \\c in {1,2} \\draw[line width=0.4pt] (\\c-0.3,-1.3) rectangle (\\c+0.3,-0.7);\n\\draw[line width=0.4pt] (2-0.3,-2.3) rectangle (2+0.3,-1.7);\n\\node at (0,-1) {$0$}; \\node at (0,-2) {$0$}; \\node at (1,-2) {$0$};\n\\foreach \\r in {0,1,2} {\\node at (2.9,-\\r) {$=$}; \\draw[line width=0.4pt] (3.4,-\\r-0.3) rectangle (4.0,-\\r+0.3);}\n\\draw[line width=1.1pt] (-0.4,0.42) -- (-0.4,-0.5) -- (0.5,-0.5) -- (0.5,-1.5) -- (1.5,-1.5) -- (1.5,-2.5) -- (2.5,-2.5);\n\\draw[->,line width=0.8pt] (4.4,-2) to[bend right=45] (4.4,0);\n\\node[right,font=\\scriptsize,align=left] at (4.9,-1) {$z$, dann\\\\ $y$, dann\\\\ $x$};\n\\end{scope}\n\\end{tikzpicture}"
+ },
+ "woerter": [
+  {
+   "wort": "lineares Gleichungssystem (LGS)",
+   "bedeutung": "mehrere Gleichungen mit denselben Unbekannten, die alle zugleich gelten; jede Unbekannte nur mal einer Zahl"
+  },
+  {
+   "wort": "Lösung",
+   "schreibweise": "$(x\\,|\\,y\\,|\\,z)$",
+   "bedeutung": "ein Zahlentripel, das alle drei Gleichungen erfüllt; $L$ ist die Lösungsmenge"
+  },
+  {
+   "wort": "Stufenform",
+   "bedeutung": "jede Gleichung hat eine Unbekannte weniger als die darüber; unten steht nur noch $z$"
+  },
+  {
+   "wort": "erlaubte Umformungen",
+   "bedeutung": "Gleichung mit einer Zahl $\\neq 0$ multiplizieren · Vielfaches einer Gleichung zu einer anderen addieren · Gleichungen tauschen. Die Lösung bleibt dieselbe."
+  }
+ ],
+ "vorgehen": {
+  "titel": "LGS mit drei Unbekannten lösen (Gauß-Verfahren)",
+  "etappen": [
+   {
+    "name": "ordnen",
+    "text": "Unbekannte untereinander, Gleichungen I, II, III nennen; oben eine Gleichung mit $x$",
+    "vermerk": "wenn nötig tauschen"
+   },
+   {
+    "name": "$x$ entfernen",
+    "text": "Vielfache von I zu II und zu III addieren, sodass $x$ wegfällt: II$'$, III$'$"
+   },
+   {
+    "name": "$y$ entfernen",
+    "text": "Vielfaches von II$'$ zu III$'$ addieren, sodass $y$ wegfällt: III$''$ – die Stufenform steht"
+   },
+   {
+    "name": "rückwärts einsetzen",
+    "text": "$z$ aus III$''$, dann $y$ aus II$'$, dann $x$ aus I"
+   },
+   {
+    "name": "Probe",
+    "text": "Lösung in die Gleichungen vom Anfang einsetzen"
+   }
+  ],
+  "schluss": "Unten bleibt $0 = 5$ (falsch): keine Lösung, $L = \\emptyset$ \\textperiodcentered\\ unten bleibt $0 = 0$: unendlich viele Lösungen"
+ },
+ "beispiel": {
+  "aufgabe": "Löse das Gleichungssystem.\\par\\smallskip $\\begin{array}{lrcl} \\text{I}\\colon & x + y + z & = & 6 \\\\ \\text{II}\\colon & 2x - y + z & = & 3 \\\\ \\text{III}\\colon & x + 2y - z & = & 2 \\end{array}$",
+  "zeilen": [
+   {
+    "etappe": "ordnen",
+    "tex": "\\text{I}\\colon\\ x + y + z = 6",
+    "vermerk": "oben steht $x$"
+   },
+   {
+    "etappe": "$x$ entfernen",
+    "tex": "\\text{II}'\\colon\\ -3y - z = -9",
+    "vermerk": "$\\text{II} - 2\\cdot\\text{I}$"
+   },
+   {
+    "etappe": "$x$ entfernen",
+    "tex": "\\text{III}'\\colon\\ y - 2z = -4",
+    "vermerk": "$\\text{III} - \\text{I}$"
+   },
+   {
+    "etappe": "$y$ entfernen",
+    "tex": "\\text{III}''\\colon\\ -7z = -21",
+    "vermerk": "$\\text{II}' + 3\\cdot\\text{III}'$"
+   },
+   {
+    "etappe": "rückwärts einsetzen",
+    "tex": "z = 3",
+    "vermerk": "$:(-7)$"
+   },
+   {
+    "etappe": "rückwärts einsetzen",
+    "tex": "y - 2\\cdot 3 = -4 \\;\\Rightarrow\\; y = 2",
+    "vermerk": "$z$ in III$'$"
+   },
+   {
+    "etappe": "rückwärts einsetzen",
+    "tex": "x + 2 + 3 = 6 \\;\\Rightarrow\\; x = 1",
+    "vermerk": "$y$, $z$ in I"
+   },
+   {
+    "etappe": "Probe",
+    "tex": "2\\cdot 1 - 2 + 3 = 3 \\ \\checkmark \\qquad 1 + 2\\cdot 2 - 3 = 2 \\ \\checkmark",
+    "vermerk": "II, III"
+   }
+  ],
+  "antwort": "Die Lösung ist $x = 1$, $y = 2$, $z = 3$, kurz $L = \\{(1\\,|\\,2\\,|\\,3)\\}$."
+ },
+ "aufgaben": [
+  {
+   "nr": 1,
+   "ort": "vorab",
+   "kopf": "Das brauchst du gleich.",
+   "teile": [
+    {
+     "text": "Löse mit dem Additionsverfahren.\\par\\smallskip $\\begin{array}{lrcl} \\text{I}\\colon & x + y & = & 5 \\\\ \\text{II}\\colon & x - y & = & 1 \\end{array}$",
+     "musterloesung": [
+      "2x &= 6 \\vermerk{$\\text{I} + \\text{II}$}",
+      "x &= 3",
+      "3 + y &= 5 \\;\\Rightarrow\\; y = 2 \\vermerk{in I}"
+     ],
+     "ergebnis": "$x = 3$, $y = 2$",
+     "raum": 3
+    },
+    {
+     "text": "Löse mit dem Additionsverfahren.\\par\\smallskip $\\begin{array}{lrcl} \\text{I}\\colon & 2x + 3y & = & 13 \\\\ \\text{II}\\colon & x + y & = & 5 \\end{array}$",
+     "musterloesung": [
+      "y &= 3 \\vermerk{$\\text{I} - 2\\cdot\\text{II}$}",
+      "x + 3 &= 5 \\;\\Rightarrow\\; x = 2 \\vermerk{in II}"
+     ],
+     "ergebnis": "$x = 2$, $y = 3$",
+     "raum": 3
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "kopf": "Das Gleichungssystem steht schon in Stufenform.",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Löse das Gleichungssystem.\\par\\smallskip $\\begin{array}{lrcl} \\text{I}\\colon & x + y + z & = & 9 \\\\ \\text{II}\\colon & y + 2z & = & 11 \\\\ \\text{III}\\colon & 3z & = & 12 \\end{array}$",
+     "musterloesung": [
+      "3z &= 12 \\;\\Rightarrow\\; z = 4 \\vermerk{III}",
+      "y + 2\\cdot 4 &= 11 \\;\\Rightarrow\\; y = 3 \\vermerk{in II}",
+      "x + 3 + 4 &= 9 \\;\\Rightarrow\\; x = 2 \\vermerk{in I}"
+     ],
+     "ergebnis": "$L = \\{(2\\,|\\,3\\,|\\,4)\\}$"
+    },
+    {
+     "grundfall": true,
+     "text": "Löse das Gleichungssystem.\\par\\smallskip $\\begin{array}{lrcl} \\text{I}\\colon & 2x - y + z & = & 3 \\\\ \\text{II}\\colon & 4y - z & = & 6 \\\\ \\text{III}\\colon & -2z & = & 4 \\end{array}$",
+     "musterloesung": [
+      "-2z &= 4 \\;\\Rightarrow\\; z = -2 \\vermerk{III}",
+      "4y - (-2) &= 6 \\;\\Rightarrow\\; y = 1 \\vermerk{in II}",
+      "2x - 1 + (-2) &= 3 \\;\\Rightarrow\\; x = 3 \\vermerk{in I}"
+     ],
+     "ergebnis": "$L = \\{(3\\,|\\,1\\,|\\,-2)\\}$"
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "kopf": "Der erste Schritt im Gauß-Verfahren: $x$ entfernen.",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Entferne $x$ aus II: Addiere ein passendes Vielfaches von I.\\par\\smallskip $\\begin{array}{lrcl} \\text{I}\\colon & x + 2y - z & = & 1 \\\\ \\text{II}\\colon & 3x + y + 2z & = & 13 \\end{array}$",
+     "musterloesung": [
+      "\\text{II}'\\colon\\ (3x + y + 2z) - (3x + 6y - 3z) &= 13 - 3 \\vermerk{$\\text{II} - 3\\cdot\\text{I}$}",
+      "-5y + 5z &= 10"
+     ],
+     "ergebnis": "II$'$: $-5y + 5z = 10$"
+    },
+    {
+     "grundfall": true,
+     "text": "Entferne $x$ aus III.\\par\\smallskip $\\begin{array}{lrcl} \\text{I}\\colon & x + 2y - z & = & 1 \\\\ \\text{III}\\colon & -x + y + 4z & = & 11 \\end{array}$",
+     "musterloesung": [
+      "\\text{III}'\\colon\\ (-x + y + 4z) + (x + 2y - z) &= 11 + 1 \\vermerk{$\\text{III} + \\text{I}$}",
+      "3y + 3z &= 12"
+     ],
+     "ergebnis": "III$'$: $3y + 3z = 12$"
+    },
+    {
+     "text": "Entferne $x$ aus II. Hier reicht ein Vielfaches von I allein nicht.\\par\\smallskip $\\begin{array}{lrcl} \\text{I}\\colon & 2x + y - z & = & 2 \\\\ \\text{II}\\colon & 3x - 2y + z & = & 7 \\end{array}$",
+     "musterloesung": [
+      "\\text{II}'\\colon\\ (6x - 4y + 2z) - (6x + 3y - 3z) &= 14 - 6 \\vermerk{$2\\cdot\\text{II} - 3\\cdot\\text{I}$}",
+      "-7y + 5z &= 8"
+     ],
+     "ergebnis": "II$'$: $-7y + 5z = 8$"
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "kopf": "Jetzt das ganze Verfahren.",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Löse mit dem Gauß-Verfahren.\\par\\smallskip $\\begin{array}{lrcl} \\text{I}\\colon & x + y + z & = & 6 \\\\ \\text{II}\\colon & x + 2y + 3z & = & 11 \\\\ \\text{III}\\colon & 2x + y - z & = & 6 \\end{array}$",
+     "musterloesung": [
+      "\\text{II'}\\colon\\ y + 2z &= 5 \\vermerk{$\\text{II} - \\text{I}$}",
+      "\\text{III'}\\colon\\ -y - 3z &= -6 \\vermerk{$\\text{III} - 2\\cdot\\text{I}$}",
+      "\\text{III''}\\colon\\ -z &= -1 \\vermerk{$\\text{III}' + \\text{II}'$} \\;\\Rightarrow\\; z = 1",
+      "y + 2 &= 5 \\;\\Rightarrow\\; y = 3 \\vermerk{in II$'$}",
+      "x + 3 + 1 &= 6 \\;\\Rightarrow\\; x = 2 \\vermerk{in I}"
+     ],
+     "ergebnis": "$L = \\{(2\\,|\\,3\\,|\\,1)\\}$"
+    },
+    {
+     "grundfall": true,
+     "text": "Löse mit dem Gauß-Verfahren.\\par\\smallskip $\\begin{array}{lrcl} \\text{I}\\colon & 2x + y + z & = & 3 \\\\ \\text{II}\\colon & 4x + 3y - z & = & -5 \\\\ \\text{III}\\colon & -2x + 2y + 3z & = & 3 \\end{array}$",
+     "musterloesung": [
+      "\\text{II'}\\colon\\ y - 3z &= -11 \\vermerk{$\\text{II} - 2\\cdot\\text{I}$}",
+      "\\text{III'}\\colon\\ 3y + 4z &= 6 \\vermerk{$\\text{III} + \\text{I}$}",
+      "\\text{III''}\\colon\\ 13z &= 39 \\vermerk{$\\text{III}' - 3\\cdot\\text{II}'$} \\;\\Rightarrow\\; z = 3",
+      "y - 9 &= -11 \\;\\Rightarrow\\; y = -2 \\vermerk{in II$'$}",
+      "2x - 2 + 3 &= 3 \\;\\Rightarrow\\; x = 1 \\vermerk{in I}"
+     ],
+     "ergebnis": "$L = \\{(1\\,|\\,-2\\,|\\,3)\\}$"
+    },
+    {
+     "text": "Löse mit dem Gauß-Verfahren.\\par\\smallskip $\\begin{array}{lrcl} \\text{I}\\colon & y + 2z & = & 0 \\\\ \\text{II}\\colon & x + y + z & = & 4 \\\\ \\text{III}\\colon & 2x - y + 3z & = & 1 \\end{array}$",
+     "musterloesung": [
+      "\\text{I}\\colon\\ x + y + z &= 4 \\vermerk{I und II getauscht}",
+      "\\text{II}\\colon\\ y + 2z &= 0",
+      "\\text{III'}\\colon\\ -3y + z &= -7 \\vermerk{$\\text{III} - 2\\cdot\\text{I}$}",
+      "\\text{III''}\\colon\\ 7z &= -7 \\vermerk{$\\text{III}' + 3\\cdot\\text{II}$} \\;\\Rightarrow\\; z = -1",
+      "y - 2 &= 0 \\;\\Rightarrow\\; y = 2 \\vermerk{in II}",
+      "x + 2 - 1 &= 4 \\;\\Rightarrow\\; x = 3 \\vermerk{in I}"
+     ],
+     "ergebnis": "$L = \\{(3\\,|\\,2\\,|\\,-1)\\}$"
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "hinter_qr": false,
+   "kopf": "Tom hat so angefangen:\\par\\smallskip $\\begin{array}{lrcll} \\text{I}\\colon & x + y + z & = & 4 & \\\\ \\text{II}\\colon & 2x + 3y - z & = & 3 & \\\\ \\text{III}\\colon & x - y + 2z & = & 4 & \\\\[3pt] \\text{II}'\\colon & y + z & = & -5 & \\quad \\text{II} - 2\\cdot\\text{I} \\\\ \\text{III}'\\colon & -2y + z & = & 0 & \\quad \\text{III} - \\text{I} \\end{array}$",
+   "teile": [
+    {
+     "text": "In einer Zeile steckt ein Fehler. Welche ist es, und was ist falsch?",
+     "musterloesung": [
+      "\\text{II}'\\colon\\ (2x + 3y - z) - (2x + 2y + 2z) &= 3 - 8",
+      "y - 3z &= -5 \\vermerk{$-z - 2z = -3z$, nicht $+z$}"
+     ],
+     "ergebnis": "II$'$: $y - 3z = -5$",
+     "raum": 2
+    },
+    {
+     "text": "Rechne richtig zu Ende.",
+     "musterloesung": [
+      "\\text{III''}\\colon\\ -5z &= -10 \\vermerk{$\\text{III}' + 2\\cdot\\text{II}'$} \\;\\Rightarrow\\; z = 2",
+      "y - 6 &= -5 \\;\\Rightarrow\\; y = 1 \\vermerk{in II$'$}",
+      "x + 1 + 2 &= 4 \\;\\Rightarrow\\; x = 1 \\vermerk{in I}"
+     ],
+     "ergebnis": "$L = \\{(1\\,|\\,1\\,|\\,2)\\}$"
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "hinter_qr": false,
+   "kopf": "Gegeben ist das Gleichungssystem\\par\\smallskip $\\begin{array}{lrcl} \\text{I}\\colon & x + y + z & = & 3 \\\\ \\text{II}\\colon & 2x + y + 3z & = & 7 \\\\ \\text{III}\\colon & 3x + 2y + 4z & = & 9 \\end{array}$",
+   "teile": [
+    {
+     "text": "Löse mit dem Gauß-Verfahren. Was zeigt die letzte Zeile?",
+     "musterloesung": [
+      "\\text{II'}\\colon\\ -y + z &= 1 \\vermerk{$\\text{II} - 2\\cdot\\text{I}$}",
+      "\\text{III'}\\colon\\ -y + z &= 0 \\vermerk{$\\text{III} - 3\\cdot\\text{I}$}",
+      "\\text{III''}\\colon\\ 0 &= -1 \\vermerk{$\\text{III}' - \\text{II}'$}",
+      "&\\text{falsch: keine Lösung, } L = \\emptyset"
+     ],
+     "ergebnis": "$0 = -1$: $L = \\emptyset$",
+     "raum": 5
+    },
+    {
+     "text": "In III steht jetzt $10$ statt $9$. Wie viele Lösungen hat das System? Begründe mit der letzten Zeile.",
+     "musterloesung": [
+      "\\text{III'}\\colon\\ -y + z &= 1 \\vermerk{$\\text{III} - 3\\cdot\\text{I}$}",
+      "\\text{III''}\\colon\\ 0 &= 0 \\vermerk{$\\text{III}' - \\text{II}'$}",
+      "&\\text{immer wahr: unendlich viele Lösungen}"
+     ],
+     "ergebnis": "$0 = 0$: unendlich viele",
+     "raum": 3
+    }
+   ]
+  }
+ ],
+ "wozu": {
+  "nr": 7,
+  "hinter_qr": false,
+  "titel": "Kommt der Ball über die Hecke?",
+  "text": "Ein Ball fliegt auf einer Parabel $f(x) = ax^2 + bx + c$ ($x$: Abstand vom Abwurf in m, $f(x)$: Höhe in m). Ein Video zeigt ihn in den Punkten $P(2\\,|\\,4)$, $Q(4\\,|\\,4)$ und $R(6\\,|\\,2)$. $5$\\,m vom Abwurf steht eine $3$\\,m hohe Hecke.",
+  "skizze_tikz": "\\begin{tikzpicture}[x=0.55cm,y=0.55cm]\n\\draw[->,line width=0.6pt] (0,0) -- (7.6,0) node[right,font=\\scriptsize] {$x$ in m};\n\\draw[->,line width=0.6pt] (0,0) -- (0,5.2) node[above,font=\\scriptsize] {Höhe in m};\n\\foreach \\x in {1,...,7} \\draw (\\x,0.08) -- (\\x,-0.08) node[below,font=\\tiny] {$\\x$};\n\\foreach \\y in {1,...,4} \\draw (0.08,\\y) -- (-0.08,\\y) node[left,font=\\tiny] {$\\y$};\n\\fill[black!25] (4.85,0) rectangle (5.15,3); \\draw[line width=0.5pt] (4.85,0) rectangle (5.15,3);\n\\node[above,font=\\scriptsize] at (5,3) {Hecke};\n\\foreach \\p/\\n in {{(2,4)}/P,{(4,4)}/Q,{(6,2)}/R} \\fill \\p circle (2.2pt) node[above,font=\\scriptsize] {$\\n$};\n\\fill (0,2) circle (1.6pt);\n\\end{tikzpicture}",
+  "teile": [
+   {
+    "text": "Stelle ein Gleichungssystem für $a$, $b$ und $c$ auf.",
+    "musterloesung": [
+     "\\text{I}\\colon\\ 4a + 2b + c &= 4 \\vermerk{$f(2) = 4$}",
+     "\\text{II}\\colon\\ 16a + 4b + c &= 4 \\vermerk{$f(4) = 4$}",
+     "\\text{III}\\colon\\ 36a + 6b + c &= 2 \\vermerk{$f(6) = 2$}"
+    ],
+    "ergebnis": "$4a{+}2b{+}c = 4$, $16a{+}4b{+}c = 4$, $36a{+}6b{+}c = 2$"
+   },
+   {
+    "text": "Löse es mit dem Gauß-Verfahren und gib $f(x)$ an.",
+    "musterloesung": [
+     "\\text{II'}\\colon\\ 12a + 2b &= 0 \\vermerk{$\\text{II} - \\text{I}$}",
+     "\\text{III'}\\colon\\ 32a + 4b &= -2 \\vermerk{$\\text{III} - \\text{I}$}",
+     "\\text{III''}\\colon\\ 8a &= -2 \\vermerk{$\\text{III}' - 2\\cdot\\text{II}'$} \\;\\Rightarrow\\; a = -\\tfrac{1}{4}",
+     "-3 + 2b &= 0 \\;\\Rightarrow\\; b = \\tfrac{3}{2} \\vermerk{in II$'$}",
+     "-1 + 3 + c &= 4 \\;\\Rightarrow\\; c = 2 \\vermerk{in I}",
+     "f(x) &= -\\tfrac{1}{4}x^2 + \\tfrac{3}{2}x + 2"
+    ],
+    "ergebnis": "$f(x) = -\\tfrac{1}{4}x^2 + \\tfrac{3}{2}x + 2$"
+   },
+   {
+    "text": "Kommt der Ball über die Hecke? Rechne nach.",
+    "musterloesung": [
+     "f(5) &= -\\tfrac{1}{4}\\cdot 25 + \\tfrac{3}{2}\\cdot 5 + 2 = 3{,}25",
+     "&\\text{3,25 m} > \\text{3 m: Der Ball fliegt 25 cm über die Hecke.}"
+    ],
+    "ergebnis": "ja, $f(5) = 3{,}25$; 25 cm darüber"
+   }
+  ]
+ },
+ "wiederholung": {
+  "teile": [
+   {
+    "grundfall": true,
+    "text": "Löse.\\quad $\\begin{array}{lrcl} \\text{I}\\colon & x + y + z & = & 4 \\\\ \\text{II}\\colon & 2y - z & = & 1 \\\\ \\text{III}\\colon & 3z & = & 3 \\end{array}$",
+    "musterloesung": [
+     "z &= 1 \\vermerk{III}",
+     "2y - 1 &= 1 \\;\\Rightarrow\\; y = 1 \\vermerk{in II}",
+     "x + 1 + 1 &= 4 \\;\\Rightarrow\\; x = 2 \\vermerk{in I}"
+    ],
+    "ergebnis": "$L = \\{(2\\,|\\,1\\,|\\,1)\\}$",
+    "raum": 3
+   },
+   {
+    "grundfall": true,
+    "text": "Löse mit dem Gauß-Verfahren.\\quad $\\begin{array}{lrcl} \\text{I}\\colon & x + y + z & = & 2 \\\\ \\text{II}\\colon & x - y + 2z & = & 5 \\\\ \\text{III}\\colon & 2x + y - z & = & 2 \\end{array}$",
+    "musterloesung": [
+     "\\text{II'}\\colon\\ -2y + z &= 3 \\vermerk{$\\text{II} - \\text{I}$}",
+     "\\text{III'}\\colon\\ -y - 3z &= -2 \\vermerk{$\\text{III} - 2\\cdot\\text{I}$}",
+     "\\text{III''}\\colon\\ -7z &= -7 \\vermerk{$2\\cdot\\text{III}' - \\text{II}'$} \\;\\Rightarrow\\; z = 1",
+     "-2y + 1 &= 3 \\;\\Rightarrow\\; y = -1 \\vermerk{in II$'$}",
+     "x - 1 + 1 &= 2 \\;\\Rightarrow\\; x = 2 \\vermerk{in I}"
+    ],
+    "ergebnis": "$L = \\{(2\\,|\\,-1\\,|\\,1)\\}$",
+    "raum": 5
+   }
+  ]
+ }
+}

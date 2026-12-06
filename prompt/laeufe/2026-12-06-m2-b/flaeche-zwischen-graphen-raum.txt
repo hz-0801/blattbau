@@ -1,0 +1,60 @@
+Raumprüfung flaeche-zwischen-graphen (Lösungsfassung; Zeile = 12 mm, Bedarf = Höhe der Musterlösung + 1,9 mm)
+
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| 1a | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 1b | 3 | 21.7 mm (2 Z.) | 1 | ok |
+| 1c | 4 | 31.8 mm (3 Z.) | 1 | ok |
+| 2a | 5 | 41.1 mm (4 Z.) | 1 | ok |
+| 2b | 5 | 41.1 mm (4 Z.) | 1 | ok |
+| 2c | 5 | 41.1 mm (4 Z.) | 1 | ok |
+| 3a | 5 | 41.6 mm (4 Z.) | 1 | ok |
+| 3b | 5 | 41.6 mm (4 Z.) | 1 | ok |
+| 3c | 5 | 41.3 mm (4 Z.) | 1 | ok |
+| 4a | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 4b | 5 | 41.7 mm (4 Z.) | 1 | ok |
+| 5a | 4 | 31.5 mm (3 Z.) | 1 | ok |
+| 5b | 5 | 41.3 mm (4 Z.) | 1 | ok |
+| 6a | 5 | 41.3 mm (4 Z.) | 1 | ok |
+| 6b | 4 | 31.3 mm (3 Z.) | 1 | ok |
+
+Wiederholung
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| Wa | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| Wb | 3 | 21.7 mm (2 Z.) | 1 | ok |
+
+flaeche-zwischen-graphen.pdf: 8 Seiten (Einstieg 1, Arbeitsteil 7), 2 Läufe; Teilaufgaben je Seite des Arbeitsteils: S.1 1a 1b 1c; S.2 2a; S.3 2b 2c 3a; S.4 3b 3c; S.5 4a 4b; S.6 5a 5b; S.7 6a 6b
+flaeche-zwischen-graphen: Lösungs-QR Seite 1 lesbar
+flaeche-zwischen-graphen: Lösungs-QR Seite 2 lesbar
+flaeche-zwischen-graphen-loesung.pdf: 8 Seiten, 2 Läufe
+Beispiel: Skizze neben dem Auftrag
+flaeche-zwischen-graphen-wiederholung.pdf: 1 Seite(n), Höhe 100 mm
+flaeche-zwischen-graphen-wiederholung-loesung.pdf: 1 Seite(n), Höhe 100 mm
+Lösungsseite https://hz-0801.github.io/blattbau/r/#t=a12-flaeche-graphen-0612 (privat, nach r/t/ kopieren): /tmp/bau/m2-b/aus/rt/a12-flaeche-graphen-0612.json + /tmp/bau/m2-b/aus/rt/a12-flaeche-graphen-0612.pdf (verlinkt); 17 Teilaufgaben, 72 Formeln, KaTeX-Fehler 0
+Grundfälle: 2, 3; ausgelagert: nichts
+
+Meldungen: 0
+
+Hinweis Initialen fehlen (--initialen "F. K."): Feld oben links bleibt leer
+Lesbarkeit flaeche-zwischen-graphen.pdf (Schwellen vorläufig: Eintrag Median ≤ 8, max ≤ 12 · Satz ≤ 15 · Textwörter ≤ 120 · Textanteil ≤ 40 % · Wiederholung ≤ 2)
+S.1  Einträge 18 (Median 5, max 14) · Satz max 14 · Textwörter 99 · Formelstücke 28 · Skizzen 1 · Textanteil 72 % · Wiederholung 1 · 2 über
+S.2  Einträge 17 (Median 2, max 12) · Satz max 14 · Textwörter 62 · Formelstücke 12 · Skizzen 0 · Textanteil 84 % · Wiederholung 0 · 1 über
+S.3  Einträge 25 (Median 2, max 9) · Satz max 12 · Textwörter 68 · Formelstücke 61 · Skizzen 1 · Textanteil 49 % · Wiederholung 1 · 1 über
+S.4  Einträge 4 (Median 5, max 8) · Satz max 8 · Textwörter 22 · Formelstücke 7 · Skizzen 0 · Textanteil 76 % · Wiederholung 1 · 1 über
+S.5  Einträge 3 (Median 3, max 9) · Satz max 9 · Textwörter 13 · Formelstücke 6 · Skizzen 0 · Textanteil 68 % · Wiederholung 0 · 1 über
+S.6  Einträge 5 (Median 6, max 10) · Satz max 10 · Textwörter 29 · Formelstücke 14 · Skizzen 1 · Textanteil 55 % · Wiederholung 0 · 1 über
+S.7  Einträge 3 (Median 9, max 10) · Satz max 13 · Textwörter 23 · Formelstücke 7 · Skizzen 0 · Textanteil 77 % · Wiederholung 1 · 2 über
+S.8  Einträge 10 (Median 5, max 12) · Satz max 12 · Textwörter 53 · Formelstücke 15 · Skizzen 1 · Textanteil 68 % · Wiederholung 0 · 1 über
+TeX flaeche-zwischen-graphen.tex: Textwörter 403, Formelstücke 81, Skizzen 6, Kästen 0, Tabellen 3, Textanteil 74 % (ohne Schwelle)
+Überschreitungen: 10
+  – S.1: Eintrag max 14 > 12
+  – S.1: Textanteil 72.3 % > 40 %
+  – S.2: Textanteil 83.8 % > 40 %
+  – S.3: Textanteil 48.9 % > 40 %
+  – S.4: Textanteil 75.9 % > 40 %
+  – S.5: Textanteil 68.4 % > 40 %
+  – S.6: Textanteil 54.7 % > 40 %
+  – S.7: Eintrag Median 9 > 8
+  – S.7: Textanteil 76.7 % > 40 %
+  – S.8: Textanteil 67.9 % > 40 %

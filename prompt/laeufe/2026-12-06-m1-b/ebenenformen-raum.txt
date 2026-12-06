@@ -1,0 +1,61 @@
+Raumprüfung ebenenformen (Lösungsfassung; Zeile = 12 mm, Bedarf = Höhe der Musterlösung + 1,9 mm)
+
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| 1a | 3 | 31.4 mm (3 Z.) | 0 | ok |
+| 1b | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 1c | 3 | 31.4 mm (3 Z.) | 0 | ok |
+| 2a | 6 | 60.9 mm (6 Z.) | 0 | ok |
+| 2b | 3 | 31.4 mm (3 Z.) | 0 | ok |
+| 2c | 4 | 41.2 mm (4 Z.) | 0 | ok |
+| 3a | 6 | 60.9 mm (6 Z.) | 0 | ok |
+| 3b | 4 | 41.2 mm (4 Z.) | 0 | ok |
+| 4a | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 4b | 7 | 60.8 mm (6 Z.) | 1 | ok |
+| 4c | 8 | 90.5 mm (8 Z.) | 0 | ok |
+| 5a | 4 | 41.2 mm (4 Z.) | 0 | ok |
+| 5b | 4 | 41.2 mm (4 Z.) | 0 | ok |
+| 6a | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 6b | 6 | 60.9 mm (6 Z.) | 0 | ok |
+| 7a | 7 | 80.5 mm (7 Z.) | 0 | ok |
+| 7b | 3 | 21.5 mm (2 Z.) | 1 | ok |
+
+Wiederholung
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| Wa | 4 | 41.2 mm (4 Z.) | 0 | ok |
+| Wb | 2 | 11.7 mm (1 Z.) | 1 | ok |
+
+ebenenformen.pdf: 8 Seiten (Einstieg 1, Arbeitsteil 7), 2 Läufe; Teilaufgaben je Seite des Arbeitsteils: S.1 1a 1b 1c; S.2 2a; S.3 2b 2c 3a 3b; S.4 4a 4b; S.5 4c 5a 5b; S.6 6a 6b; S.7 7a 7b
+ebenenformen: Lösungs-QR Seite 1 lesbar
+ebenenformen: Lösungs-QR Seite 2 lesbar
+ebenenformen-loesung.pdf: 8 Seiten, 2 Läufe
+ebenenformen-wiederholung.pdf: 1 Seite(n), Höhe 126 mm
+ebenenformen-wiederholung-loesung.pdf: 1 Seite(n), Höhe 126 mm
+Lösungsseite https://hz-0801.github.io/blattbau/r/#t=a12-ebenenformen-0612 (privat, nach r/t/ kopieren): /tmp/bau/m1-b/aus/rt/a12-ebenenformen-0612.json + /tmp/bau/m1-b/aus/rt/a12-ebenenformen-0612.pdf (verlinkt); 19 Teilaufgaben, 66 Formeln, KaTeX-Fehler 0
+Grundfälle: 2, 3, 4, 5, 6, 7; ausgelagert: nichts
+
+Meldungen: 1
+  – Wiederholung: 2 Aufgaben für Grundfälle in 6 Nummern
+
+Hinweis Initialen fehlen (--initialen "F. K."): Feld oben links bleibt leer
+Lesbarkeit ebenenformen.pdf (Schwellen vorläufig: Eintrag Median ≤ 8, max ≤ 12 · Satz ≤ 15 · Textwörter ≤ 120 · Textanteil ≤ 40 % · Wiederholung ≤ 2)
+S.1  Einträge 18 (Median 5.5, max 15) · Satz max 14 · Textwörter 98 · Formelstücke 19 · Skizzen 2 · Textanteil 72 % · Wiederholung 2 · 2 über
+S.2  Einträge 22 (Median 2, max 7) · Satz max 13 · Textwörter 64 · Formelstücke 36 · Skizzen 0 · Textanteil 64 % · Wiederholung 0 · 1 über
+S.3  Einträge 14 (Median 1, max 11) · Satz max 8 · Textwörter 33 · Formelstücke 55 · Skizzen 0 · Textanteil 38 % · Wiederholung 1 · ok
+S.4  Einträge 7 (Median 4, max 10) · Satz max 9 · Textwörter 27 · Formelstücke 20 · Skizzen 0 · Textanteil 57 % · Wiederholung 0 · 1 über
+S.5  Einträge 3 (Median 4, max 4) · Satz max 6 · Textwörter 9 · Formelstücke 24 · Skizzen 0 · Textanteil 27 % · Wiederholung 1 · ok
+S.6  Einträge 5 (Median 6, max 11) · Satz max 12 · Textwörter 34 · Formelstücke 10 · Skizzen 0 · Textanteil 77 % · Wiederholung 0 · 1 über
+S.7  Einträge 7 (Median 3, max 13) · Satz max 10 · Textwörter 37 · Formelstücke 20 · Skizzen 0 · Textanteil 65 % · Wiederholung 0 · 2 über
+S.8  Einträge 7 (Median 5, max 15) · Satz max 14 · Textwörter 41 · Formelstücke 8 · Skizzen 1 · Textanteil 69 % · Wiederholung 0 · 2 über
+TeX ebenenformen.tex: Textwörter 347, Formelstücke 107, Skizzen 4, Kästen 0, Tabellen 4, Textanteil 70 % (ohne Schwelle)
+Überschreitungen: 9
+  – S.1: Eintrag max 15 > 12
+  – S.1: Textanteil 71.5 % > 40 %
+  – S.2: Textanteil 64.0 % > 40 %
+  – S.4: Textanteil 57.4 % > 40 %
+  – S.6: Textanteil 77.3 % > 40 %
+  – S.7: Eintrag max 13 > 12
+  – S.7: Textanteil 64.9 % > 40 %
+  – S.8: Eintrag max 15 > 12
+  – S.8: Textanteil 69.5 % > 40 %

@@ -1,0 +1,372 @@
+{
+ "feldform": "blockblatt 2",
+ "block": "lgs3-gauss",
+ "art": "verfahren",
+ "wortlaut": "eigen",
+ "quelle": "Eigenbau nach Bestellung (Klasse 11, LGS mit drei Unbekannten, Gauß-Verfahren); keine Gebietsdatei einsehbar; alle Texte und Zahlen selbst gewählt",
+ "lage": {
+  "situation": "Erstkontakt (angenommen)",
+  "niveau": "normal",
+  "klasse": "11"
+ },
+ "kopf": {
+  "titel": "Gleichungssysteme mit drei Unbekannten"
+ },
+ "neu": [
+  "Bisher: zwei Gleichungen, zwei Unbekannte $x$ und $y$.",
+  "Jetzt: drei Gleichungen, drei Unbekannte $x$, $y$, $z$ – gelöst mit dem \\textbf{Gauß-Verfahren}."
+ ],
+ "idee": {
+  "frage": "Drei Gleichungen gelten gleichzeitig, drei Zahlen sind gesucht. Raten dauert zu lange. Was nun?",
+  "schritte": [
+   "Ziel: ein System in \\textbf{Stufenform}. Unten steht nur $z$, darüber $y$ und $z$, oben alle drei. So kannst du von unten nach oben lesen.",
+   "Weg dorthin: Gleichungen mit einer Zahl malnehmen und zueinander addieren oder subtrahieren. Dabei verschwindet erst $x$, dann $y$ aus den unteren Zeilen. Die Lösung ändert sich nicht.",
+   "Dann von unten: erst $z$, mit $z$ dann $y$, mit beiden dann $x$."
+  ],
+  "skizze_tikz": "\\begin{tikzpicture}[x=1cm,y=0.9cm,font=\\small]\n\\node[font=\\scriptsize\\bfseries] at (-0.4,2) {I};\n\\node[font=\\scriptsize\\bfseries] at (-0.4,1) {II};\n\\node[font=\\scriptsize\\bfseries] at (-0.4,0) {III};\n\\foreach \\y/\\a/\\b/\\c in {2/{\\bullet x}/{+\\bullet y}/{+\\bullet z}, 1/{\\color{black!40}0x}/{+\\bullet y}/{+\\bullet z}, 0/{\\color{black!40}0x}/{\\color{black!40}+0y}/{+\\bullet z}} {\n \\node at (0.5,\\y) {$\\a$}; \\node at (1.7,\\y) {$\\b$}; \\node at (2.9,\\y) {$\\c$}; \\node at (3.7,\\y) {$=\\bullet$};\n}\n\\draw[dashed,line width=0.7pt] (-0.15,2.5) -- (-0.15,1.5) -- (1.05,1.5) -- (1.05,0.5) -- (2.25,0.5) -- (2.25,-0.5) -- (4.3,-0.5);\n\\draw[->,line width=0.8pt] (4.55,-0.4) -- (4.55,2.3) node[above,font=\\scriptsize,align=center] {von unten\\\\ lesen};\n\\node[font=\\scriptsize,align=left,anchor=west] at (4.8,0) {1. $z$};\n\\node[font=\\scriptsize,align=left,anchor=west] at (4.8,1) {2. $y$};\n\\node[font=\\scriptsize,align=left,anchor=west] at (4.8,2) {3. $x$};\n\\end{tikzpicture}",
+  "quellen": "Standard-Aufbau des Gauß-Verfahrens im Unterricht der Sekundarstufe II; Skizze selbst gezeichnet"
+ },
+ "woerter": [
+  {
+   "wort": "lineares Gleichungssystem",
+   "unter": "kurz: LGS",
+   "schreibweise": "$\\mathrm{I}$, $\\mathrm{II}$, $\\mathrm{III}$",
+   "bedeutung": "mehrere Gleichungen mit denselben Unbekannten, die alle zugleich gelten sollen"
+  },
+  {
+   "wort": "Lösung",
+   "schreibweise": "$(x\\,|\\,y\\,|\\,z)$",
+   "bedeutung": "drei Zahlen, die in alle drei Gleichungen passen"
+  },
+  {
+   "wort": "Stufenform",
+   "schreibweise": "unten nur $z$, mitte $y$ und $z$",
+   "bedeutung": "jede Zeile hat vorn eine Unbekannte weniger als die Zeile darüber"
+  },
+  {
+   "wort": "Eliminieren",
+   "schreibweise": "$\\mathrm{II} - 2\\cdot\\mathrm{I}$",
+   "bedeutung": "zwei Gleichungen so verrechnen, dass eine Unbekannte wegfällt"
+  }
+ ],
+ "vorgehen": {
+  "titel": "LGS mit drei Unbekannten lösen (Gauß-Verfahren)",
+  "etappen": [
+   {
+    "name": "ordnen",
+    "text": "Gleichungen I, II, III untereinander, $x$, $y$, $z$ in jeder Zeile an derselben Stelle"
+   },
+   {
+    "name": "Stufenform",
+    "text": "mit I das $x$ aus II und III entfernen, dann mit II das $y$ aus III entfernen",
+    "vermerk": "immer die ganze Gleichung verrechnen"
+   },
+   {
+    "name": "von unten lösen",
+    "text": "aus III $z$, damit aus II $y$, damit aus I $x$"
+   },
+   {
+    "name": "Probe",
+    "text": "Lösung in alle drei Anfangsgleichungen einsetzen"
+   }
+  ],
+  "schluss": "Am Ende $0 = 0$: unendlich viele Lösungen.\\\\ Am Ende $0 = 4$ (Widerspruch): keine Lösung."
+ },
+ "beispiel": {
+  "aufgabe": "Löse das Gleichungssystem.",
+  "zeilen": [
+   {
+    "etappe": "ordnen",
+    "tex": "\\mathrm{I}\\quad x + y + z = 6"
+   },
+   {
+    "etappe": "ordnen",
+    "tex": "\\mathrm{II}\\quad 2x - y + z = 6"
+   },
+   {
+    "etappe": "ordnen",
+    "tex": "\\mathrm{III}\\quad x + 2y - z = 1"
+   },
+   {
+    "etappe": "Stufenform",
+    "tex": "\\mathrm{I}\\quad x + y + z = 6",
+    "vermerk": "I bleibt"
+   },
+   {
+    "etappe": "Stufenform",
+    "tex": "\\mathrm{II}-2\\,\\mathrm{I}\\quad -3y - z = -6",
+    "vermerk": "$x$ fällt weg"
+   },
+   {
+    "etappe": "Stufenform",
+    "tex": "\\mathrm{III}-\\mathrm{I}\\quad y - 2z = -5",
+    "vermerk": "$x$ fällt weg"
+   },
+   {
+    "etappe": "Stufenform",
+    "tex": "\\mathrm{I}\\quad x + y + z = 6"
+   },
+   {
+    "etappe": "Stufenform",
+    "tex": "\\mathrm{II}\\quad -3y - z = -6"
+   },
+   {
+    "etappe": "Stufenform",
+    "tex": "3\\cdot\\mathrm{III}+\\mathrm{II}\\quad -7z = -21",
+    "vermerk": "$y$ fällt weg"
+   },
+   {
+    "etappe": "von unten lösen",
+    "tex": "z = 3",
+    "vermerk": "aus III: $\\mid : (-7)$"
+   },
+   {
+    "etappe": "von unten lösen",
+    "tex": "-3y - 3 = -6",
+    "vermerk": "$z = 3$ in II"
+   },
+   {
+    "etappe": "von unten lösen",
+    "tex": "y = 1"
+   },
+   {
+    "etappe": "von unten lösen",
+    "tex": "x + 1 + 3 = 6",
+    "vermerk": "$y$, $z$ in I"
+   },
+   {
+    "etappe": "von unten lösen",
+    "tex": "x = 2"
+   },
+   {
+    "etappe": "Probe",
+    "tex": "\\mathrm{I}\\quad 2 + 1 + 3 = 6\\ \\checkmark"
+   },
+   {
+    "etappe": "Probe",
+    "tex": "\\mathrm{II}\\quad 2\\cdot 2 - 1 + 3 = 6\\ \\checkmark"
+   },
+   {
+    "etappe": "Probe",
+    "tex": "\\mathrm{III}\\quad 2 + 2\\cdot 1 - 3 = 1\\ \\checkmark"
+   }
+  ],
+  "antwort": "Die Lösung ist $(x\\,|\\,y\\,|\\,z) = (2\\,|\\,1\\,|\\,3)$."
+ },
+ "aufgaben": [
+  {
+   "nr": 1,
+   "ort": "vorab",
+   "kopf": "Das brauchst du gleich.",
+   "teile": [
+    {
+     "text": "Löse mit dem Additionsverfahren.\\par\\smallskip\n$\\begin{array}{@{}l@{\\;\\;}r@{\\,}r@{\\;}c@{\\;}r@{}}\\mathrm{I}&2x&+\\;y&=&7\\\\ \\mathrm{II}&x&-\\;y&=&2\\end{array}$",
+     "musterloesung": [
+      "3x &= 9 \\qquad \\mathrm{I}+\\mathrm{II}",
+      "x &= 3,\\quad y = 7 - 2\\cdot 3 = 1"
+     ],
+     "ergebnis": "$(3\\,|\\,1)$"
+    },
+    {
+     "text": "Setze $y = 2$ und $z = 1$ in $2x + 3y - z = 9$ ein und berechne $x$.",
+     "musterloesung": [
+      "2x + 3\\cdot 2 - 1 &= 9",
+      "2x &= 4 \\quad\\Rightarrow\\quad x = 2"
+     ],
+     "ergebnis": "$x = 2$"
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "kopf": "Stufenform lesen.",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Löse das System.\\par\\smallskip\n$\\begin{array}{@{}l@{\\;\\;}r@{\\,}r@{\\,}r@{\\;}c@{\\;}r@{}}\\mathrm{I}&x & {}+ y & {}+ z&=&6\\\\ \\mathrm{II}& & 2y & {}- z&=&1\\\\ \\mathrm{III}& &  & 3z&=&9\\end{array}$",
+     "musterloesung": [
+      "3z &= 9 \\quad\\Rightarrow\\quad z = 3",
+      "2y - 3 &= 1 \\quad\\Rightarrow\\quad y = 2",
+      "x + 2 + 3 &= 6 \\quad\\Rightarrow\\quad x = 1"
+     ],
+     "ergebnis": "$(1\\,|\\,2\\,|\\,3)$"
+    },
+    {
+     "grundfall": true,
+     "text": "Löse das System.\\par\\smallskip\n$\\begin{array}{@{}l@{\\;\\;}r@{\\,}r@{\\,}r@{\\;}c@{\\;}r@{}}\\mathrm{I}&x & {}+ y & {}+ z&=&0\\\\ \\mathrm{II}& & 3y & {}- z&=&-5\\\\ \\mathrm{III}& &  & -2z&=&2\\end{array}$",
+     "musterloesung": [
+      "-2z &= 2 \\quad\\Rightarrow\\quad z = -1",
+      "3y - (-1) &= -5 \\quad\\Rightarrow\\quad y = -2",
+      "x + (-2) + (-1) &= 0 \\quad\\Rightarrow\\quad x = 3"
+     ],
+     "ergebnis": "$(3\\,|\\,-2\\,|\\,-1)$"
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "kopf": "Gegeben ist das System\\par\\smallskip\n$\\begin{array}{@{}l@{\\;\\;}r@{\\,}r@{\\,}r@{\\;}c@{\\;}r@{}}\\mathrm{I}&x & {}+ 2y & {}- z&=&2\\\\ \\mathrm{II}&2x & {}+ y & {}+ z&=&7\\\\ \\mathrm{III}&-x & {}+ y & {}+ 2z&=&7\\end{array}$",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Mit welcher Rechnung verschwindet $x$ in II? Kreuze an.\\par\\smallskip\n$\\square$\\ $\\mathrm{II} + 2\\cdot\\mathrm{I}$\\par\n$\\square$\\ $\\mathrm{II} - 2\\cdot\\mathrm{I}$\\par\n$\\square$\\ $\\mathrm{II} - \\mathrm{I}$",
+     "musterloesung_text": "$\\mathrm{II} - 2\\cdot\\mathrm{I}$: $2x - 2x = 0$",
+     "ergebnis": "$\\mathrm{II} - 2\\cdot\\mathrm{I}$",
+     "raum": 1
+    },
+    {
+     "grundfall": true,
+     "text": "Mit welcher Rechnung verschwindet $x$ in III? Kreuze an.\\par\\smallskip\n$\\square$\\ $\\mathrm{III} - \\mathrm{I}$\\par\n$\\square$\\ $\\mathrm{III} + 2\\cdot\\mathrm{I}$\\par\n$\\square$\\ $\\mathrm{III} + \\mathrm{I}$",
+     "musterloesung_text": "$\\mathrm{III} + \\mathrm{I}$: $-x + x = 0$",
+     "ergebnis": "$\\mathrm{III} + \\mathrm{I}$",
+     "raum": 1
+    },
+    {
+     "grundfall": true,
+     "text": "Rechne beide Verrechnungen aus. Die neuen Gleichungen enthalten nur $y$ und $z$.",
+     "musterloesung": [
+      "-3y + 3z &= 3 \\qquad \\mathrm{II}-2\\,\\mathrm{I}",
+      "3y + z &= 9 \\qquad \\mathrm{III}+\\mathrm{I}"
+     ],
+     "ergebnis": "$-3y + 3z = 3$ und $3y + z = 9$"
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "kopf": "Das ganze Verfahren.",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Löse das Gleichungssystem.\\par\\smallskip\n$\\begin{array}{@{}l@{\\;\\;}r@{\\,}r@{\\,}r@{\\;}c@{\\;}r@{}}\\mathrm{I}&x & {}+ y & {}+ z&=&6\\\\ \\mathrm{II}&x & {}- y & {}+ 2z&=&6\\\\ \\mathrm{III}&x & {}+ 2y & {}- z&=&3\\end{array}$",
+     "musterloesung": [
+      "-2y + z &= 0 \\qquad \\mathrm{II}-\\mathrm{I}",
+      "y - 2z &= -3 \\qquad \\mathrm{III}-\\mathrm{I}",
+      "-3z &= -6 \\qquad 2\\cdot\\mathrm{III}'+\\mathrm{II}'",
+      "z = 2,\\quad y = 1,\\quad x = 3"
+     ],
+     "ergebnis": "$(3\\,|\\,1\\,|\\,2)$"
+    },
+    {
+     "grundfall": true,
+     "text": "Löse das Gleichungssystem.\\par\\smallskip\n$\\begin{array}{@{}l@{\\;\\;}r@{\\,}r@{\\,}r@{\\;}c@{\\;}r@{}}\\mathrm{I}&x & {}+ y & {}+ z&=&5\\\\ \\mathrm{II}&2x & {}+ y & {}- z&=&-4\\\\ \\mathrm{III}&3x & {}+ 2y & {}+ z&=&5\\end{array}$",
+     "musterloesung": [
+      "-y - 3z &= -14 \\qquad \\mathrm{II}-2\\,\\mathrm{I}",
+      "-y - 2z &= -10 \\qquad \\mathrm{III}-3\\,\\mathrm{I}",
+      "z &= 4 \\qquad \\mathrm{III}'-\\mathrm{II}'",
+      "y = 2,\\quad x = -1"
+     ],
+     "ergebnis": "$(-1\\,|\\,2\\,|\\,4)$"
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "kopf": "Nicht jedes System beginnt glatt.",
+   "teile": [
+    {
+     "text": "Löse das Gleichungssystem. In I fehlt $x$.\\par\\smallskip\n$\\begin{array}{@{}l@{\\;\\;}r@{\\,}r@{\\,}r@{\\;}c@{\\;}r@{}}\\mathrm{I}& & y & {}- z&=&2\\\\ \\mathrm{II}&x & {}+ y & {}+ z&=&6\\\\ \\mathrm{III}&2x & {}- y & {}+ 2z&=&3\\end{array}$",
+     "musterloesung": [
+      "x + y + z &= 6 \\qquad \\mathrm{I}\\text{ und }\\mathrm{II}\\text{ tauschen}",
+      "y - z &= 2",
+      "-3y &= -9 \\qquad \\mathrm{III}-2\\,\\mathrm{I}",
+      "y = 3,\\quad z = 1,\\quad x = 2"
+     ],
+     "ergebnis": "$(2\\,|\\,3\\,|\\,1)$"
+    }
+   ],
+   "hinter_qr": false
+  },
+  {
+   "nr": 6,
+   "kopf": "Ein Schüler löst das System\\par\\smallskip\n$\\begin{array}{@{}l@{\\;\\;}r@{\\,}r@{\\,}r@{\\;}c@{\\;}r@{}}\\mathrm{I}&x & {}+ 2y & {}+ z&=&7\\\\ \\mathrm{II}&2x & {}+ y & {}+ 3z&=&10\\\\ \\mathrm{III}&x & {}- y & {}+ 3z&=&5\\end{array}$\\par\\smallskip\nund rechnet als Erstes:\\par\\smallskip\n$\\begin{array}{@{}l@{}}\\mathrm{II}-2\\,\\mathrm{I}:\\quad (2x + y + 3z) - (2x + 4y + 2z) = 10 - 7\\\\ \\phantom{\\mathrm{II}-2\\,\\mathrm{I}:\\quad} -3y + z = 3\\end{array}$",
+   "teile": [
+    {
+     "text": "Wo steckt der Fehler? Schreibe die richtige Zeile auf.",
+     "musterloesung": [
+      "-3y + z &= 10 - 14 = -4"
+     ],
+     "ergebnis": "richtig: $-3y + z = -4$"
+    }
+   ],
+   "hinter_qr": false
+  },
+  {
+   "nr": 7,
+   "kopf": "Beim Gauß-Verfahren steht am Ende in III:",
+   "teile": [
+    {
+     "text": "$0 = 4$. Wie viele Lösungen hat das System? Begründe kurz.",
+     "musterloesung_text": "keine Lösung: $0 = 4$ ist nie wahr",
+     "ergebnis": "keine Lösung",
+     "raum": 1
+    },
+    {
+     "text": "$0 = 0$. Wie viele Lösungen hat das System? Begründe kurz.",
+     "musterloesung_text": "unendlich viele: III sagt nichts Neues",
+     "ergebnis": "unendlich viele",
+     "raum": 1
+    }
+   ],
+   "hinter_qr": false
+  }
+ ],
+ "wozu": {
+  "nr": 8,
+  "titel": "Wozu das Ganze?",
+  "hinter_qr": false,
+  "text": "Ein Kino verkauft Karten für Erwachsene ($x$ €), Kinder ($y$ €) und Senioren ($z$ €). Drei Gruppen haben bezahlt:\\par\\smallskip\n\\begin{tabular}{@{}lcccr@{}}Gruppe & Erwachsene & Kinder & Senioren & zusammen\\\\ \\hline A & 1 & 1 & 1 & 22 €\\\\ B & 2 & 1 & 3 & 45 €\\\\ C & 1 & 3 & 1 & 34 €\\end{tabular}\\par\\smallskip\nAußerdem gibt es eine Familienkarte für 2 Erwachsene und 2 Kinder zu 33 €.",
+  "teile": [
+   {
+    "grundfall": true,
+    "text": "Stelle ein Gleichungssystem für die drei Preise auf.",
+    "musterloesung": [
+     "\\mathrm{I}\\quad x + y + z &= 22",
+     "\\mathrm{II}\\quad 2x + y + 3z &= 45",
+     "\\mathrm{III}\\quad x + 3y + z &= 34"
+    ],
+    "ergebnis": "$x + y + z = 22$ usw."
+   },
+   {
+    "text": "Berechne die drei Preise.",
+    "musterloesung": [
+     "-y + z &= 1 \\qquad \\mathrm{II}-2\\,\\mathrm{I}",
+     "2y &= 12 \\qquad \\mathrm{III}-\\mathrm{I}",
+     "y = 6,\\quad z = 7,\\quad x = 9"
+    ],
+    "ergebnis": "$9$ €, $6$ €, $7$ €"
+   },
+   {
+    "text": "Lohnt sich die Familienkarte gegenüber Einzelkarten?",
+    "musterloesung": [
+     "2\\cdot 9 + 2\\cdot 6 &= 30 < 33"
+    ],
+    "ergebnis": "nein: $30$ € < $33$ €"
+   }
+  ]
+ },
+ "wiederholung": {
+  "kopf": "Noch sicher?",
+  "teile": [
+   {
+    "grundfall": "Nr. 4",
+    "text": "Löse das System.\\par\\smallskip\n$\\begin{array}{@{}l@{\\;\\;}r@{\\,}r@{\\,}r@{\\;}c@{\\;}r@{}}\\mathrm{I}&x & {}+ y & {}+ z&=&6\\\\ \\mathrm{II}&x & {}+ 2y & {}+ z&=&8\\\\ \\mathrm{III}&x & {}+ y & {}+ 2z&=&9\\end{array}$",
+    "musterloesung": [
+     "y &= 2 \\qquad \\mathrm{II}-\\mathrm{I}",
+     "z &= 3 \\qquad \\mathrm{III}-\\mathrm{I}",
+     "x &= 1"
+    ],
+    "ergebnis": "$(1\\,|\\,2\\,|\\,3)$"
+   },
+   {
+    "grundfall": "Nr. 8",
+    "text": "Äpfel kosten $x$ €, Birnen $y$ €, Pflaumen $z$ € je kg. Stelle eine Gleichung auf: $2$ kg Äpfel, $1$ kg Birnen und $3$ kg Pflaumen kosten $11$ €.",
+    "musterloesung": [
+     "2x + y + 3z &= 11"
+    ],
+    "ergebnis": "$2x + y + 3z = 11$",
+    "raum": 1
+   }
+  ]
+ }
+}

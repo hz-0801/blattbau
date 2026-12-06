@@ -1,0 +1,64 @@
+Raumprüfung ebenengleichungen (Lösungsfassung; Zeile = 12 mm, Bedarf = Höhe der Musterlösung + 1,9 mm)
+
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| 1a | 5 | 41.2 mm (4 Z.) | 1 | ok |
+| 1b | 6 | 60.9 mm (6 Z.) | 0 | ok |
+| 1c | 4 | 41.2 mm (4 Z.) | 0 | ok |
+| 2a | 4 | 41.2 mm (4 Z.) | 0 | ok |
+| 2b | 5 | 41.1 mm (4 Z.) | 1 | ok |
+| 2c | 5 | 41.1 mm (4 Z.) | 1 | ok |
+| 3a | 7 | 80.5 mm (7 Z.) | 0 | ok |
+| 3b | 6 | 51.0 mm (5 Z.) | 1 | ok |
+| 3c | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 4a | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 4b | 6 | 60.9 mm (6 Z.) | 0 | ok |
+| 4c | 4 | 41.2 mm (4 Z.) | 0 | ok |
+| 5a | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 5b | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 6a | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 6b | 4 | 41.2 mm (4 Z.) | 0 | ok |
+| 7a | 7 | 80.5 mm (7 Z.) | 0 | ok |
+| 7b | 4 | 31.3 mm (3 Z.) | 1 | ok |
+
+Wiederholung
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| Wa | 5 | 45.1 mm (4 Z.) | 1 | ok |
+| Wb | 3 | 19.2 mm (2 Z.) | 1 | ok |
+
+ebenengleichungen.pdf: 8 Seiten (Einstieg 1, Arbeitsteil 7), 2 Läufe; Teilaufgaben je Seite des Arbeitsteils: S.1 1a 1b 1c; S.3 2a 2b 2c; S.4 3a 3b 3c; S.5 4a 4b 4c; S.6 5a 5b 6a 6b; S.7 7a 7b
+ebenengleichungen: Lösungs-QR Seite 1 lesbar
+ebenengleichungen: Lösungs-QR Seite 2 lesbar
+ebenengleichungen-loesung.pdf: 8 Seiten, 2 Läufe
+ebenengleichungen-wiederholung.pdf: 1 Seite(n), Höhe 102 mm
+ebenengleichungen-wiederholung-loesung.pdf: 1 Seite(n), Höhe 102 mm
+Lösungsseite https://hz-0801.github.io/blattbau/r/#t=a12-ebenen-0612 (privat, nach r/t/ kopieren): /tmp/bau/m1-a/aus/rt/a12-ebenen-0612.json + /tmp/bau/m1-a/aus/rt/a12-ebenen-0612.pdf (verlinkt); 20 Teilaufgaben, 83 Formeln, KaTeX-Fehler 0
+Grundfälle: 2, 3, 4, 5; ausgelagert: nichts
+
+Meldungen: 1
+  – Wiederholung: 2 Aufgaben für Grundfälle in 4 Nummern
+
+Hinweis Initialen fehlen (--initialen "F. K."): Feld oben links bleibt leer
+Lesbarkeit ebenengleichungen.pdf (Schwellen vorläufig: Eintrag Median ≤ 8, max ≤ 12 · Satz ≤ 15 · Textwörter ≤ 120 · Textanteil ≤ 40 % · Wiederholung ≤ 2)
+S.1  Einträge 19 (Median 6, max 12) · Satz max 18 · Textwörter 109 · Formelstücke 18 · Skizzen 1 · Textanteil 80 % · Wiederholung 2 · 2 über
+S.2  Einträge 6 (Median 4, max 8) · Satz max 10 · Textwörter 26 · Formelstücke 19 · Skizzen 0 · Textanteil 58 % · Wiederholung 1 · 1 über
+S.3  Einträge 32 (Median 1, max 8) · Satz max 11 · Textwörter 91 · Formelstücke 86 · Skizzen 0 · Textanteil 51 % · Wiederholung 1 · 1 über
+S.4  Einträge 4 (Median 4, max 8) · Satz max 10 · Textwörter 18 · Formelstücke 19 · Skizzen 0 · Textanteil 49 % · Wiederholung 0 · 1 über
+S.5  Einträge 7 (Median 5, max 12) · Satz max 13 · Textwörter 37 · Formelstücke 20 · Skizzen 0 · Textanteil 65 % · Wiederholung 0 · 1 über
+S.6  Einträge 4 (Median 6, max 12) · Satz max 14 · Textwörter 26 · Formelstücke 5 · Skizzen 0 · Textanteil 84 % · Wiederholung 0 · 1 über
+S.7  Einträge 6 (Median 6.5, max 14) · Satz max 8 · Textwörter 48 · Formelstücke 36 · Skizzen 0 · Textanteil 57 % · Wiederholung 1 · 2 über
+S.8  Einträge 10 (Median 4.5, max 17) · Satz max 14 · Textwörter 52 · Formelstücke 10 · Skizzen 1 · Textanteil 72 % · Wiederholung 0 · 2 über
+TeX ebenengleichungen.tex: Textwörter 426, Formelstücke 87, Skizzen 4, Kästen 0, Tabellen 4, Textanteil 77 % (ohne Schwelle)
+Überschreitungen: 11
+  – S.1: Satz 18 > 15 („Für jeden Punkt X der Ebene liegt ⃗x − p ⃗ in der Ebene, al…“)
+  – S.1: Textanteil 79.6 % > 40 %
+  – S.2: Textanteil 57.8 % > 40 %
+  – S.3: Textanteil 51.4 % > 40 %
+  – S.4: Textanteil 48.6 % > 40 %
+  – S.5: Textanteil 64.9 % > 40 %
+  – S.6: Textanteil 83.9 % > 40 %
+  – S.7: Eintrag max 14 > 12
+  – S.7: Textanteil 57.1 % > 40 %
+  – S.8: Eintrag max 17 > 12
+  – S.8: Textanteil 72.2 % > 40 %

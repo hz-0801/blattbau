@@ -1,0 +1,63 @@
+Raumprüfung lgs3-gauss (Lösungsfassung; Zeile = 12 mm, Bedarf = Höhe der Musterlösung + 1,9 mm)
+
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| 1a | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 1b | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 2a | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 2b | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 3a | 1 | 4.9 mm (1 Z.) | 0 | ok |
+| 3b | 1 | 4.9 mm (1 Z.) | 0 | ok |
+| 3c | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 4a | 5 | 41.1 mm (4 Z.) | 1 | ok |
+| 4b | 5 | 41.1 mm (4 Z.) | 1 | ok |
+| 5a | 5 | 41.1 mm (4 Z.) | 1 | ok |
+| 6a | 2 | 11.7 mm (1 Z.) | 1 | ok |
+| 7a | 1 | 5.3 mm (1 Z.) | 0 | ok |
+| 7b | 1 | 5.3 mm (1 Z.) | 0 | ok |
+| 8a | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 8b | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 8c | 2 | 11.7 mm (1 Z.) | 1 | ok |
+
+Wiederholung
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| Wa | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| Wb | 1 | 11.7 mm (1 Z.) | 0 | ok |
+
+lgs3-gauss.pdf: 8 Seiten (Einstieg 1, Arbeitsteil 7), 2 Läufe; Teilaufgaben je Seite des Arbeitsteils: S.1 1a 1b; S.3 2a 2b; S.4 3a 3b 3c; S.5 4a 4b 5a; S.6 6a 7a 7b; S.7 8a 8b 8c
+lgs3-gauss: Lösungs-QR Seite 1 lesbar
+lgs3-gauss: Lösungs-QR Seite 2 lesbar
+lgs3-gauss-loesung.pdf: 8 Seiten, 2 Läufe
+lgs3-gauss-wiederholung.pdf: 1 Seite(n), Höhe 124 mm
+lgs3-gauss-wiederholung-loesung.pdf: 1 Seite(n), Höhe 124 mm
+Lösungsseite https://hz-0801.github.io/blattbau/r/#t=a11-lgs3-gauss-0612 (privat, nach r/t/ kopieren): /tmp/bau/m3-b/aus/rt/a11-lgs3-gauss-0612.json + /tmp/bau/m3-b/aus/rt/a11-lgs3-gauss-0612.pdf (verlinkt); 18 Teilaufgaben, 60 Formeln, KaTeX-Fehler 0
+Grundfälle: 2, 3, 4, 8; ausgelagert: nichts
+
+Meldungen: 1
+  – Wiederholung: Grundfall ohne Wiederholungsaufgabe: 2a, 2b, 3a, 3b, 3c
+
+Hinweis Initialen fehlen (--initialen "F. K."): Feld oben links bleibt leer
+Lesbarkeit lgs3-gauss.pdf (Schwellen vorläufig: Eintrag Median ≤ 8, max ≤ 12 · Satz ≤ 15 · Textwörter ≤ 120 · Textanteil ≤ 40 % · Wiederholung ≤ 2)
+S.1  Einträge 21 (Median 5, max 9) · Satz max 11 · Textwörter 97 · Formelstücke 26 · Skizzen 1 · Textanteil 73 % · Wiederholung 0 · 1 über
+S.2  Einträge 35 (Median 4, max 14) · Satz max 17 · Textwörter 137 · Formelstücke 23 · Skizzen 0 · Textanteil 86 % · Wiederholung 0 · 4 über
+S.3  Einträge 22 (Median 1, max 3) · Satz max 4 · Textwörter 34 · Formelstücke 31 · Skizzen 0 · Textanteil 52 % · Wiederholung 3 · 2 über
+S.4  Einträge 7 (Median 1, max 3) · Satz max 3 · Textwörter 12 · Formelstücke 6 · Skizzen 0 · Textanteil 67 % · Wiederholung 1 · 1 über
+S.5  Einträge 12 (Median 1, max 10) · Satz max 8 · Textwörter 38 · Formelstücke 20 · Skizzen 0 · Textanteil 66 % · Wiederholung 1 · 1 über
+S.6  Einträge 11 (Median 1, max 5) · Satz max 5 · Textwörter 25 · Formelstücke 13 · Skizzen 0 · Textanteil 66 % · Wiederholung 1 · 1 über
+S.7  Einträge 9 (Median 5, max 9) · Satz max 7 · Textwörter 44 · Formelstücke 8 · Skizzen 0 · Textanteil 85 % · Wiederholung 2 · 1 über
+S.8  Einträge 8 (Median 5.5, max 12) · Satz max 13 · Textwörter 49 · Formelstücke 21 · Skizzen 0 · Textanteil 70 % · Wiederholung 0 · 1 über
+TeX lgs3-gauss.tex: Textwörter 401, Formelstücke 121, Skizzen 3, Kästen 0, Tabellen 4, Textanteil 73 % (ohne Schwelle)
+Überschreitungen: 12
+  – S.1: Textanteil 72.9 % > 40 %
+  – S.2: Eintrag max 14 > 12
+  – S.2: Satz 17 > 15 („mit I das x aus II und III entfernen, dann mit II das y aus…“)
+  – S.2: Textwörter 137 > 120
+  – S.2: Textanteil 85.6 % > 40 %
+  – S.3: Textanteil 52.3 % > 40 %
+  – S.3: Wiederholung 3 > 2 (i x + y + z =6; − 3y − z = −6; | x fällt weg)
+  – S.4: Textanteil 66.7 % > 40 %
+  – S.5: Textanteil 65.5 % > 40 %
+  – S.6: Textanteil 65.8 % > 40 %
+  – S.7: Textanteil 84.6 % > 40 %
+  – S.8: Textanteil 70.0 % > 40 %

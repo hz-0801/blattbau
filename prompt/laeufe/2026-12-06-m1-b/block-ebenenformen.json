@@ -1,0 +1,348 @@
+{
+ "feldform": "blockblatt 2",
+ "block": "ebenenformen",
+ "art": "verfahren",
+ "wortlaut": "eigen",
+ "quelle": "eigener Aufbau, Wortlaut eigen; Ebenen im Raum nach dem Rahmenlehrplan Sek II (Vektorgeometrie)",
+ "lage": {
+  "situation": "ohne Angabe (Erstkontakt der Umrechnung, Kenntnis von Vektoren, Skalar- und Kreuzprodukt vorausgesetzt)",
+  "niveau": "normal",
+  "klasse": "12"
+ },
+ "kopf": {
+  "titel": "Ebenengleichungen"
+ },
+ "neu": [
+  "Bisher kannst du Geraden im Raum mit einer Parametergleichung beschreiben.",
+  "Jetzt beschreibst du Ebenen: auf drei Arten, die du ineinander umrechnest. Jede Form kann etwas anderes besonders gut."
+ ],
+ "idee": {
+  "titel": "Die Idee",
+  "frage": "Wie legt man eine Ebene im Raum mit Zahlen fest?",
+  "schritte": [
+   "Ein Punkt $P$ und zwei Richtungen $\\vec u$, $\\vec v$ (nicht parallel) legen die Ebene fest: von $P$ aus $r$ Schritte in Richtung $\\vec u$, $s$ Schritte in Richtung $\\vec v$ – die \\textbf{Parameterform}.",
+   "Ein Punkt $P$ und ein Vektor $\\vec n$ senkrecht zur Ebene legen sie auch fest: $X$ liegt auf der Ebene, wenn $\\overrightarrow{PX}$ senkrecht zu $\\vec n$ ist – die \\textbf{Normalenform}.",
+   "Das Skalarprodukt in der Normalenform ausmultiplizieren gibt eine Gleichung in $x$, $y$, $z$ – die \\textbf{Koordinatenform}."
+  ],
+  "skizze_tikz": "\\begin{tikzpicture}[x=1cm,y=1cm]\n\\fill[black!8] (0,0) -- (3.2,0.5) -- (4.4,2.1) -- (1.2,1.6) -- cycle;\n\\draw[line width=0.6pt] (0,0) -- (3.2,0.5) -- (4.4,2.1) -- (1.2,1.6) -- cycle;\n\\draw[->,line width=0.9pt] (0,0) -- (3.2,0.5) node[midway,below,font=\\small] {$\\vec u$};\n\\draw[->,line width=0.9pt] (0,0) -- (1.2,1.6) node[midway,left,font=\\small] {$\\vec v$};\n\\fill (0,0) circle (1.8pt) node[below left,font=\\small] {$P$};\n\\fill (2.8,1.3) circle (1.8pt) node[below right,font=\\small] {$X$};\n\\draw[dotted,line width=0.7pt] (0,0) -- (2.8,1.3);\n\\draw[->,line width=0.9pt] (2.2,0.8) -- (2.2,2.9) node[above,font=\\small] {$\\vec n$};\n\\end{tikzpicture}"
+ },
+ "woerter": [
+  {
+   "wort": "Parameterform",
+   "schreibweise": "$\\vec x = \\vec p + r\\,\\vec u + s\\,\\vec v$",
+   "bedeutung": "Stützvektor $\\vec p$ (Punkt der Ebene), Spannvektoren $\\vec u$, $\\vec v$ (nicht parallel), Parameter $r$, $s$"
+  },
+  {
+   "wort": "Normalenform",
+   "schreibweise": "$\\vec n \\cdot (\\vec x - \\vec p) = 0$",
+   "bedeutung": "Normalenvektor $\\vec n$ steht senkrecht auf der Ebene"
+  },
+  {
+   "wort": "Koordinatenform",
+   "schreibweise": "$ax + by + cz = d$",
+   "bedeutung": "$\\vec n = (a\\,|\\,b\\,|\\,c)$ ist ein Normalenvektor; $d = \\vec n \\cdot \\vec p$"
+  }
+ ],
+ "vorgehen": {
+  "titel": "Parameterform in Koordinatenform umrechnen",
+  "etappen": [
+   {
+    "name": "Normalenvektor",
+    "text": "$\\vec n = \\vec u \\times \\vec v$ bilden"
+   },
+   {
+    "name": "Koordinatenform",
+    "text": "$ax + by + cz = d$ mit $\\vec n = (a\\,|\\,b\\,|\\,c)$ ansetzen, Stützpunkt einsetzen, $d$ berechnen"
+   },
+   {
+    "name": "Probe",
+    "text": "$\\vec n$ mit $\\vec u$ und $\\vec v$ prüfen: Skalarprodukt $0$"
+   }
+  ],
+  "schluss": "Normalenform: $\\vec n \\cdot (\\vec x - \\vec p) = 0$ \\ \\textperiodcentered\\ ausmultiplizieren: $\\vec n \\cdot \\vec x = \\vec n \\cdot \\vec p$"
+ },
+ "beispiel": {
+  "aufgabe": "Gib die Ebene $E$ in Koordinatenform an.",
+  "gegeben": "$E:\\ \\vec x = \\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix} + r\\,\\begin{pmatrix}2\\\\1\\\\0\\end{pmatrix} + s\\,\\begin{pmatrix}0\\\\1\\\\3\\end{pmatrix}$",
+  "gesucht": "Koordinatenform von $E$",
+  "zeilen": [
+   {
+    "etappe": "Normalenvektor",
+    "tex": "\\vec n = \\vec u \\times \\vec v = \\begin{pmatrix}2\\\\1\\\\0\\end{pmatrix} \\times \\begin{pmatrix}0\\\\1\\\\3\\end{pmatrix}"
+   },
+   {
+    "etappe": "Normalenvektor",
+    "tex": "= \\begin{pmatrix}1\\cdot 3 - 0\\cdot 1\\\\0\\cdot 0 - 2\\cdot 3\\\\2\\cdot 1 - 1\\cdot 0\\end{pmatrix}",
+    "vermerk": "Kreuzprodukt"
+   },
+   {
+    "etappe": "Normalenvektor",
+    "tex": "= \\begin{pmatrix}3\\\\-6\\\\2\\end{pmatrix}"
+   },
+   {
+    "etappe": "Koordinatenform",
+    "tex": "E:\\ 3x - 6y + 2z = d",
+    "vermerk": "$\\vec n$ als Koeffizienten"
+   },
+   {
+    "etappe": "Koordinatenform",
+    "tex": "d = 3\\cdot 1 - 6\\cdot 0 + 2\\cdot 2 = 7",
+    "vermerk": "Stützpunkt $(1\\,|\\,0\\,|\\,2)$ einsetzen"
+   },
+   {
+    "etappe": "Koordinatenform",
+    "tex": "E:\\ 3x - 6y + 2z = 7"
+   },
+   {
+    "etappe": "Probe",
+    "tex": "\\vec n \\cdot \\vec u = 3\\cdot 2 - 6\\cdot 1 + 2\\cdot 0 = 0",
+    "vermerk": "$\\vec n \\perp \\vec u$"
+   },
+   {
+    "etappe": "Probe",
+    "tex": "\\vec n \\cdot \\vec v = 3\\cdot 0 - 6\\cdot 1 + 2\\cdot 3 = 0",
+    "vermerk": "$\\vec n \\perp \\vec v$"
+   }
+  ],
+  "antwort": "$E:\\ 3x - 6y + 2z = 7$"
+ },
+ "aufgaben": [
+  {
+   "nr": 1,
+   "ort": "vorab",
+   "kopf": "Das brauchst du gleich.",
+   "teile": [
+    {
+     "text": "Gib den Vektor $\\overrightarrow{AB}$ an für $A(1\\,|\\,2\\,|\\,3)$ und $B(4\\,|\\,2\\,|\\,7)$.",
+     "musterloesung": [
+      "\\overrightarrow{AB} &= \\begin{pmatrix}4-1\\\\2-2\\\\7-3\\end{pmatrix} = \\begin{pmatrix}3\\\\0\\\\4\\end{pmatrix}"
+     ],
+     "ergebnis": "$(3\\,|\\,0\\,|\\,4)$",
+     "raum": 3
+    },
+    {
+     "text": "Sind $\\vec a = (2\\,|\\,1\\,|\\,{-1})$ und $\\vec b = (1\\,|\\,{-3}\\,|\\,{-1})$ orthogonal?",
+     "musterloesung": [
+      "\\vec a \\cdot \\vec b &= 2\\cdot 1 + 1\\cdot(-3) + (-1)\\cdot(-1) = 0",
+      "&\\text{Ja, orthogonal.}"
+     ],
+     "ergebnis": "ja, $\\vec a \\cdot \\vec b = 0$"
+    },
+    {
+     "text": "Berechne $\\begin{pmatrix}1\\\\2\\\\0\\end{pmatrix}\\times\\begin{pmatrix}0\\\\1\\\\3\\end{pmatrix}$.",
+     "musterloesung": [
+      "&\\begin{pmatrix}2\\cdot 3 - 0\\cdot 1\\\\0\\cdot 0 - 1\\cdot 3\\\\1\\cdot 1 - 2\\cdot 0\\end{pmatrix} = \\begin{pmatrix}6\\\\-3\\\\1\\end{pmatrix}"
+     ],
+     "ergebnis": "$(6\\,|\\,{-3}\\,|\\,1)$",
+     "raum": 3
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "ort": "uebung",
+   "kopf": "Parameterform aufstellen",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Die Ebene $E$ geht durch $A(2\\,|\\,1\\,|\\,0)$, $B(3\\,|\\,3\\,|\\,1)$ und $C(2\\,|\\,2\\,|\\,3)$. Gib die Spannvektoren $\\overrightarrow{AB}$ und $\\overrightarrow{AC}$ an.",
+     "musterloesung": [
+      "\\overrightarrow{AB} &= \\begin{pmatrix}1\\\\2\\\\1\\end{pmatrix}",
+      "\\overrightarrow{AC} &= \\begin{pmatrix}0\\\\1\\\\3\\end{pmatrix}"
+     ],
+     "ergebnis": "$(1\\,|\\,2\\,|\\,1)$ und $(0\\,|\\,1\\,|\\,3)$",
+     "raum": 6
+    },
+    {
+     "grundfall": true,
+     "text": "Schreibe die Parameterform von $E$ auf.",
+     "musterloesung": [
+      "E:\\ \\vec x &= \\begin{pmatrix}2\\\\1\\\\0\\end{pmatrix} + r\\,\\begin{pmatrix}1\\\\2\\\\1\\end{pmatrix} + s\\,\\begin{pmatrix}0\\\\1\\\\3\\end{pmatrix}"
+     ],
+     "ergebnis": "$(2\\,|\\,1\\,|\\,0) + r(1\\,|\\,2\\,|\\,1) + s(0\\,|\\,1\\,|\\,3)$",
+     "raum": 3
+    },
+    {
+     "stern": true,
+     "text": "Durch $A(1\\,|\\,1\\,|\\,1)$, $B(2\\,|\\,2\\,|\\,2)$ und $C(4\\,|\\,4\\,|\\,4)$ soll eine Ebene gehen. Warum gelingt das nicht?",
+     "musterloesung": [
+      "\\overrightarrow{AB} &= \\begin{pmatrix}1\\\\1\\\\1\\end{pmatrix},\\quad \\overrightarrow{AC} = \\begin{pmatrix}3\\\\3\\\\3\\end{pmatrix} = 3\\cdot\\overrightarrow{AB}",
+      "&\\text{Die Vektoren sind parallel, die drei Punkte liegen auf einer Geraden.}"
+     ],
+     "ergebnis": "$\\overrightarrow{AC} = 3\\,\\overrightarrow{AB}$, eine Gerade",
+     "raum": 4
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "ort": "uebung",
+   "kopf": "Normalenvektor und Normalenform",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "$E:\\ \\vec x = \\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix} + r\\,\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix} + s\\,\\begin{pmatrix}0\\\\2\\\\1\\end{pmatrix}$ Bestimme einen Normalenvektor von $E$.",
+     "musterloesung": [
+      "\\vec n &= \\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix}\\times\\begin{pmatrix}0\\\\2\\\\1\\end{pmatrix}",
+      "&= \\begin{pmatrix}1\\cdot 1 - 0\\cdot 2\\\\0\\cdot 0 - 1\\cdot 1\\\\1\\cdot 2 - 1\\cdot 0\\end{pmatrix} = \\begin{pmatrix}1\\\\-1\\\\2\\end{pmatrix}"
+     ],
+     "ergebnis": "$\\vec n = (1\\,|\\,{-1}\\,|\\,2)$",
+     "raum": 6
+    },
+    {
+     "grundfall": true,
+     "text": "Schreibe die Normalenform von $E$ auf.",
+     "musterloesung": [
+      "\\vec n \\cdot (\\vec x - \\vec p) &= 0",
+      "E:\\ \\begin{pmatrix}1\\\\-1\\\\2\\end{pmatrix} \\cdot \\left(\\vec x - \\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix}\\right) &= 0"
+     ],
+     "ergebnis": "$(1\\,|\\,{-1}\\,|\\,2)\\cdot\\left(\\vec x - (1\\,|\\,0\\,|\\,2)\\right) = 0$",
+     "raum": 4
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "ort": "uebung",
+   "kopf": "Koordinatenform",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "$E:\\ \\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix}\\cdot\\left(\\vec x - \\begin{pmatrix}3\\\\1\\\\2\\end{pmatrix}\\right) = 0$ Gib $E$ in Koordinatenform an.",
+     "musterloesung": [
+      "2x - y + 3z &= 2\\cdot 3 - 1\\cdot 1 + 3\\cdot 2",
+      "2x - y + 3z &= 11"
+     ],
+     "ergebnis": "$2x - y + 3z = 11$"
+    },
+    {
+     "grundfall": true,
+     "text": "$E:\\ \\vec x = \\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix} + r\\,\\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix} + s\\,\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix}$ Gib $E$ in Koordinatenform an.",
+     "musterloesung": [
+      "\\vec n &= \\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix}\\times\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix} = \\begin{pmatrix}0\\cdot 0 - 1\\cdot 1\\\\1\\cdot 1 - 2\\cdot 0\\\\2\\cdot 1 - 0\\cdot 1\\end{pmatrix} = \\begin{pmatrix}-1\\\\1\\\\2\\end{pmatrix}",
+      "-x + y + 2z &= d",
+      "d &= -1\\cdot 0 + 1\\cdot 1 + 2\\cdot 1 = 3",
+      "E:\\ -x + y + 2z &= 3"
+     ],
+     "ergebnis": "$-x + y + 2z = 3$",
+     "raum": 7
+    },
+    {
+     "stern": true,
+     "text": "In der Koordinatenform $E:\\ 2x - z = 1$ kommt $y$ nicht vor. Gib einen Normalenvektor und zwei Spannvektoren von $E$ an.",
+     "musterloesung": [
+      "\\vec n &= \\begin{pmatrix}2\\\\0\\\\-1\\end{pmatrix}",
+      "\\vec u &= \\begin{pmatrix}0\\\\1\\\\0\\end{pmatrix}\\quad\\text{(} \\vec n\\cdot\\vec u = 0\\text{)}",
+      "\\vec w &= \\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix}\\quad\\text{(} \\vec n\\cdot\\vec w = 2 - 2 = 0\\text{)}"
+     ],
+     "ergebnis": "$(2\\,|\\,0\\,|\\,{-1})$; z.\\,B. $(0\\,|\\,1\\,|\\,0)$, $(1\\,|\\,0\\,|\\,2)$",
+     "raum": 8
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "ort": "uebung",
+   "kopf": "Von der Koordinatenform zurück",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "$E:\\ 3x - 2y + z = 5$ Lies einen Normalenvektor ab und gib einen Punkt von $E$ an.",
+     "musterloesung": [
+      "\\vec n &= \\begin{pmatrix}3\\\\-2\\\\1\\end{pmatrix}",
+      "&\\text{Punkt: } x = 0,\\ y = 0 \\Rightarrow z = 5,\\ \\text{also } (0\\,|\\,0\\,|\\,5)"
+     ],
+     "ergebnis": "$(3\\,|\\,{-2}\\,|\\,1)$; $(0\\,|\\,0\\,|\\,5)$",
+     "raum": 4
+    },
+    {
+     "grundfall": true,
+     "text": "$E:\\ x + 2y - z = 4$ Gib $E$ in Parameterform an. Setze $y = r$ und $z = s$.",
+     "musterloesung": [
+      "x &= 4 - 2y + z = 4 - 2r + s",
+      "\\vec x &= \\begin{pmatrix}4 - 2r + s\\\\r\\\\s\\end{pmatrix} = \\begin{pmatrix}4\\\\0\\\\0\\end{pmatrix} + r\\,\\begin{pmatrix}-2\\\\1\\\\0\\end{pmatrix} + s\\,\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}"
+     ],
+     "ergebnis": "$(4\\,|\\,0\\,|\\,0)$, $({-2}\\,|\\,1\\,|\\,0)$, $(1\\,|\\,0\\,|\\,1)$",
+     "raum": 4
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "ort": "uebung",
+   "kopf": "Welche Form hilft hier?\\par\\smallskip Die Ebene $E$ ist in zwei Formen gegeben:\\par $E:\\ \\vec x = \\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix} + r\\,\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix} + s\\,\\begin{pmatrix}0\\\\1\\\\2\\end{pmatrix}\\qquad\\Longleftrightarrow\\qquad E:\\ -x - 2y + z = -3$",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Liegen $A(3\\,|\\,2\\,|\\,4)$ und $B(1\\,|\\,1\\,|\\,3)$ auf $E$? Nimm die Form, in der du die Punkte einsetzen kannst.",
+     "musterloesung": [
+      "A:\\ -3 - 2\\cdot 2 + 4 &= -3 \\quad\\text{ja}",
+      "B:\\ -1 - 2\\cdot 1 + 3 &= 0 \\neq -3 \\quad\\text{nein}"
+     ],
+     "ergebnis": "$A$ liegt auf $E$, $B$ nicht"
+    },
+    {
+     "text": "Gib zwei weitere Punkte von $E$ an. Nimm die Form, die sie dir liefert.",
+     "musterloesung": [
+      "r = 1,\\ s = 0:\\quad \\vec x &= \\begin{pmatrix}2\\\\1\\\\1\\end{pmatrix}",
+      "r = 0,\\ s = 1:\\quad \\vec x &= \\begin{pmatrix}1\\\\2\\\\2\\end{pmatrix}"
+     ],
+     "ergebnis": "z.\\,B. $(2\\,|\\,1\\,|\\,1)$ und $(1\\,|\\,2\\,|\\,2)$",
+     "raum": 6
+    }
+   ]
+  }
+ ],
+ "wozu": {
+  "nr": 7,
+  "titel": "Dachfläche",
+  "hinter_qr": false,
+  "text": "Eine Dachfläche geht durch $A(0\\,|\\,0\\,|\\,4)$, $B(6\\,|\\,0\\,|\\,4)$ und $C(0\\,|\\,4\\,|\\,6)$ (Angaben in Metern, $z$ ist die Höhe). Ein Antennenmast soll genau auf dem Dach stehen.",
+  "skizze_tikz": "\\begin{tikzpicture}[x=1cm,y=1cm]\n\\fill[black!8] (0,0) -- (3.2,0) -- (4.0,1.4) -- (0.8,1.4) -- cycle;\n\\draw[line width=0.6pt] (0,0) -- (3.2,0) -- (4.0,1.4) -- (0.8,1.4) -- cycle;\n\\fill (0,0) circle (1.6pt) node[below,font=\\small] {$A$};\n\\fill (3.2,0) circle (1.6pt) node[below,font=\\small] {$B$};\n\\fill (0.8,1.4) circle (1.6pt) node[above,font=\\small] {$C$};\n\\end{tikzpicture}",
+  "teile": [
+   {
+    "grundfall": true,
+    "text": "Bestimme die Koordinatenform der Dachebene.",
+    "musterloesung": [
+     "\\vec u &= \\begin{pmatrix}6\\\\0\\\\0\\end{pmatrix},\\quad \\vec v = \\begin{pmatrix}0\\\\4\\\\2\\end{pmatrix}",
+     "\\vec n &= \\begin{pmatrix}6\\\\0\\\\0\\end{pmatrix}\\times\\begin{pmatrix}0\\\\4\\\\2\\end{pmatrix} = \\begin{pmatrix}0\\\\-12\\\\24\\end{pmatrix} \\;\\to\\; (0\\,|\\,{-1}\\,|\\,2)",
+     "-y + 2z &= d,\\quad d = 2\\cdot 4 = 8",
+     "E:\\ -y + 2z &= 8"
+    ],
+    "ergebnis": "$-y + 2z = 8$",
+    "raum": 7
+   },
+   {
+    "text": "Der Mast soll bei $F(3\\,|\\,2\\,|\\,5)$ oder bei $G(5\\,|\\,3\\,|\\,5)$ stehen. Auf welchem Punkt steht er wirklich auf dem Dach?",
+    "musterloesung": [
+     "F:\\ -2 + 2\\cdot 5 &= 8 \\quad\\text{ja}",
+     "G:\\ -3 + 2\\cdot 5 &= 7 \\neq 8 \\quad\\text{nein}"
+    ],
+    "ergebnis": "nur $F$ liegt auf dem Dach"
+   }
+  ]
+ },
+ "wiederholung": {
+  "kopf": "Wiederholung",
+  "teile": [
+   {
+    "grundfall": true,
+    "text": "$E:\\ \\vec x = \\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix} + r\\,\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix} + s\\,\\begin{pmatrix}0\\\\1\\\\2\\end{pmatrix}$ Gib $E$ in Koordinatenform an.",
+    "musterloesung": [
+     "\\vec n &= \\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}\\times\\begin{pmatrix}0\\\\1\\\\2\\end{pmatrix} = \\begin{pmatrix}0\\\\-2\\\\1\\end{pmatrix}",
+     "-2y + z &= 1"
+    ],
+    "ergebnis": "$-2y + z = 1$",
+    "raum": 4
+   },
+   {
+    "grundfall": true,
+    "text": "Liegt $P(1\\,|\\,0\\,|\\,3)$ auf $E:\\ 2x - y + z = 5$?",
+    "musterloesung": [
+     "2\\cdot 1 - 0 + 3 &= 5 \\quad\\text{ja}"
+    ],
+    "ergebnis": "ja"
+   }
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+Raumprüfung gauss-verfahren (Lösungsfassung; Zeile = 12 mm, Bedarf = Höhe der Musterlösung + 1,9 mm)
+
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| 1a | 3 | 31.3 mm (3 Z.) | 0 | ok |
+| 1b | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 2a | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 2b | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 3a | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 3b | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 3c | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 4a | 6 | 50.9 mm (5 Z.) | 1 | ok |
+| 4b | 6 | 50.9 mm (5 Z.) | 1 | ok |
+| 4c | 7 | 60.7 mm (6 Z.) | 1 | ok |
+| 5a | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 5b | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 6a | 5 | 41.1 mm (4 Z.) | 1 | ok |
+| 6b | 3 | 31.3 mm (3 Z.) | 0 | ok |
+| 7a | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 7b | 7 | 60.7 mm (6 Z.) | 1 | ok |
+| 7c | 3 | 21.5 mm (2 Z.) | 1 | ok |
+
+Wiederholung
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| Wa | 3 | 31.3 mm (3 Z.) | 0 | ok |
+| Wb | 5 | 50.9 mm (5 Z.) | 0 | ok |
+
+gauss-verfahren.pdf: 8 Seiten (Einstieg 1, Arbeitsteil 7), 2 Läufe; Teilaufgaben je Seite des Arbeitsteils: S.1 1a 1b; S.2 2a 2b; S.3 3a 3b 3c; S.4 4a 4b; S.5 4c 5a 5b; S.6 6a 6b 7a; S.7 7b 7c
+gauss-verfahren: Lösungs-QR Seite 1 lesbar
+gauss-verfahren: Lösungs-QR Seite 2 lesbar
+gauss-verfahren-loesung.pdf: 8 Seiten, 2 Läufe
+gauss-verfahren-wiederholung.pdf: 1 Seite(n), Höhe 155 mm
+gauss-verfahren-wiederholung-loesung.pdf: 1 Seite(n), Höhe 155 mm
+Lösungsseite https://hz-0801.github.io/blattbau/r/#t=a11-gauss-0612 (privat, nach r/t/ kopieren): /tmp/bau/m3-a/aus/rt/a11-gauss-0612.json + /tmp/bau/m3-a/aus/rt/a11-gauss-0612.pdf (verlinkt); 19 Teilaufgaben, 92 Formeln, KaTeX-Fehler 0
+Grundfälle: 2, 3, 4; ausgelagert: nichts
+
+Meldungen: 2
+  – Wiederholung länger als eine halbe Seite (155 mm > 128 mm, 1 Seiten)
+  – Wiederholung: 2 Aufgaben für Grundfälle in 3 Nummern
+
+Hinweis Initialen fehlen (--initialen "F. K."): Feld oben links bleibt leer
+Lesbarkeit gauss-verfahren.pdf (Schwellen vorläufig: Eintrag Median ≤ 8, max ≤ 12 · Satz ≤ 15 · Textwörter ≤ 120 · Textanteil ≤ 40 % · Wiederholung ≤ 2)
+S.1  Einträge 23 (Median 3, max 12) · Satz max 12 · Textwörter 104 · Formelstücke 29 · Skizzen 1 · Textanteil 73 % · Wiederholung 1 · 1 über
+S.2  Einträge 36 (Median 4, max 12) · Satz max 26 · Textwörter 158 · Formelstücke 30 · Skizzen 0 · Textanteil 84 % · Wiederholung 4 · 4 über
+S.3  Einträge 28 (Median 1, max 6) · Satz max 6 · Textwörter 46 · Formelstücke 40 · Skizzen 0 · Textanteil 53 % · Wiederholung 1 · 1 über
+S.4  Einträge 7 (Median 3, max 10) · Satz max 8 · Textwörter 30 · Formelstücke 15 · Skizzen 0 · Textanteil 67 % · Wiederholung 2 · 1 über
+S.5  Einträge 7 (Median 1, max 4) · Satz max 4 · Textwörter 16 · Formelstücke 8 · Skizzen 0 · Textanteil 67 % · Wiederholung 2 · 1 über
+S.6  Einträge 12 (Median 1, max 13) · Satz max 7 · Textwörter 33 · Formelstücke 14 · Skizzen 0 · Textanteil 70 % · Wiederholung 1 · 2 über
+S.7  Einträge 14 (Median 6, max 16) · Satz max 12 · Textwörter 75 · Formelstücke 32 · Skizzen 1 · Textanteil 64 % · Wiederholung 0 · 2 über
+S.8  Einträge 2 (Median 8, max 8) · Satz max 9 · Textwörter 16 · Formelstücke 1 · Skizzen 0 · Textanteil 94 % · Wiederholung 0 · 1 über
+TeX gauss-verfahren.tex: Textwörter 492, Formelstücke 128, Skizzen 4, Kästen 0, Tabellen 3, Textanteil 75 % (ohne Schwelle)
+Überschreitungen: 13
+  – S.1: Textanteil 72.7 % > 40 %
+  – S.2: Satz 26 > 15 („mehrere Gleichungen mit denselben Unbekannten, die alle zug…“)
+  – S.2: Textwörter 158 > 120
+  – S.2: Textanteil 84.0 % > 40 %
+  – S.2: Wiederholung 4 > 2 (löse mit dem additionsverfahren; lgs mit drei unbekannten; löse mit dem additionsverfahren ‹F› ii)
+  – S.3: Textanteil 53.5 % > 40 %
+  – S.4: Textanteil 66.7 % > 40 %
+  – S.5: Textanteil 66.7 % > 40 %
+  – S.6: Eintrag max 13 > 12
+  – S.6: Textanteil 70.2 % > 40 %
+  – S.7: Eintrag max 16 > 12
+  – S.7: Textanteil 64.1 % > 40 %
+  – S.8: Textanteil 94.1 % > 40 %

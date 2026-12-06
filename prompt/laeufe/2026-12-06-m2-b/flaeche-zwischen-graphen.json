@@ -1,0 +1,337 @@
+{
+ "feldform": "blockblatt 2",
+ "block": "flaeche-zwischen-graphen",
+ "art": "verfahren",
+ "wortlaut": "eigen",
+ "kennung": "a12-flaeche-graphen-0612",
+ "quelle": "Bestellung Klasse 12 Integralrechnung: Fläche zwischen zwei Graphen (06.12.2026); alle Aufgaben eigen; Lage im Gebiet nach aufgabenbank-privat bau/ort-w143/gebiete/gliederung-funktionen.txt (Integralrechnung | Flächen und Volumen); Idee: üblicher Schulzugang (Fläche unter f minus Fläche unter g, Verschiebungsargument), ohne Buchvorlage",
+ "lage": {
+  "situation": "Erstkontakt (angenommen)",
+  "niveau": "normal",
+  "klasse": "12 Gymnasium, Grundkurs"
+ },
+ "kopf": {
+  "titel": "Fläche zwischen zwei Graphen"
+ },
+ "neu": [
+  "Bisher hast du die Fläche zwischen einem Graphen und der $x$-Achse berechnet: von Nullstelle zu Nullstelle, als Betrag des Integrals.",
+  "Jetzt liegt die Fläche zwischen zwei Graphen: von Schnittstelle zu Schnittstelle, integriert wird die Differenz $f(x) - g(x)$."
+ ],
+ "idee": {
+  "frage": "Wie groß ist die graue Fläche zwischen der Parabel $f(x) = 4 - x^2$ und der Geraden $g(x) = x + 2$?",
+  "schritte": [
+   "Fläche unter $f$ minus Fläche unter $g$: Übrig bleibt die Fläche dazwischen.",
+   "Das geht in einem Integral: $\\int_a^b \\bigl(f(x) - g(x)\\bigr)\\,\\mathrm{d}x$. Integriert wird der Abstand der Graphen.",
+   "Die Grenzen $a$ und $b$ sind die Schnittstellen: Dort ist $f(x) = g(x)$.",
+   "Schiebst du beide Graphen nach oben oder unten, bleibt der Abstand $f(x) - g(x)$ gleich. Die $x$-Achse spielt keine Rolle."
+  ],
+  "skizze_tikz": "\\begin{tikzpicture}[x=1cm,y=0.8cm]\n\\fill[black!15,domain=-2:1,samples=40] plot (\\x,{4-\\x*\\x}) -- (1,3) -- (-2,0) -- cycle;\n\\draw[->,line width=0.6pt] (-2.8,0) -- (2.4,0) node[right,font=\\small] {$x$};\n\\draw[->,line width=0.6pt] (0,-0.6) -- (0,4.8) node[above,font=\\small] {$y$};\n\\foreach \\x in {-2,-1,1,2} \\node[below,font=\\scriptsize] at (\\x,-0.05) {$\\x$};\n\\foreach \\y in {1,2,3,4} \\node[left,font=\\scriptsize] at (-0.03,\\y) {$\\y$};\n\\draw[line width=1.1pt,domain=-2.25:2.1,samples=60] plot (\\x,{4-\\x*\\x}) node[right,font=\\small] {$f$};\n\\draw[line width=1.1pt,dashed] (-2.6,-0.6) -- (1.8,3.8) node[right,font=\\small] {$g$};\n\\draw[<->,line width=0.7pt] (-1,1.05) -- (-1,2.95);\n\\draw[line width=0.4pt] (-1,2.2) -- (-1.9,3.6) node[above,font=\\scriptsize] {$f(x)-g(x)$};\n\\fill (-2,0) circle (1.8pt) node[below left,font=\\scriptsize] {$a$};\n\\fill (1,3) circle (1.8pt) node[right,font=\\scriptsize,xshift=2pt] {$b$};\n\\end{tikzpicture}",
+  "quellen": "üblicher Schulzugang (Differenz der Flächen unter den Graphen, Verschiebung beider Graphen); keine Buchvorlage eingesehen"
+ },
+ "woerter": [
+  {
+   "wort": "Schnittstelle",
+   "schreibweise": "$f(x) = g(x)$",
+   "bedeutung": "$x$-Wert, an dem sich die Graphen treffen; dort beginnt oder endet die Fläche"
+  },
+  {
+   "wort": "Differenzfunktion",
+   "schreibweise": "$d(x) = f(x) - g(x)$",
+   "bedeutung": "Abstand der Graphen mit Vorzeichen: positiv, wo $f$ oben liegt"
+  },
+  {
+   "wort": "Flächeninhalt",
+   "unter": "FE = Flächeneinheiten",
+   "schreibweise": "$A$ in FE",
+   "bedeutung": "nie negativ; das Integral kann negativ sein, darum der Betrag"
+  }
+ ],
+ "vorgehen": {
+  "titel": "Fläche zwischen zwei Graphen berechnen",
+  "etappen": [
+   {
+    "name": "Grenzen",
+    "text": "$f(x) = g(x)$ lösen: Schnittstellen $x_1 < x_2 < \\dots$"
+   },
+   {
+    "name": "Differenz",
+    "text": "$d(x) = f(x) - g(x)$ bilden und zusammenfassen"
+   },
+   {
+    "name": "integrieren",
+    "text": "$d$ von Schnittstelle zu Schnittstelle integrieren",
+    "vermerk": "je Stück ein Integral"
+   },
+   {
+    "name": "Fläche",
+    "text": "Beträge addieren: $A = |I_1| + |I_2| + \\dots$"
+   }
+  ],
+  "schluss": "$A = \\left|\\int_{x_1}^{x_2} \\bigl(f(x) - g(x)\\bigr)\\,\\mathrm{d}x\\right|$ je Stück \\textperiodcentered\\ welcher Graph oben liegt, ist egal"
+ },
+ "beispiel": {
+  "aufgabe": "Berechne den Inhalt der Fläche zwischen den Graphen von $f(x) = x^2$ und $g(x) = 2x + 3$.",
+  "zeilen": [
+   {
+    "etappe": "Grenzen",
+    "tex": "x^2 = 2x + 3 \\qquad \\mid -2x - 3",
+    "vermerk": "$f(x) = g(x)$"
+   },
+   {
+    "etappe": "Grenzen",
+    "tex": "x^2 - 2x - 3 = 0"
+   },
+   {
+    "etappe": "Grenzen",
+    "tex": "x_{1,2} = 1 \\pm \\sqrt{1 + 3} = 1 \\pm 2",
+    "vermerk": "pq-Formel"
+   },
+   {
+    "etappe": "Grenzen",
+    "tex": "x_1 = -1, \\quad x_2 = 3"
+   },
+   {
+    "etappe": "Differenz",
+    "tex": "d(x) = x^2 - (2x + 3) = x^2 - 2x - 3"
+   },
+   {
+    "etappe": "integrieren",
+    "tex": "\\displaystyle\\int_{-1}^{3} (x^2 - 2x - 3)\\,\\mathrm{d}x = \\Bigl[\\tfrac{1}{3}x^3 - x^2 - 3x\\Bigr]_{-1}^{3}",
+    "vermerk": "Stammfunktion"
+   },
+   {
+    "etappe": "integrieren",
+    "tex": "= (9 - 9 - 9) - \\bigl(-\\tfrac{1}{3} - 1 + 3\\bigr)",
+    "vermerk": "Grenzen einsetzen"
+   },
+   {
+    "etappe": "integrieren",
+    "tex": "= -9 - \\tfrac{5}{3} = -\\tfrac{32}{3}"
+   },
+   {
+    "etappe": "Fläche",
+    "tex": "A = \\bigl|-\\tfrac{32}{3}\\bigr| = \\tfrac{32}{3}"
+   }
+  ],
+  "antwort": "Die Fläche zwischen den Graphen ist $\\tfrac{32}{3}$\\,FE groß.",
+  "skizze_tikz": "\\begin{tikzpicture}[x=0.55cm,y=0.22cm]\n\\fill[black!15,domain=-1:3,samples=40] plot (\\x,{\\x*\\x}) -- (3,9) -- (-1,1) -- cycle;\n\\draw[->,line width=0.6pt] (-2,0) -- (4,0) node[right,font=\\small] {$x$};\n\\draw[->,line width=0.6pt] (0,-1) -- (0,11) node[above,font=\\small] {$y$};\n\\foreach \\x in {-1,1,2,3} \\node[below,font=\\scriptsize] at (\\x,-0.1) {$\\x$};\n\\foreach \\y in {3,6,9} \\node[left,font=\\scriptsize] at (-0.05,\\y) {$\\y$};\n\\draw[line width=1.1pt,domain=-1.6:3.3,samples=60] plot (\\x,{\\x*\\x}) node[above,font=\\small] {$f$};\n\\draw[line width=1.1pt,dashed] (-1.5,0) -- (3.6,10.2) node[right,font=\\small] {$g$};\n\\end{tikzpicture}"
+ },
+ "aufgaben": [
+  {
+   "nr": 1,
+   "ort": "vorab",
+   "kopf": "Das brauchst du gleich.",
+   "teile": [
+    {
+     "text": "Löse $x^2 - 2x = 0$.",
+     "musterloesung": [
+      "x^2 - 2x &= 0",
+      "x\\,(x - 2) &= 0",
+      "x_1 = 0, \\quad x_2 &= 2"
+     ],
+     "ergebnis": "$x_1 = 0,\\ x_2 = 2$"
+    },
+    {
+     "text": "Berechne $\\int_1^3 (2x - 1)\\,\\mathrm{d}x$.",
+     "musterloesung": [
+      "\\displaystyle\\int_1^3 (2x - 1)\\,\\mathrm{d}x &= \\Bigl[x^2 - x\\Bigr]_1^3",
+      "&= (9 - 3) - (1 - 1) = 6"
+     ],
+     "ergebnis": "$6$"
+    },
+    {
+     "text": "Berechne den Inhalt der Fläche, die der Graph von $f(x) = x^2 - 1$ mit der $x$-Achse einschließt.",
+     "musterloesung": [
+      "x^2 - 1 &= 0 \\;\\Rightarrow\\; x_1 = -1,\\ x_2 = 1",
+      "\\displaystyle\\int_{-1}^{1} (x^2 - 1)\\,\\mathrm{d}x &= \\Bigl[\\tfrac{1}{3}x^3 - x\\Bigr]_{-1}^{1} = \\bigl(\\tfrac{1}{3} - 1\\bigr) - \\bigl(-\\tfrac{1}{3} + 1\\bigr) = -\\tfrac{4}{3}",
+      "A &= \\tfrac{4}{3}"
+     ],
+     "ergebnis": "$A = \\tfrac{4}{3}$\\,FE"
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "kopf": "Grenzen finden.",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Bestimme die Schnittstellen von $f(x) = x^2$ und $g(x) = x + 2$.",
+     "musterloesung": [
+      "x^2 &= x + 2 \\qquad \\mid -x - 2",
+      "x^2 - x - 2 &= 0",
+      "x_{1,2} &= \\tfrac{1}{2} \\pm \\sqrt{\\tfrac{1}{4} + 2} = \\tfrac{1}{2} \\pm \\tfrac{3}{2}",
+      "x_1 = -1, \\quad x_2 &= 2"
+     ],
+     "ergebnis": "$x_1 = -1,\\ x_2 = 2$"
+    },
+    {
+     "grundfall": true,
+     "text": "Bestimme die Schnittstellen von $f(x) = x^2 - 3$ und $g(x) = 5 - x^2$.",
+     "musterloesung": [
+      "x^2 - 3 &= 5 - x^2 \\qquad \\mid +x^2 + 3",
+      "2x^2 &= 8 \\qquad \\mid :2",
+      "x^2 &= 4",
+      "x_1 = -2, \\quad x_2 &= 2"
+     ],
+     "ergebnis": "$x_1 = -2,\\ x_2 = 2$"
+    },
+    {
+     "text": "Bestimme die Schnittstellen von $f(x) = x^3$ und $g(x) = 4x$.",
+     "musterloesung": [
+      "x^3 &= 4x \\qquad \\mid -4x",
+      "x^3 - 4x &= 0",
+      "x\\,(x^2 - 4) &= 0",
+      "x_1 = -2, \\quad x_2 = 0, \\quad x_3 &= 2"
+     ],
+     "ergebnis": "$x_1 = -2,\\ x_2 = 0,\\ x_3 = 2$"
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "kopf": "Berechne den Inhalt der Fläche zwischen den Graphen.",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "$f(x) = x^2$ und $g(x) = x + 2$ \\quad (Schnittstellen aus Nr.~2\\,a)",
+     "musterloesung": [
+      "d(x) &= x^2 - (x + 2) = x^2 - x - 2",
+      "\\displaystyle\\int_{-1}^{2} (x^2 - x - 2)\\,\\mathrm{d}x &= \\Bigl[\\tfrac{1}{3}x^3 - \\tfrac{1}{2}x^2 - 2x\\Bigr]_{-1}^{2}",
+      "&= \\bigl(\\tfrac{8}{3} - 2 - 4\\bigr) - \\bigl(-\\tfrac{1}{3} - \\tfrac{1}{2} + 2\\bigr) = -\\tfrac{10}{3} - \\tfrac{7}{6} = -\\tfrac{9}{2}",
+      "A &= \\tfrac{9}{2}"
+     ],
+     "ergebnis": "$A = \\tfrac{9}{2}$\\,FE"
+    },
+    {
+     "grundfall": true,
+     "text": "$f(x) = x^2 - 3$ und $g(x) = 5 - x^2$ \\quad (Schnittstellen aus Nr.~2\\,b)",
+     "musterloesung": [
+      "d(x) &= x^2 - 3 - (5 - x^2) = 2x^2 - 8",
+      "\\displaystyle\\int_{-2}^{2} (2x^2 - 8)\\,\\mathrm{d}x &= \\Bigl[\\tfrac{2}{3}x^3 - 8x\\Bigr]_{-2}^{2}",
+      "&= \\bigl(\\tfrac{16}{3} - 16\\bigr) - \\bigl(-\\tfrac{16}{3} + 16\\bigr) = -\\tfrac{64}{3}",
+      "A &= \\tfrac{64}{3}"
+     ],
+     "ergebnis": "$A = \\tfrac{64}{3}$\\,FE"
+    },
+    {
+     "grundfall": true,
+     "text": "$f(x) = x^2 - 6x$ und $g(x) = -x$. Beide Graphen verlaufen zwischen den Schnittstellen unterhalb der $x$-Achse.",
+     "musterloesung": [
+      "x^2 - 6x &= -x \\;\\Rightarrow\\; x^2 - 5x = 0 \\;\\Rightarrow\\; x_1 = 0,\\ x_2 = 5",
+      "d(x) &= x^2 - 6x - (-x) = x^2 - 5x",
+      "\\displaystyle\\int_{0}^{5} (x^2 - 5x)\\,\\mathrm{d}x &= \\Bigl[\\tfrac{1}{3}x^3 - \\tfrac{5}{2}x^2\\Bigr]_0^5 = \\tfrac{125}{3} - \\tfrac{125}{2} = -\\tfrac{125}{6}",
+      "A &= \\tfrac{125}{6}"
+     ],
+     "ergebnis": "$A = \\tfrac{125}{6}$\\,FE"
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "hinter_qr": false,
+   "kopf": "Die Graphen von $f(x) = x^3$ und $g(x) = 4x$ schneiden sich dreimal (Nr.~2\\,c).",
+   "skizze_tikz": "\\begin{tikzpicture}[x=1.1cm,y=0.22cm]\n\\fill[black!15,domain=-2:0,samples=40] plot (\\x,{\\x*\\x*\\x}) -- (0,0) -- (-2,-8) -- cycle;\n\\fill[black!15,domain=0:2,samples=40] plot (\\x,{\\x*\\x*\\x}) -- (2,8) -- (0,0) -- cycle;\n\\draw[->,line width=0.6pt] (-2.6,0) -- (2.7,0) node[right,font=\\small] {$x$};\n\\draw[->,line width=0.6pt] (0,-10.5) -- (0,11) node[above,font=\\small] {$y$};\n\\foreach \\x in {-2,-1,1,2} \\node[below,font=\\scriptsize] at (\\x,-0.2) {$\\x$};\n\\draw[line width=1.1pt,domain=-2.15:2.15,samples=60] plot (\\x,{\\x*\\x*\\x}) node[right,font=\\small] {$f$};\n\\draw[line width=1.1pt,dashed] (-2.4,-9.6) -- (2.4,9.6) node[left,font=\\small] {$g$};\n\\end{tikzpicture}",
+   "teile": [
+    {
+     "text": "Lisa rechnet $\\int_{-2}^{2} (x^3 - 4x)\\,\\mathrm{d}x = 0$ und sagt: „Die Fläche ist $0$.“ Was hat sie falsch gemacht?",
+     "musterloesung": [
+      "&\\text{Sie integriert über die Schnittstelle } x = 0 \\text{ hinweg.}",
+      "&\\text{Links liegt } f \\text{ oben, rechts } g\\text{: Die Teilflächen sind gleich groß}",
+      "&\\text{und heben sich mit verschiedenem Vorzeichen auf.}"
+     ],
+     "ergebnis": "über die Schnittstelle 0 hinweg integriert; die Teilflächen heben sich auf",
+     "raum": 4
+    },
+    {
+     "text": "Berechne den Inhalt der ganzen Fläche zwischen den Graphen.",
+     "musterloesung": [
+      "d(x) &= x^3 - 4x, \\quad D(x) = \\tfrac{1}{4}x^4 - 2x^2",
+      "I_1 &= \\displaystyle\\int_{-2}^{0} (x^3 - 4x)\\,\\mathrm{d}x = 0 - (4 - 8) = 4",
+      "I_2 &= \\displaystyle\\int_{0}^{2} (x^3 - 4x)\\,\\mathrm{d}x = (4 - 8) - 0 = -4",
+      "A &= |I_1| + |I_2| = 4 + 4 = 8"
+     ],
+     "ergebnis": "$A = 8$\\,FE"
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "hinter_qr": false,
+   "kopf": "Gegeben sind $f(x) = x^2$ und $g(x) = a\\,x$ mit $a > 0$.",
+   "teile": [
+    {
+     "text": "Berechne den Inhalt der Fläche zwischen den Graphen für $a = 3$.",
+     "musterloesung": [
+      "x^2 &= 3x \\;\\Rightarrow\\; x_1 = 0,\\ x_2 = 3",
+      "\\displaystyle\\int_0^3 (3x - x^2)\\,\\mathrm{d}x &= \\Bigl[\\tfrac{3}{2}x^2 - \\tfrac{1}{3}x^3\\Bigr]_0^3 = \\tfrac{27}{2} - 9 = \\tfrac{9}{2}",
+      "A &= \\tfrac{9}{2}"
+     ],
+     "ergebnis": "$A = \\tfrac{9}{2}$\\,FE"
+    },
+    {
+     "stern": true,
+     "text": "Für welches $a$ ist die Fläche zwischen den Graphen $36$\\,FE groß?",
+     "musterloesung": [
+      "x^2 &= a x \\;\\Rightarrow\\; x_1 = 0,\\ x_2 = a",
+      "\\displaystyle\\int_0^a (a x - x^2)\\,\\mathrm{d}x &= \\Bigl[\\tfrac{a}{2}x^2 - \\tfrac{1}{3}x^3\\Bigr]_0^a = \\tfrac{a^3}{2} - \\tfrac{a^3}{3} = \\tfrac{a^3}{6}",
+      "\\tfrac{a^3}{6} &= 36 \\qquad \\mid \\cdot 6",
+      "a^3 &= 216 \\;\\Rightarrow\\; a = 6"
+     ],
+     "ergebnis": "$a = 6$"
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "hinter_qr": false,
+   "kopf": "Herr Brandt legt im Garten ein Beet an. Der Weg ist gerade: $g(x) = 0{,}5x$. Der Zaun ist gebogen: $f(x) = -0{,}05x^2 + 1{,}5x$. Dazwischen liegt das Beet ($x$ und $y$ in Metern).",
+   "skizze_tikz": "\\begin{tikzpicture}[x=0.22cm,y=0.22cm]\n\\fill[black!15,domain=0:20,samples=50] plot (\\x,{-0.05*\\x*\\x+1.5*\\x}) -- (0,0) -- cycle;\n\\draw[->,line width=0.6pt] (0,0) -- (23,0) node[right,font=\\scriptsize] {$x$ in m};\n\\draw[->,line width=0.6pt] (0,0) -- (0,13) node[above,font=\\scriptsize] {$y$ in m};\n\\foreach \\x in {5,10,15,20} \\node[below,font=\\scriptsize] at (\\x,-0.1) {$\\x$};\n\\foreach \\y in {5,10} \\node[left,font=\\scriptsize] at (0,\\y) {$\\y$};\n\\draw[line width=1.1pt,domain=0:21,samples=60] plot (\\x,{-0.05*\\x*\\x+1.5*\\x}) ;\n\\node[above,font=\\scriptsize] at (15,11.3) {Zaun};\n\\draw[line width=1.1pt,dashed] (0,0) -- (21.5,10.75) node[below right,font=\\scriptsize] {Weg};\n\\node[font=\\scriptsize] at (11,7.6) {Beet};\n\\end{tikzpicture}",
+   "teile": [
+    {
+     "text": "Berechne, wie viele Quadratmeter das Beet groß ist.",
+     "musterloesung": [
+      "-0{,}05x^2 + 1{,}5x &= 0{,}5x \\;\\Rightarrow\\; -0{,}05x^2 + x = 0 \\;\\Rightarrow\\; x_1 = 0,\\ x_2 = 20",
+      "d(x) &= -0{,}05x^2 + x",
+      "\\displaystyle\\int_0^{20} (-0{,}05x^2 + x)\\,\\mathrm{d}x &= \\Bigl[-\\tfrac{1}{60}x^3 + \\tfrac{1}{2}x^2\\Bigr]_0^{20} = -\\tfrac{400}{3} + 200 = \\tfrac{200}{3}",
+      "A &= \\tfrac{200}{3} \\approx 66{,}7"
+     ],
+     "ergebnis": "$A = \\tfrac{200}{3}\\,\\text{m}^2 \\approx 66{,}7\\,\\text{m}^2$"
+    },
+    {
+     "text": "Eine Packung Blumensamen reicht für $25\\,\\text{m}^2$. Herr Brandt hat $2$ Packungen gekauft. Reicht das? Wie viele Packungen braucht er?",
+     "musterloesung": [
+      "2 \\cdot 25\\,\\text{m}^2 &= 50\\,\\text{m}^2 < 66{,}7\\,\\text{m}^2",
+      "3 \\cdot 25\\,\\text{m}^2 &= 75\\,\\text{m}^2 \\geq 66{,}7\\,\\text{m}^2",
+      "&\\text{Zwei Packungen reichen nicht; er braucht 3 Packungen.}"
+     ],
+     "ergebnis": "nein; 3 Packungen"
+    }
+   ]
+  }
+ ],
+ "wiederholung": {
+  "teile": [
+   {
+    "grundfall": true,
+    "text": "Bestimme die Schnittstellen von $f(x) = x^2$ und $g(x) = 2x$.",
+    "musterloesung": [
+     "x^2 &= 2x \\;\\Rightarrow\\; x\\,(x - 2) = 0",
+     "x_1 = 0, \\quad x_2 &= 2"
+    ],
+    "ergebnis": "$x_1 = 0,\\ x_2 = 2$",
+    "raum": 2
+   },
+   {
+    "grundfall": true,
+    "text": "Berechne den Inhalt der Fläche zwischen den Graphen von $f(x) = x^2$ und $g(x) = 2x$.",
+    "musterloesung": [
+     "\\displaystyle\\int_0^2 (2x - x^2)\\,\\mathrm{d}x &= \\Bigl[x^2 - \\tfrac{1}{3}x^3\\Bigr]_0^2 = 4 - \\tfrac{8}{3} = \\tfrac{4}{3}",
+     "A &= \\tfrac{4}{3}"
+    ],
+    "ergebnis": "$A = \\tfrac{4}{3}$\\,FE",
+    "raum": 3
+   }
+  ]
+ }
+}

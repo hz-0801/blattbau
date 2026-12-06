@@ -1,0 +1,365 @@
+{
+ "feldform": "blockblatt 2",
+ "block": "ebenengleichungen",
+ "art": "verfahren",
+ "wortlaut": "eigen",
+ "quelle": "Eigenbau m1-a, 06.12.2026; ohne Gebietsdatei (aufgabenbank nicht lesbar); alle Aufgaben selbst geschrieben",
+ "lage": {
+  "situation": "Erstkontakt",
+  "niveau": "normal",
+  "klasse": "12 Gymnasium"
+ },
+ "kopf": {
+  "titel": "Ebenengleichungen: drei Formen"
+ },
+ "neu": [
+  "Bisher hast du eine Gerade mit einem Punkt und einer Richtung beschrieben: $\\vec{x} = \\vec{p} + t\\,\\vec{u}$.",
+  "Jetzt beschreibst du eine Ebene: mit einem Punkt und \\textbf{zwei} Richtungen.",
+  "Oder mit einem Punkt und einem Vektor, der \\textbf{senkrecht} auf ihr steht."
+ ],
+ "idee": {
+  "frage": "Eine Tischplatte liegt schräg im Raum. Wie beschreibt man alle Punkte, die auf ihr liegen?",
+  "schritte": [
+   "Ein Punkt $P$ und zwei Richtungen $\\vec{u}$, $\\vec{v}$ spannen die Ebene auf: Jeder Punkt ist $\\vec{p} + r\\,\\vec{u} + s\\,\\vec{v}$. Das ist die \\textbf{Parameterform}.",
+   "Ein Vektor $\\vec{n}$ steht senkrecht auf der Ebene. Für jeden Punkt $X$ der Ebene liegt $\\vec{x} - \\vec{p}$ in der Ebene, also gilt $(\\vec{x} - \\vec{p}) \\cdot \\vec{n} = 0$. Das ist die \\textbf{Normalenform}.",
+   "Rechnest du das Skalarprodukt aus, bleibt eine Gleichung ohne Parameter: $n_1x_1 + n_2x_2 + n_3x_3 = d$. Das ist die \\textbf{Koordinatenform}."
+  ],
+  "skizze_tikz": "\\begin{tikzpicture}[x=1cm,y=1cm]\n\\fill[black!8] (0,0) -- (4.2,0) -- (5.4,1.9) -- (1.2,1.9) -- cycle;\n\\draw[line width=0.6pt] (0,0) -- (4.2,0) -- (5.4,1.9) -- (1.2,1.9) -- cycle;\n\\node[font=\\small] at (4.75,0.35) {$E$};\n\\fill (1.3,0.5) circle (1.6pt) node[below left,font=\\small] {$P$};\n\\draw[->,line width=0.9pt] (1.3,0.5) -- (3.1,0.5) node[below,font=\\small] {$\\vec{u}$};\n\\draw[->,line width=0.9pt] (1.3,0.5) -- (2.0,1.6) node[left,font=\\small] {$\\vec{v}$};\n\\fill (3.4,1.3) circle (1.6pt) node[below right,font=\\small] {$X$};\n\\draw[dashed,line width=0.6pt] (1.3,0.5) -- (3.4,1.3);\n\\draw[->,line width=0.9pt] (1.3,0.5) -- (1.3,2.9) node[above,font=\\small] {$\\vec{n}$};\n\\draw[line width=0.4pt] (1.3,0.8) -- (1.55,0.9) -- (1.55,0.6);\n\\fill (-0.6,-1.2) circle (1.4pt) node[left,font=\\small] {$O$};\n\\draw[->,line width=0.6pt,black!60] (-0.6,-1.2) -- (1.25,0.45) node[midway,left,font=\\small] {$\\vec{p}$};\n\\end{tikzpicture}",
+  "quellen": "Üblicher Aufbau der Schulbücher Sek II (Ebene über Punkt und zwei Spannvektoren, dann Normalenvektor und Skalarprodukt); Skizze eigen"
+ },
+ "woerter": [
+  {
+   "wort": "Spannvektoren",
+   "schreibweise": "$\\vec{u}$, $\\vec{v}$",
+   "bedeutung": "zwei Richtungen in der Ebene, keine ein Vielfaches der anderen"
+  },
+  {
+   "wort": "Parameterform",
+   "schreibweise": "$\\vec{x} = \\vec{p} + r\\,\\vec{u} + s\\,\\vec{v}$",
+   "bedeutung": "jedes Paar $r$, $s$ liefert einen Punkt der Ebene"
+  },
+  {
+   "wort": "Normalenvektor",
+   "schreibweise": "$\\vec{n} = \\vec{u} \\times \\vec{v}$",
+   "bedeutung": "steht senkrecht auf der Ebene"
+  },
+  {
+   "wort": "Normalenform",
+   "schreibweise": "$(\\vec{x} - \\vec{p}) \\cdot \\vec{n} = 0$",
+   "bedeutung": "$X$ liegt in der Ebene, wenn $\\vec{x} - \\vec{p}$ senkrecht auf $\\vec{n}$ steht"
+  },
+  {
+   "wort": "Koordinatenform",
+   "schreibweise": "$n_1x_1 + n_2x_2 + n_3x_3 = d$",
+   "bedeutung": "die Vorzahlen bilden $\\vec{n}$; $d = \\vec{n} \\cdot \\vec{p}$"
+  },
+  {
+   "wort": "Spurpunkt",
+   "schreibweise": "z.\\,B. $S_1(\\ldots \\mid 0 \\mid 0)$",
+   "bedeutung": "Punkt, in dem die Ebene eine Koordinatenachse schneidet"
+  }
+ ],
+ "vorgehen": {
+  "titel": "von der Parameterform zur Normalen- und Koordinatenform",
+  "etappen": [
+   {
+    "name": "Normalenvektor",
+    "text": "$\\vec{n} = \\vec{u} \\times \\vec{v}$ berechnen",
+    "vermerk": "kürzen, wenn möglich"
+   },
+   {
+    "name": "Normalenform",
+    "text": "Stützvektor $\\vec{p}$ und $\\vec{n}$ einsetzen: $(\\vec{x} - \\vec{p}) \\cdot \\vec{n} = 0$"
+   },
+   {
+    "name": "Koordinatenform",
+    "text": "$n_1x_1 + n_2x_2 + n_3x_3 = d$ mit $d = \\vec{n} \\cdot \\vec{p}$"
+   }
+  ],
+  "schluss": "Probe: Der Stützpunkt muss die Koordinatenform erfüllen; $\\vec{n} \\cdot \\vec{u} = 0$ und $\\vec{n} \\cdot \\vec{v} = 0$."
+ },
+ "beispiel": {
+  "aufgabe": "Gib die Ebene $E$ in Normalen- und Koordinatenform an.",
+  "gegeben": "$E\\colon\\ \\vec{x} = \\begin{pmatrix}1\\\\2\\\\0\\end{pmatrix} + r\\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix} + s\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}$",
+  "gesucht": "Normalenform, Koordinatenform",
+  "zeilen": [
+   {
+    "etappe": "Normalenvektor",
+    "tex": "\\vec{n} = \\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix} \\times \\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}",
+    "vermerk": "$\\vec{u} \\times \\vec{v}$"
+   },
+   {
+    "etappe": "Normalenvektor",
+    "tex": "= \\begin{pmatrix}0 \\cdot (-1) - 1 \\cdot 1\\\\1 \\cdot 0 - 2 \\cdot (-1)\\\\2 \\cdot 1 - 0 \\cdot 0\\end{pmatrix} = \\begin{pmatrix}-1\\\\2\\\\2\\end{pmatrix}"
+   },
+   {
+    "etappe": "Normalenform",
+    "tex": "\\left[\\vec{x} - \\begin{pmatrix}1\\\\2\\\\0\\end{pmatrix}\\right] \\cdot \\begin{pmatrix}-1\\\\2\\\\2\\end{pmatrix} = 0"
+   },
+   {
+    "etappe": "Koordinatenform",
+    "tex": "d = \\begin{pmatrix}-1\\\\2\\\\2\\end{pmatrix} \\cdot \\begin{pmatrix}1\\\\2\\\\0\\end{pmatrix}",
+    "vermerk": "$d = \\vec{n} \\cdot \\vec{p}$"
+   },
+   {
+    "etappe": "Koordinatenform",
+    "tex": "= -1 + 4 + 0 = 3"
+   },
+   {
+    "etappe": "Koordinatenform",
+    "tex": "E\\colon\\ {-x_1} + 2x_2 + 2x_3 = 3"
+   }
+  ],
+  "antwort": "$E\\colon\\ \\left[\\vec{x} - \\left(\\begin{smallmatrix}1\\\\2\\\\0\\end{smallmatrix}\\right)\\right] \\cdot \\left(\\begin{smallmatrix}-1\\\\2\\\\2\\end{smallmatrix}\\right) = 0$ \\ bzw. \\ $E\\colon\\ {-x_1} + 2x_2 + 2x_3 = 3$"
+ },
+ "aufgaben": [
+  {
+   "nr": 1,
+   "ort": "vorab",
+   "kopf": "Das brauchst du gleich.",
+   "teile": [
+    {
+     "text": "Berechne das Skalarprodukt $\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix} \\cdot \\begin{pmatrix}1\\\\4\\\\2\\end{pmatrix}$. Stehen die Vektoren senkrecht aufeinander?",
+     "musterloesung": [
+      "\\begin{pmatrix}2\\\\-1\\\\3\\end{pmatrix} \\cdot \\begin{pmatrix}1\\\\4\\\\2\\end{pmatrix} &= 2 - 4 + 6 = 4",
+      "&4 \\neq 0 \\ \\Rightarrow\\ \\text{nicht senkrecht}"
+     ],
+     "ergebnis": "$4$; nicht senkrecht",
+     "raum": 5
+    },
+    {
+     "text": "Berechne $\\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix} \\times \\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix}$.",
+     "musterloesung": [
+      "\\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix} \\times \\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix} &= \\begin{pmatrix}0 \\cdot 1 - 2 \\cdot 1\\\\2 \\cdot 0 - 1 \\cdot 1\\\\1 \\cdot 1 - 0 \\cdot 0\\end{pmatrix}",
+      "&= \\begin{pmatrix}-2\\\\-1\\\\1\\end{pmatrix}"
+     ],
+     "ergebnis": "$\\left(\\begin{smallmatrix}-2\\\\-1\\\\1\\end{smallmatrix}\\right)$",
+     "raum": 6
+    },
+    {
+     "text": "Stelle die Gerade durch $A(1 \\mid 0 \\mid 2)$ und $B(3 \\mid 1 \\mid 0)$ in Parameterform auf.",
+     "musterloesung": [
+      "\\vec{x} &= \\vec{a} + t\\,(\\vec{b} - \\vec{a})",
+      "&= \\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix} + t\\begin{pmatrix}2\\\\1\\\\-2\\end{pmatrix}"
+     ],
+     "ergebnis": "$\\vec{x} = \\left(\\begin{smallmatrix}1\\\\0\\\\2\\end{smallmatrix}\\right) + t\\left(\\begin{smallmatrix}2\\\\1\\\\-2\\end{smallmatrix}\\right)$",
+     "raum": 4
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "kopf": "Parameterform aufstellen, Punkte prüfen.",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Stelle die Ebene durch $A(1 \\mid 0 \\mid 0)$, $B(0 \\mid 2 \\mid 0)$ und $C(0 \\mid 0 \\mid 3)$ in Parameterform auf.",
+     "musterloesung": [
+      "\\vec{x} &= \\vec{a} + r\\,(\\vec{b} - \\vec{a}) + s\\,(\\vec{c} - \\vec{a})",
+      "&= \\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix} + r\\begin{pmatrix}-1\\\\2\\\\0\\end{pmatrix} + s\\begin{pmatrix}-1\\\\0\\\\3\\end{pmatrix}"
+     ],
+     "ergebnis": "$\\vec{x} = \\left(\\begin{smallmatrix}1\\\\0\\\\0\\end{smallmatrix}\\right) + r\\left(\\begin{smallmatrix}-1\\\\2\\\\0\\end{smallmatrix}\\right) + s\\left(\\begin{smallmatrix}-1\\\\0\\\\3\\end{smallmatrix}\\right)$",
+     "raum": 4
+    },
+    {
+     "grundfall": true,
+     "text": "Liegt $P(3 \\mid 1 \\mid 1)$ in $E\\colon\\ \\vec{x} = \\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix} + r\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix} + s\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}$?",
+     "musterloesung": [
+      "\\text{I: } 1 + r &= 3 \\ \\Rightarrow\\ r = 2",
+      "\\text{II: } 1 + s &= 1 \\ \\Rightarrow\\ s = 0",
+      "\\text{III: } r - s &= 1 \\ \\Rightarrow\\ 2 - 0 = 2 \\neq 1",
+      "&\\Rightarrow\\ P \\text{ liegt nicht in } E"
+     ],
+     "ergebnis": "nein ($r = 2$, $s = 0$, Zeile III falsch)"
+    },
+    {
+     "grundfall": true,
+     "text": "Liegt $Q(2 \\mid 3 \\mid -1)$ in derselben Ebene $E$?",
+     "musterloesung": [
+      "\\text{I: } 1 + r &= 2 \\ \\Rightarrow\\ r = 1",
+      "\\text{II: } 1 + s &= 3 \\ \\Rightarrow\\ s = 2",
+      "\\text{III: } r - s &= -1 \\ \\Rightarrow\\ 1 - 2 = -1 \\ \\checkmark",
+      "&\\Rightarrow\\ Q \\text{ liegt in } E"
+     ],
+     "ergebnis": "ja ($r = 1$, $s = 2$)"
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "kopf": "Von der Parameterform zur Koordinatenform.",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Gib $E\\colon\\ \\vec{x} = \\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix} + r\\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix} + s\\begin{pmatrix}0\\\\1\\\\2\\end{pmatrix}$ in Normalen- und Koordinatenform an.",
+     "musterloesung": [
+      "\\vec{n} &= \\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix} \\times \\begin{pmatrix}0\\\\1\\\\2\\end{pmatrix} = \\begin{pmatrix}2\\\\-2\\\\1\\end{pmatrix}",
+      "&\\left[\\vec{x} - \\begin{pmatrix}2\\\\0\\\\1\\end{pmatrix}\\right] \\cdot \\begin{pmatrix}2\\\\-2\\\\1\\end{pmatrix} = 0",
+      "d &= 4 - 0 + 1 = 5",
+      "E\\colon\\ 2x_1 - 2x_2 + x_3 &= 5"
+     ],
+     "ergebnis": "$\\left[\\vec{x} - \\left(\\begin{smallmatrix}2\\\\0\\\\1\\end{smallmatrix}\\right)\\right] \\cdot \\left(\\begin{smallmatrix}2\\\\-2\\\\1\\end{smallmatrix}\\right) = 0$; $2x_1 - 2x_2 + x_3 = 5$",
+     "raum": 7
+    },
+    {
+     "grundfall": true,
+     "text": "Gib die Ebene durch $A(1 \\mid 0 \\mid 0)$, $B(0 \\mid 2 \\mid 0)$, $C(0 \\mid 0 \\mid 3)$ aus Nr. 2 a) in Koordinatenform an.",
+     "musterloesung": [
+      "\\vec{n} &= \\begin{pmatrix}-1\\\\2\\\\0\\end{pmatrix} \\times \\begin{pmatrix}-1\\\\0\\\\3\\end{pmatrix} = \\begin{pmatrix}6\\\\3\\\\2\\end{pmatrix}",
+      "d &= 6 \\cdot 1 + 3 \\cdot 0 + 2 \\cdot 0 = 6",
+      "E\\colon\\ 6x_1 + 3x_2 + 2x_3 &= 6"
+     ],
+     "ergebnis": "$6x_1 + 3x_2 + 2x_3 = 6$",
+     "raum": 6
+    },
+    {
+     "stern": true,
+     "text": "Tim erhält bei a) $2x_1 - 2x_2 + x_3 = 0$. Er hat für $d$ den Spannvektor $\\vec{u}$ eingesetzt. Zeige mit dem Stützpunkt, dass das nicht stimmt.",
+     "musterloesung": [
+      "2 \\cdot 2 - 2 \\cdot 0 + 1 &= 5 \\neq 0",
+      "&\\Rightarrow\\ \\text{Stützpunkt liegt nicht in Tims Ebene; richtig ist } d = 5"
+     ],
+     "ergebnis": "$2 \\cdot 2 - 0 + 1 = 5 \\neq 0$"
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "kopf": "Gegeben ist $E\\colon\\ 2x_1 + x_2 + 2x_3 = 6$.",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Berechne die drei Spurpunkte von $E$.",
+     "musterloesung": [
+      "x_2 = x_3 = 0:\\ 2x_1 &= 6 \\ \\Rightarrow\\ S_1(3 \\mid 0 \\mid 0)",
+      "x_1 = x_3 = 0:\\ x_2 &= 6 \\ \\Rightarrow\\ S_2(0 \\mid 6 \\mid 0)",
+      "x_1 = x_2 = 0:\\ 2x_3 &= 6 \\ \\Rightarrow\\ S_3(0 \\mid 0 \\mid 3)"
+     ],
+     "ergebnis": "$(3 \\mid 0 \\mid 0)$, $(0 \\mid 6 \\mid 0)$, $(0 \\mid 0 \\mid 3)$"
+    },
+    {
+     "grundfall": true,
+     "text": "Gib einen Normalenvektor von $E$ an und damit eine Normalenform mit dem Stützpunkt $S_1$.",
+     "musterloesung": [
+      "\\vec{n} &= \\begin{pmatrix}2\\\\1\\\\2\\end{pmatrix} \\quad \\text{(die Vorzahlen)}",
+      "&\\left[\\vec{x} - \\begin{pmatrix}3\\\\0\\\\0\\end{pmatrix}\\right] \\cdot \\begin{pmatrix}2\\\\1\\\\2\\end{pmatrix} = 0"
+     ],
+     "ergebnis": "$\\left[\\vec{x} - \\left(\\begin{smallmatrix}3\\\\0\\\\0\\end{smallmatrix}\\right)\\right] \\cdot \\left(\\begin{smallmatrix}2\\\\1\\\\2\\end{smallmatrix}\\right) = 0$",
+     "raum": 6
+    },
+    {
+     "grundfall": true,
+     "text": "Stelle $E$ mit den Spurpunkten in Parameterform auf.",
+     "musterloesung": [
+      "\\vec{x} &= \\vec{s_1} + r\\,(\\vec{s_2} - \\vec{s_1}) + s\\,(\\vec{s_3} - \\vec{s_1})",
+      "&= \\begin{pmatrix}3\\\\0\\\\0\\end{pmatrix} + r\\begin{pmatrix}-3\\\\6\\\\0\\end{pmatrix} + s\\begin{pmatrix}-3\\\\0\\\\3\\end{pmatrix}"
+     ],
+     "ergebnis": "$\\vec{x} = \\left(\\begin{smallmatrix}3\\\\0\\\\0\\end{smallmatrix}\\right) + r\\left(\\begin{smallmatrix}-3\\\\6\\\\0\\end{smallmatrix}\\right) + s\\left(\\begin{smallmatrix}-3\\\\0\\\\3\\end{smallmatrix}\\right)$",
+     "raum": 4
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "kopf": "Dieselbe Ebene in zwei Formen: $E\\colon\\ \\vec{x} = \\begin{pmatrix}1\\\\1\\\\0\\end{pmatrix} + r\\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix} + s\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}$ \\ und \\ $E\\colon\\ {-x_1} + x_2 + x_3 = 0$.",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Liegen $R(5 \\mid 2 \\mid 3)$ und $T(1 \\mid 4 \\mid -2)$ in $E$? Nimm die Form, mit der es schneller geht.",
+     "musterloesung": [
+      "R:\\ -5 + 2 + 3 &= 0 \\ \\checkmark \\ \\Rightarrow\\ R \\in E",
+      "T:\\ -1 + 4 - 2 &= 1 \\neq 0 \\ \\Rightarrow\\ T \\notin E"
+     ],
+     "ergebnis": "$R$ ja, $T$ nein"
+    },
+    {
+     "text": "Gib zwei weitere Punkte von $E$ an. Nimm die Form, mit der es schneller geht.",
+     "musterloesung": [
+      "r = 1,\\ s = 0:\\ &(2 \\mid 1 \\mid 1)",
+      "r = 0,\\ s = 1:\\ &(1 \\mid 2 \\mid -1)"
+     ],
+     "ergebnis": "z.\\,B. $(2 \\mid 1 \\mid 1)$, $(1 \\mid 2 \\mid -1)$"
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "hinter_qr": false,
+   "kopf": "Die Gerade $g\\colon\\ \\vec{x} = \\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix} + t\\begin{pmatrix}1\\\\-1\\\\2\\end{pmatrix}$ trifft die Ebene $E\\colon\\ 2x_1 - 2x_2 + x_3 = 5$ aus Nr. 3 a).",
+   "teile": [
+    {
+     "text": "Setze $x_1 = t$, $x_2 = 1 - t$, $x_3 = 1 + 2t$ in $E$ ein und berechne $t$.",
+     "musterloesung": [
+      "2t - 2(1 - t) + (1 + 2t) &= 5",
+      "6t - 1 &= 5",
+      "t &= 1"
+     ],
+     "ergebnis": "$t = 1$"
+    },
+    {
+     "text": "Berechne den Schnittpunkt von $g$ und $E$.",
+     "musterloesung": [
+      "\\vec{x} &= \\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix} + 1 \\cdot \\begin{pmatrix}1\\\\-1\\\\2\\end{pmatrix} = \\begin{pmatrix}1\\\\0\\\\3\\end{pmatrix}",
+      "&S(1 \\mid 0 \\mid 3)"
+     ],
+     "ergebnis": "$S(1 \\mid 0 \\mid 3)$",
+     "raum": 4
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "hinter_qr": false,
+   "kopf": "Ein Gartenhaus hat ein schräges Dach (Pultdach) durch $A(0 \\mid 0 \\mid 4)$, $B(8 \\mid 0 \\mid 4)$ und $C(0 \\mid 5 \\mid 7)$, Maße in Metern. Ein Antennenmast steht senkrecht im Punkt $(4 \\mid 3 \\mid 0)$ und ist $7$\\,m hoch.",
+   "skizze_tikz": "\\begin{tikzpicture}[x=0.55cm,y=0.55cm]\n\\draw[line width=0.6pt] (0,0) -- (5,0) -- (5,7) -- (0,4) -- cycle;\n\\draw[->,line width=0.5pt] (0,0) -- (6,0) node[right,font=\\scriptsize] {$x_2$};\n\\draw[->,line width=0.5pt] (0,0) -- (0,8) node[above,font=\\scriptsize] {$x_3$};\n\\foreach \\y in {4,7} \\node[left,font=\\scriptsize] at (0,\\y) {$\\y$};\n\\node[below,font=\\scriptsize] at (3,0) {$3$};\n\\node[below,font=\\scriptsize] at (5,0) {$5$};\n\\draw[line width=1.4pt,black!60] (3,0) -- (3,7);\n\\node[right,font=\\scriptsize] at (3,7) {Mast};\n\\node[font=\\scriptsize,rotate=31] at (1.6,5.5) {Dach};\n\\end{tikzpicture}",
+   "teile": [
+    {
+     "text": "Stelle die Koordinatenform der Dachebene auf.",
+     "musterloesung": [
+      "\\vec{u} = \\vec{b} - \\vec{a} &= \\begin{pmatrix}8\\\\0\\\\0\\end{pmatrix},\\quad \\vec{v} = \\vec{c} - \\vec{a} = \\begin{pmatrix}0\\\\5\\\\3\\end{pmatrix}",
+      "\\vec{n} &= \\begin{pmatrix}8\\\\0\\\\0\\end{pmatrix} \\times \\begin{pmatrix}0\\\\5\\\\3\\end{pmatrix} = \\begin{pmatrix}0\\\\-24\\\\40\\end{pmatrix} \\ \\rightarrow\\ \\begin{pmatrix}0\\\\-3\\\\5\\end{pmatrix}",
+      "d &= 0 \\cdot 0 - 3 \\cdot 0 + 5 \\cdot 4 = 20",
+      "E\\colon\\ {-3x_2} + 5x_3 &= 20"
+     ],
+     "ergebnis": "$-3x_2 + 5x_3 = 20$",
+     "raum": 7
+    },
+    {
+     "text": "Muss der Dachdecker ein Loch für den Mast einplanen? Berechne, wenn ja, den Punkt, an dem der Mast durch das Dach geht.",
+     "musterloesung": [
+      "x_1 = 4,\\ x_2 = 3:\\ -9 + 5x_3 &= 20",
+      "x_3 &= 5{,}8 < 7",
+      "&\\Rightarrow\\ \\text{ja, der Mast geht bei } D(4 \\mid 3 \\mid 5{,}8) \\text{ durch das Dach.}"
+     ],
+     "ergebnis": "ja, bei $D(4 \\mid 3 \\mid 5{,}8)$; der Mast ragt $1{,}2$\\,m heraus"
+    }
+   ]
+  }
+ ],
+ "wiederholung": {
+  "nebeneinander": true,
+  "teile": [
+   {
+    "grundfall": true,
+    "text": "Gib $E\\colon\\ \\vec{x} = \\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix} + r\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix} + s\\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix}$ in Koordinatenform an.",
+    "musterloesung": [
+     "\\vec{n} &= \\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix} \\times \\begin{pmatrix}0\\\\1\\\\1\\end{pmatrix} = \\begin{pmatrix}0\\\\-1\\\\1\\end{pmatrix}",
+     "d &= 0 - 0 + 1 = 1",
+     "E\\colon\\ -x_2 + x_3 &= 1"
+    ],
+    "ergebnis": "$-x_2 + x_3 = 1$",
+    "raum": 5
+   },
+   {
+    "grundfall": true,
+    "text": "Liegt $P(1 \\mid 1 \\mid 0)$ in $F\\colon\\ x_1 + x_2 + x_3 = 2$? Berechne die Spurpunkte von $F$.",
+    "musterloesung": [
+     "1 + 1 + 0 &= 2 \\ \\checkmark \\ \\Rightarrow\\ P \\in F",
+     "&S_1(2 \\mid 0 \\mid 0),\\ S_2(0 \\mid 2 \\mid 0),\\ S_3(0 \\mid 0 \\mid 2)"
+    ],
+    "ergebnis": "ja; $S_1(2 \\mid 0 \\mid 0)$, $S_2(0 \\mid 2 \\mid 0)$, $S_3(0 \\mid 0 \\mid 2)$",
+    "raum": 3
+   }
+  ]
+ }
+}
