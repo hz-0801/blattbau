@@ -1,0 +1,344 @@
+{
+ "feldform": "blockblatt 2",
+ "block": "lineare-funktionen-test",
+ "art": "verfahren",
+ "wortlaut": "eigen",
+ "kennung": "a8-linfkt-0612",
+ "quelle": "Bestellung Nr. 12 (06.12.2026), Klasse 8 Oberschule, Test Do.: Steigung ablesen, Gerade zeichnen, Punktprobe; verwechselt m und n. Alle Aufgaben eigen.",
+ "lage": {
+  "situation": "Testvorbereitung, Test am Donnerstag; verwechselt m und n",
+  "niveau": "normal",
+  "klasse": "8 Oberschule"
+ },
+ "kopf": {
+  "titel": "Lineare Funktionen: Steigung, Zeichnen, Punktprobe"
+ },
+ "woerter": [
+  {
+   "wort": "Steigung $m$",
+   "schreibweise": "$y = \\boldsymbol{m}\\,x + n$",
+   "bedeutung": "die Zahl \\textbf{vor dem $x$}: Gehst du $1$ nach rechts, geht die Gerade $m$ nach oben ($m$ negativ: nach unten)."
+  },
+  {
+   "wort": "$y$-Achsenabschnitt $n$",
+   "schreibweise": "$y = m\\,x + \\boldsymbol{n}$",
+   "bedeutung": "die Zahl \\textbf{ohne $x$}: Dort schneidet die Gerade die $y$-Achse, im Punkt $(0\\mid n)$."
+  },
+  {
+   "wort": "Steigungsdreieck",
+   "schreibweise": "$m = \\dfrac{\\text{hoch}}{\\text{rechts}}$",
+   "bedeutung": "erst nach rechts, dann hoch (oder runter); bei $m = \\tfrac{2}{3}$: $3$ nach rechts, $2$ nach oben"
+  },
+  {
+   "wort": "Punktprobe",
+   "schreibweise": "$P(x\\mid y)$ einsetzen",
+   "bedeutung": "$x$ und $y$ des Punkts in die Gleichung einsetzen. Stimmt die Gleichung, liegt $P$ auf der Geraden."
+  }
+ ],
+ "vorgehen": {
+  "titel": "Gerade zu $y = m\\,x + n$ zeichnen",
+  "etappen": [
+   {
+    "name": "Startpunkt",
+    "text": "$n$ auf der $y$-Achse markieren: Punkt $(0\\mid n)$"
+   },
+   {
+    "name": "Steigungsdreieck",
+    "text": "vom Startpunkt $1$ nach rechts und $m$ nach oben ($m$ negativ: nach unten)",
+    "vermerk": "Bruch: Nenner nach rechts, Zähler hoch"
+   },
+   {
+    "name": "Gerade",
+    "text": "durch beide Punkte zeichnen, über die Punkte hinaus"
+   }
+  ],
+  "schluss": "Erst $n$, dann $m$: $n$ sagt, wo du startest, $m$, wie du gehst."
+ },
+ "beispiel": {
+  "aufgabe": "Zeichne die Gerade $y = \\tfrac{3}{2}x - 2$.",
+  "zeilen": [
+   {
+    "etappe": "Startpunkt",
+    "tex": "n = -2",
+    "vermerk": "Punkt $(0\\mid -2)$"
+   },
+   {
+    "etappe": "Steigungsdreieck",
+    "tex": "m = \\tfrac{3}{2}",
+    "vermerk": "$2$ nach rechts, $3$ nach oben"
+   },
+   {
+    "etappe": "Steigungsdreieck",
+    "unter": "Punkt",
+    "tex": "(0\\mid -2) \\;\\to\\; (2\\mid 1)"
+   },
+   {
+    "etappe": "Gerade",
+    "tex": "\\text{Gerade durch } (0\\mid -2) \\text{ und } (2\\mid 1)"
+   }
+  ],
+  "antwort": "Die Gerade geht durch $(0\\mid -2)$ und $(2\\mid 1)$.",
+  "skizze_tikz": "\\begin{tikzpicture}[x=0.5cm,y=0.5cm]\n\\draw[mbgitter,line width=0.3pt,step=1] (-2,-4) grid (4,4);\n\\draw[->,line width=0.6pt] (-2,0) -- (4.6,0) node[right,font=\\small] {$x$};\n\\draw[->,line width=0.6pt] (0,-4) -- (0,4.6) node[above,font=\\small] {$y$};\n\\foreach \\v in {-2,2,4} \\node[below,font=\\tiny,fill=white,inner sep=1pt] at (\\v,-0.12) {$\\v$};\n\\foreach \\v in {-4,-2,2,4} \\node[left,font=\\tiny,fill=white,inner sep=1pt] at (-0.12,\\v) {$\\v$};\n\\draw[line width=1.1pt] (-4/3,-4) -- (4,4);\n\\draw[dashed,line width=0.8pt] (0,-2) -- (2,-2) node[midway,below,font=\\scriptsize] {$2$};\n\\draw[dashed,line width=0.8pt] (2,-2) -- (2,1) node[midway,right,font=\\scriptsize] {$3$};\n\\fill (0,-2) circle (2.2pt);\n\\fill (2,1) circle (2.2pt);\n\\end{tikzpicture}"
+ },
+ "aufgaben": [
+  {
+   "nr": 1,
+   "ort": "vorab",
+   "kopf": "Das kennst du schon.",
+   "teile_nebeneinander": true,
+   "raum": 2,
+   "teile": [
+    {
+     "text": "Berechne $3 \\cdot 4 - 5$.",
+     "ergebnis": "$7$"
+    },
+    {
+     "text": "Berechne $-2 \\cdot 3 + 1$.",
+     "ergebnis": "$-5$"
+    },
+    {
+     "text": "Berechne $-2 \\cdot (-3) + 1$.",
+     "ergebnis": "$7$"
+    },
+    {
+     "text": "Berechne $\\tfrac{1}{2} \\cdot 6 - 4$.",
+     "ergebnis": "$-1$"
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "ort": "vorab",
+   "kopf": "Jede Gerade hat die Gleichung $y = m\\,x + n$.",
+   "teile": [
+    {
+     "grundfall": true,
+     "raum": 0,
+     "text": "Trage die Steigung $m$ und den $y$-Achsenabschnitt $n$ ein.\\par\\smallskip\n\\renewcommand{\\arraystretch}{1.5}\\begin{tabular}{|l|p{1.6cm}|p{1.6cm}|}\\hline Gleichung & \\centering $m$ & \\centering\\arraybackslash $n$\\\\\\hline $y = 3x + 2$ & & \\\\\\hline $y = -x + 4$ & & \\\\\\hline $y = \\tfrac{1}{2}x - 3$ & & \\\\\\hline\\end{tabular}",
+     "musterloesung_text": "$y = 3x + 2$: $m = 3$, $n = 2$ \\quad $y = -x + 4$: $m = -1$, $n = 4$ \\quad $y = \\tfrac{1}{2}x - 3$: $m = \\tfrac{1}{2}$, $n = -3$",
+     "ergebnis": "$3;\\,2$ · $-1;\\,4$ · $\\tfrac{1}{2};\\,-3$"
+    },
+    {
+     "raum": 0,
+     "text": "Trage die Steigung $m$ und den $y$-Achsenabschnitt $n$ ein. Pass auf: Hier steht nicht alles an der gewohnten Stelle.\\par\\smallskip\n\\renewcommand{\\arraystretch}{1.5}\\begin{tabular}{|l|p{1.6cm}|p{1.6cm}|}\\hline Gleichung & \\centering $m$ & \\centering\\arraybackslash $n$\\\\\\hline $y = 4 - 2x$ & & \\\\\\hline $y = 5x$ & & \\\\\\hline $y = -3$ & & \\\\\\hline\\end{tabular}",
+     "musterloesung_text": "$y = 4 - 2x$: $m = -2$, $n = 4$ \\quad $y = 5x$: $m = 5$, $n = 0$ \\quad $y = -3$: $m = 0$, $n = -3$",
+     "ergebnis": "$-2;\\,4$ · $5;\\,0$ · $0;\\,-3$"
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "kopf": "Ein Kästchen ist eine Einheit.",
+   "skizze_tikz": "\\begin{tikzpicture}[x=0.5cm,y=0.5cm]\n\\draw[mbgitter,line width=0.3pt,step=1] (-6,-6) grid (6,6);\n\\draw[->,line width=0.6pt] (-6,0) -- (6.6,0) node[right,font=\\small] {$x$};\n\\draw[->,line width=0.6pt] (0,-6) -- (0,6.6) node[above,font=\\small] {$y$};\n\\draw[line width=0.6pt] (1,-0.2) -- (1,0.2) (-0.2,1) -- (0.2,1);\n\\node[below,font=\\tiny] at (1,-0.2) {$1$};\n\\node[left,font=\\tiny] at (-0.2,1) {$1$};\n\\end{tikzpicture}",
+   "teile": [
+    {
+     "grundfall": true,
+     "raum": 0,
+     "text": "Zeichne $g\\colon\\ y = 2x - 3$ in das Koordinatensystem.",
+     "musterloesung_text": "Start $(0\\mid -3)$, $1$ nach rechts, $2$ nach oben: $(1\\mid -1)$.",
+     "ergebnis": "$(0\\mid -3)$, $(1\\mid -1)$"
+    },
+    {
+     "grundfall": true,
+     "raum": 0,
+     "text": "Zeichne $h\\colon\\ y = -x + 4$.",
+     "musterloesung_text": "Start $(0\\mid 4)$, $1$ nach rechts, $1$ nach unten: $(1\\mid 3)$.",
+     "ergebnis": "$(0\\mid 4)$, $(1\\mid 3)$"
+    },
+    {
+     "raum": 0,
+     "text": "Zeichne $k\\colon\\ y = \\tfrac{2}{3}x - 2$.",
+     "musterloesung_text": "Start $(0\\mid -2)$, $3$ nach rechts, $2$ nach oben: $(3\\mid 0)$.",
+     "ergebnis": "$(0\\mid -2)$, $(3\\mid 0)$"
+    },
+    {
+     "raum": 0,
+     "text": "Zeichne $l\\colon\\ y = 1 - \\tfrac{1}{2}x$.",
+     "musterloesung_text": "$n = 1$, $m = -\\tfrac{1}{2}$. Start $(0\\mid 1)$, $2$ nach rechts, $1$ nach unten: $(2\\mid 0)$.",
+     "ergebnis": "$(0\\mid 1)$, $(2\\mid 0)$"
+    },
+    {
+     "raum": 2,
+     "text": "Tim soll $y = 3x + 1$ zeichnen. Er beginnt bei $(0\\mid 3)$ und geht $1$ nach rechts und $1$ nach oben. Beschreibe seinen Fehler.",
+     "musterloesung_text": "Er hat $m$ und $n$ vertauscht. Richtig: Start bei $(0\\mid 1)$, dann $1$ nach rechts und $3$ nach oben.",
+     "ergebnis": "$m$, $n$ vertauscht"
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "kopf": "Ein Kästchen ist eine Einheit.",
+   "skizze_tikz": "\\begin{tikzpicture}[x=0.5cm,y=0.5cm]\n\\draw[mbgitter,line width=0.3pt,step=1] (-6,-6) grid (6,6);\n\\draw[->,line width=0.6pt] (-6,0) -- (6.6,0) node[right,font=\\small] {$x$};\n\\draw[->,line width=0.6pt] (0,-6) -- (0,6.6) node[above,font=\\small] {$y$};\n\\foreach \\v in {-6,-4,-2,2,4,6} \\node[below,font=\\tiny,fill=white,inner sep=1pt] at (\\v,-0.12) {$\\v$};\n\\foreach \\v in {-6,-4,-2,2,4,6} \\node[left,font=\\tiny,fill=white,inner sep=1pt] at (-0.12,\\v) {$\\v$};\n\\draw[line width=1.0pt] (-3.5,-6) -- (2.5,6) node[right,font=\\small] {$f$};\n\\draw[line width=1.0pt] (-6,4) -- (4,-6) node[right,font=\\small] {$g$};\n\\draw[line width=1.0pt] (-4,6) -- (6,1) node[above,font=\\small] {$h$};\n\\draw[line width=1.0pt] (-6,-4) -- (6,-4) node[above left,font=\\small] {$p$};\n\\end{tikzpicture}",
+   "teile": [
+    {
+     "grundfall": true,
+     "raum": 3,
+     "text": "Lies an $f$ die Steigung $m$ und den $y$-Achsenabschnitt $n$ ab. Gib die Gleichung von $f$ an.",
+     "musterloesung": [
+      "n &= 1 \\quad \\text{Schnitt mit der } y\\text{-Achse}",
+      "m &= \\tfrac{2}{1} = 2 \\quad 1 \\text{ rechts, } 2 \\text{ hoch}",
+      "f\\colon\\ y &= 2x + 1"
+     ],
+     "ergebnis": "$y = 2x + 1$"
+    },
+    {
+     "raum": 3,
+     "text": "Gib die Gleichung von $g$ an.",
+     "musterloesung": [
+      "n &= -2",
+      "m &= -1 \\quad 1 \\text{ rechts, } 1 \\text{ runter}",
+      "g\\colon\\ y &= -x - 2"
+     ],
+     "ergebnis": "$y = -x - 2$"
+    },
+    {
+     "raum": 3,
+     "text": "Gib die Gleichung von $h$ an.",
+     "musterloesung": [
+      "n &= 4",
+      "m &= -\\tfrac{1}{2} \\quad 2 \\text{ rechts, } 1 \\text{ runter}",
+      "h\\colon\\ y &= -\\tfrac{1}{2}x + 4"
+     ],
+     "ergebnis": "$y = -\\tfrac{1}{2}x + 4$"
+    },
+    {
+     "stern": true,
+     "raum": 2,
+     "text": "Gib die Gleichung von $p$ an.",
+     "musterloesung": [
+      "n &= -4,\\quad m = 0 \\quad \\text{waagerecht}",
+      "p\\colon\\ y &= -4"
+     ],
+     "ergebnis": "$y = -4$"
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "kopf": "Gegeben ist die Gerade $g\\colon\\ y = 3x - 1$.",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Prüfe, ob $A(2\\mid 5)$ auf $g$ liegt.",
+     "musterloesung": [
+      "5 &= 3 \\cdot 2 - 1",
+      "5 &= 5 \\quad \\text{wahr}",
+      "&\\text{Also liegt } A \\text{ auf } g\\text{.}"
+     ],
+     "ergebnis": "ja, $5 = 5$"
+    },
+    {
+     "grundfall": true,
+     "text": "Prüfe, ob $B(-2\\mid -5)$ auf $g$ liegt.",
+     "musterloesung": [
+      "-5 &= 3 \\cdot (-2) - 1",
+      "-5 &= -7 \\quad \\text{falsch}",
+      "&\\text{Also liegt } B \\text{ nicht auf } g\\text{.}"
+     ],
+     "ergebnis": "nein, $-5 \\neq -7$"
+    },
+    {
+     "text": "Prüfe, ob $C(5\\mid 2)$ auf $g$ liegt.",
+     "musterloesung": [
+      "2 &= 3 \\cdot 5 - 1",
+      "2 &= 14 \\quad \\text{falsch}",
+      "&\\text{Also liegt } C \\text{ nicht auf } g\\text{.}"
+     ],
+     "ergebnis": "nein, $2 \\neq 14$"
+    },
+    {
+     "text": "Der Punkt $D(4\\mid y)$ liegt auf $g$. Berechne $y$.",
+     "musterloesung": [
+      "y &= 3 \\cdot 4 - 1",
+      "y &= 11"
+     ],
+     "ergebnis": "$y = 11$"
+    },
+    {
+     "stern": true,
+     "text": "Der Punkt $E(x\\mid 8)$ liegt auf $g$. Berechne $x$.",
+     "musterloesung": [
+      "8 &= 3x - 1 \\qquad \\mid +1",
+      "9 &= 3x \\qquad \\mid :3",
+      "x &= 3"
+     ],
+     "ergebnis": "$x = 3$"
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "hinter_qr": false,
+   "kopf": "Eine Taxifahrt über $x$ Kilometer kostet $y = 2x + 4$ Euro.",
+   "teile": [
+    {
+     "raum": 2,
+     "text": "Was bedeuten die $2$ und die $4$ für die Fahrt?",
+     "musterloesung_text": "$4$\\,€ zahlt man immer, auch bei $0$\\,km ($n$). Jeder Kilometer kostet $2$\\,€ dazu ($m$).",
+     "ergebnis": "$4$\\,€ Grundpreis, $2$\\,€ je km"
+    },
+    {
+     "text": "Die Fahrt zum Bahnhof ist $7$\\,km lang. Der Fahrer verlangt $20$\\,€. Stimmt das?",
+     "musterloesung": [
+      "y &= 2 \\cdot 7 + 4",
+      "y &= 18",
+      "&\\text{Nein, die Fahrt kostet nur } 18\\text{\\,€.}"
+     ],
+     "ergebnis": "nein, $18$\\,€"
+    },
+    {
+     "text": "Mia hat $25$\\,€. Wie viele Kilometer kann sie höchstens fahren?",
+     "musterloesung": [
+      "25 &= 2x + 4 \\qquad \\mid -4",
+      "21 &= 2x \\qquad \\mid :2",
+      "x &= 10{,}5",
+      "&\\text{Sie kann höchstens } 10{,}5 \\text{ km fahren.}"
+     ],
+     "ergebnis": "$10{,}5$\\,km"
+    }
+   ]
+  }
+ ],
+ "wiederholung": {
+  "kopf": "Kurz vor dem Test",
+  "nebeneinander": true,
+  "teile": [
+   {
+    "grundfall": "Nr. 2",
+    "raum": 1,
+    "text": "Gib $m$ und $n$ an: $y = -2x + 5$.",
+    "musterloesung_text": "$m = -2$, $n = 5$",
+    "ergebnis": "$m = -2,\\ n = 5$"
+   },
+   {
+    "grundfall": "Nr. 3",
+    "raum": 0,
+    "text": "Zeichne $y = x - 2$.",
+    "skizze_tikz": "\\begin{tikzpicture}[x=0.5cm,y=0.5cm]\n\\draw[mbgitter,line width=0.3pt,step=1] (-2,-3) grid (3,3);\n\\draw[->,line width=0.6pt] (-2,0) -- (3.6,0) node[right,font=\\small] {$x$};\n\\draw[->,line width=0.6pt] (0,-3) -- (0,3.6) node[above,font=\\small] {$y$};\n\\draw[line width=0.6pt] (1,-0.2) -- (1,0.2) (-0.2,1) -- (0.2,1);\n\\node[below,font=\\tiny] at (1,-0.2) {$1$};\n\\node[left,font=\\tiny] at (-0.2,1) {$1$};\n\\end{tikzpicture}",
+    "musterloesung_text": "Start $(0\\mid -2)$, $1$ nach rechts, $1$ nach oben: $(1\\mid -1)$.",
+    "ergebnis": "$(0\\mid -2)$, $(1\\mid -1)$"
+   },
+   {
+    "grundfall": "Nr. 4",
+    "raum": 2,
+    "text": "Gib die Gleichung von $k$ an.",
+    "skizze_tikz": "\\begin{tikzpicture}[x=0.5cm,y=0.5cm]\n\\draw[mbgitter,line width=0.3pt,step=1] (-2,-3) grid (3,3);\n\\draw[->,line width=0.6pt] (-2,0) -- (3.6,0) node[right,font=\\small] {$x$};\n\\draw[->,line width=0.6pt] (0,-3) -- (0,3.6) node[above,font=\\small] {$y$};\n\\draw[line width=0.6pt] (1,-0.2) -- (1,0.2) (-0.2,1) -- (0.2,1);\n\\node[below,font=\\tiny] at (1,-0.2) {$1$};\n\\node[left,font=\\tiny] at (-0.2,1) {$1$};\n\\draw[line width=1.0pt] (-4/3,3) -- (8/3,-3) node[right,font=\\small] {$k$};\n\\end{tikzpicture}",
+    "musterloesung": [
+     "n &= 1,\\quad m = -\\tfrac{3}{2}",
+     "k\\colon\\ y &= -\\tfrac{3}{2}x + 1"
+    ],
+    "ergebnis": "$y = -\\tfrac{3}{2}x + 1$"
+   },
+   {
+    "grundfall": "Nr. 5",
+    "raum": 3,
+    "text": "Prüfe, ob $P(3\\mid 1)$ auf $y = -2x + 5$ liegt.",
+    "musterloesung": [
+     "1 &= -2 \\cdot 3 + 5",
+     "1 &= -1 \\quad \\text{falsch}"
+    ],
+    "ergebnis": "nein, $1 \\neq -1$"
+   }
+  ]
+ }
+}

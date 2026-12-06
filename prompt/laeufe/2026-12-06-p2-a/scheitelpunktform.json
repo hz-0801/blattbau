@@ -1,0 +1,298 @@
+{
+ "feldform": "blockblatt 2",
+ "block": "scheitelpunktform",
+ "art": "verfahren",
+ "wortlaut": "eigen",
+ "quelle": "Eigener Bau W-Probe p2-a; Idee: Verschieben der Normalparabel (übliche Herleitung, Lehrbuch Kl. 9); keine Gebietsdatei einsehbar, Wortlaut eigen",
+ "lage": {
+  "situation": "Erstkontakt",
+  "niveau": "normal",
+  "klasse": "9"
+ },
+ "kopf": {
+  "titel": "Scheitelpunktform"
+ },
+ "neu": [
+  "Bisher kennst du die Normalparabel $y = x^2$ mit dem Scheitel $S(0\\,|\\,0)$.",
+  "Jetzt verschiebst du sie und liest den \\textbf{Scheitel} direkt aus der Gleichung ab."
+ ],
+ "idee": {
+  "frage": "Die graue Parabel ist $y = x^2$. Die schwarze entsteht aus ihr durch Verschieben. Wie sieht ihre Gleichung aus?",
+  "schritte": [
+   "Der Scheitel der Normalparabel wandert von $(0\\,|\\,0)$ nach $(2\\,|\\,1)$: $2$ nach rechts, $1$ nach oben.",
+   "Rechts um $2$ heißt: aus $x$ wird $(x-2)$. Oben um $1$ heißt: $+1$. So entsteht $y = (x-2)^2 + 1$.",
+   "Allgemein: $y = (x-d)^2 + e$ hat den Scheitel $S(d\\,|\\,e)$. Ein Faktor $a$ davor streckt, staucht oder spiegelt die Parabel."
+  ],
+  "skizze_tikz": "\\begin{tikzpicture}[x=0.55cm,y=0.55cm]\n\\draw[mbgitter,line width=0.3pt,step=1] (-3,-1) grid (5,6);\n\\draw[->,line width=0.6pt] (-3,0) -- (5.4,0) node[right,font=\\small] {$x$};\n\\draw[->,line width=0.6pt] (0,-1) -- (0,6.4) node[above,font=\\small] {$y$};\n\\node[below,font=\\scriptsize] at (-2,-0.05) {$-2$};\n\\node[below,font=\\scriptsize] at (-1,-0.05) {$-1$};\n\\node[below,font=\\scriptsize] at (1,-0.05) {$1$};\n\\node[below,font=\\scriptsize] at (2,-0.05) {$2$};\n\\node[below,font=\\scriptsize] at (3,-0.05) {$3$};\n\\node[below,font=\\scriptsize] at (4,-0.05) {$4$};\n\\node[left,font=\\scriptsize] at (-0.05,1) {$1$};\n\\node[left,font=\\scriptsize] at (-0.05,2) {$2$};\n\\node[left,font=\\scriptsize] at (-0.05,3) {$3$};\n\\node[left,font=\\scriptsize] at (-0.05,4) {$4$};\n\\node[left,font=\\scriptsize] at (-0.05,5) {$5$};\n\\draw[line width=0.8pt,black!55,domain=-2.4:2.4,samples=50] plot (\\x,{\\x*\\x});\n\\draw[line width=1.1pt,domain=-0.2:4.2,samples=50] plot (\\x,{(\\x-2)*(\\x-2)+1});\n\\fill (0,0) circle (1.5pt);\\fill (2,1) circle (1.8pt) node[below right,font=\\small] {$S(2\\,|\\,1)$};\n\\draw[->,line width=0.7pt,dashed] (0.1,0.1) -- (1.85,0.9);\n\\node[font=\\scriptsize,black!70] at (-1.9,4.7) {$y=x^2$};\n\\node[font=\\scriptsize,right] at (3.9,2.4) {$y=(x-2)^2+1$};\n\\end{tikzpicture}",
+  "quellen": "übliche Herleitung der Scheitelpunktform über das Verschieben der Normalparabel (Lehrbuch Klasse 9)"
+ },
+ "woerter": [
+  {
+   "wort": "Scheitel",
+   "schreibweise": "$S(d\\,|\\,e)$",
+   "bedeutung": "tiefster Punkt der Parabel (nach oben geöffnet) oder höchster (nach unten geöffnet)"
+  },
+  {
+   "wort": "Scheitelpunktform",
+   "schreibweise": "$y = a\\,(x-d)^2 + e$",
+   "bedeutung": "zeigt den Scheitel $S(d\\,|\\,e)$ direkt; $a$ ist der Faktor vor der Klammer"
+  },
+  {
+   "wort": "Öffnung",
+   "schreibweise": "$a > 0$ \\ bzw. \\ $a < 0$",
+   "bedeutung": "$a>0$: nach oben geöffnet, $a<0$: nach unten; $a=1$: Normalparabel"
+  }
+ ],
+ "vorgehen": {
+  "titel": "Parabelgleichung aus Scheitel und Punkt aufstellen",
+  "etappen": [
+   {
+    "name": "Ansatz",
+    "text": "$y = a\\,(x-d)^2 + e$ hinschreiben und den Scheitel $S(d\\,|\\,e)$ einsetzen"
+   },
+   {
+    "name": "a berechnen",
+    "text": "den zweiten Punkt einsetzen und nach $a$ auflösen"
+   },
+   {
+    "name": "Gleichung",
+    "text": "$a$ einsetzen und die Gleichung hinschreiben"
+   }
+  ],
+  "schluss": "Normalparabel: $a = 1$, dann entfällt \\textit{a berechnen}. \\ Prüfe zum Schluss mit dem Punkt."
+ },
+ "beispiel": {
+  "aufgabe": "Eine Parabel hat den Scheitel $S(2\\,|\\,{-3})$ und geht durch den Punkt $P(4\\,|\\,5)$. Wie lautet ihre Gleichung?",
+  "gegeben": "$S(2\\,|\\,{-3}),\\quad P(4\\,|\\,5)$",
+  "gesucht": "$y = a\\,(x-d)^2 + e$",
+  "skizze_tikz": "\\begin{tikzpicture}[x=0.42cm,y=0.42cm]\n\\draw[mbgitter,line width=0.3pt,step=1] (-1,-4) grid (6,6);\n\\draw[->,line width=0.6pt] (-1,0) -- (6.4,0) node[right,font=\\small] {$x$};\n\\draw[->,line width=0.6pt] (0,-4) -- (0,6.4) node[above,font=\\small] {$y$};\n\\node[below,font=\\scriptsize] at (1,-0.05) {$1$};\n\\node[below,font=\\scriptsize] at (2,-0.05) {$2$};\n\\node[below,font=\\scriptsize] at (3,-0.05) {$3$};\n\\node[below,font=\\scriptsize] at (4,-0.05) {$4$};\n\\node[below,font=\\scriptsize] at (5,-0.05) {$5$};\n\\node[left,font=\\scriptsize] at (-0.05,-3) {$-3$};\n\\node[left,font=\\scriptsize] at (-0.05,-2) {$-2$};\n\\node[left,font=\\scriptsize] at (-0.05,-1) {$-1$};\n\\node[left,font=\\scriptsize] at (-0.05,1) {$1$};\n\\node[left,font=\\scriptsize] at (-0.05,2) {$2$};\n\\node[left,font=\\scriptsize] at (-0.05,3) {$3$};\n\\node[left,font=\\scriptsize] at (-0.05,4) {$4$};\n\\node[left,font=\\scriptsize] at (-0.05,5) {$5$};\n\\draw[line width=1.1pt,domain=0.2:3.8,samples=50] plot (\\x,{2*(\\x-2)*(\\x-2)-3});\n\\fill (2,-3) circle (1.8pt) node[below right,font=\\scriptsize] {$S$};\n\\fill (4,5) circle (1.8pt) node[right,font=\\scriptsize] {$P$};\n\\end{tikzpicture}",
+  "zeilen": [
+   {
+    "etappe": "Ansatz",
+    "tex": "y = a\\,(x-d)^2 + e"
+   },
+   {
+    "etappe": "Ansatz",
+    "vermerk": "$d=2$, $e=-3$",
+    "tex": "y = a\\,(x-2)^2 - 3"
+   },
+   {
+    "etappe": "a berechnen",
+    "vermerk": "$P(4\\,|\\,5)$ einsetzen",
+    "tex": "5 = a\\,(4-2)^2 - 3"
+   },
+   {
+    "etappe": "a berechnen",
+    "vermerk": "ausrechnen",
+    "tex": "5 = 4a - 3 \\qquad \\mid +3"
+   },
+   {
+    "etappe": "a berechnen",
+    "tex": "8 = 4a \\qquad \\mid :4"
+   },
+   {
+    "etappe": "a berechnen",
+    "tex": "a = 2"
+   },
+   {
+    "etappe": "Gleichung",
+    "tex": "y = 2\\,(x-2)^2 - 3"
+   }
+  ],
+  "antwort": "Die Parabel hat die Gleichung $y = 2\\,(x-2)^2 - 3$."
+ },
+ "aufgaben": [
+  {
+   "nr": 1,
+   "ort": "vorab",
+   "kopf": "Das brauchst du gleich.",
+   "teile": [
+    {
+     "text": "Berechne $y$ für $x = 4$ bei $y = 2\\,(x-1)^2 - 3$.",
+     "musterloesung": [
+      "y &= 2\\,(4-1)^2 - 3",
+      "&= 2 \\cdot 9 - 3 = 15"
+     ],
+     "ergebnis": "$y = 15$",
+     "raum": 2
+    },
+    {
+     "text": "Wo liegt der Scheitel der Normalparabel $y = x^2$?",
+     "musterloesung_text": "$S(0\\,|\\,0)$",
+     "ergebnis": "$S(0\\,|\\,0)$",
+     "raum": 1
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "ort": "erkunden",
+   "kopf": "Lies den Scheitel ab.",
+   "teile_nebeneinander": true,
+   "raum": 1,
+   "teile": [
+    {
+     "text": "$y=(x-2)^2+1$",
+     "ergebnis": "$S(2\\,|\\,1)$",
+     "raum": 1,
+     "grundfall": true,
+     "musterloesung_text": "$S(2\\,|\\,1)$"
+    },
+    {
+     "text": "$y=(x-4)^2-3$",
+     "ergebnis": "$S(4\\,|\\,{-3})$",
+     "raum": 1,
+     "grundfall": true,
+     "musterloesung_text": "$S(4\\,|\\,{-3})$"
+    },
+    {
+     "text": "$y=(x+3)^2+2$",
+     "ergebnis": "$S({-3}\\,|\\,2)$",
+     "raum": 1,
+     "grundfall": true,
+     "musterloesung_text": "$S({-3}\\,|\\,2)$"
+    },
+    {
+     "text": "$y=(x+1)^2-5$",
+     "ergebnis": "$S({-1}\\,|\\,{-5})$",
+     "raum": 1,
+     "grundfall": true,
+     "musterloesung_text": "$S({-1}\\,|\\,{-5})$"
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "ort": "uebung",
+   "kopf": "Gib die Gleichung der nach oben geöffneten Normalparabel mit diesem Scheitel an.",
+   "teile_nebeneinander": true,
+   "raum": 1,
+   "teile": [
+    {
+     "text": "$S(3\\,|\\,1)$",
+     "ergebnis": "$y=(x-3)^2+1$",
+     "raum": 1,
+     "grundfall": true,
+     "musterloesung_text": "$y=(x-3)^2+1$"
+    },
+    {
+     "text": "$S({-2}\\,|\\,4)$",
+     "ergebnis": "$y=(x+2)^2+4$",
+     "raum": 1,
+     "grundfall": true,
+     "musterloesung_text": "$y=(x+2)^2+4$"
+    },
+    {
+     "text": "$S({-1}\\,|\\,{-3})$",
+     "ergebnis": "$y=(x+1)^2-3$",
+     "raum": 1,
+     "grundfall": true,
+     "musterloesung_text": "$y=(x+1)^2-3$"
+    },
+    {
+     "text": "$S(0\\,|\\,{-2})$",
+     "ergebnis": "$y=x^2-2$",
+     "raum": 1,
+     "musterloesung_text": "$y=x^2-2$"
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "kopf": "Die Parabeln sind Normalparabeln.",
+   "teile": [
+    {
+     "grundfall": true,
+     "text": "Lies den Scheitel ab und gib die Gleichung an.",
+     "skizze_tikz": "\\begin{tikzpicture}[x=0.36cm,y=0.36cm]\n\\draw[mbgitter,line width=0.3pt,step=1] (-4,-2) grid (4,5);\n\\draw[->,line width=0.6pt] (-4,0) -- (4.4,0) node[right,font=\\small] {$x$};\n\\draw[->,line width=0.6pt] (0,-2) -- (0,5.4) node[above,font=\\small] {$y$};\n\\node[below,font=\\scriptsize] at (-3,-0.05) {$-3$};\n\\node[below,font=\\scriptsize] at (-2,-0.05) {$-2$};\n\\node[below,font=\\scriptsize] at (-1,-0.05) {$-1$};\n\\node[below,font=\\scriptsize] at (1,-0.05) {$1$};\n\\node[below,font=\\scriptsize] at (2,-0.05) {$2$};\n\\node[below,font=\\scriptsize] at (3,-0.05) {$3$};\n\\node[left,font=\\scriptsize] at (-0.05,-1) {$-1$};\n\\node[left,font=\\scriptsize] at (-0.05,1) {$1$};\n\\node[left,font=\\scriptsize] at (-0.05,2) {$2$};\n\\node[left,font=\\scriptsize] at (-0.05,3) {$3$};\n\\node[left,font=\\scriptsize] at (-0.05,4) {$4$};\n\\draw[line width=1.1pt,domain=-2.8:0.8,samples=50] plot (\\x,{(\\x-(-1))*(\\x-(-1))+(2)});\n\\fill (-1,2) circle (1.8pt);\n\\end{tikzpicture}",
+     "musterloesung": [
+      "S&({-1}\\,|\\,2)",
+      "y&=(x+1)^2+2"
+     ],
+     "ergebnis": "$y=(x+1)^2+2$",
+     "raum": 2
+    },
+    {
+     "grundfall": true,
+     "text": "Lies den Scheitel ab und gib die Gleichung an.",
+     "skizze_tikz": "\\begin{tikzpicture}[x=0.36cm,y=0.36cm]\n\\draw[mbgitter,line width=0.3pt,step=1] (-4,-2) grid (4,5);\n\\draw[->,line width=0.6pt] (-4,0) -- (4.4,0) node[right,font=\\small] {$x$};\n\\draw[->,line width=0.6pt] (0,-2) -- (0,5.4) node[above,font=\\small] {$y$};\n\\node[below,font=\\scriptsize] at (-3,-0.05) {$-3$};\n\\node[below,font=\\scriptsize] at (-2,-0.05) {$-2$};\n\\node[below,font=\\scriptsize] at (-1,-0.05) {$-1$};\n\\node[below,font=\\scriptsize] at (1,-0.05) {$1$};\n\\node[below,font=\\scriptsize] at (2,-0.05) {$2$};\n\\node[below,font=\\scriptsize] at (3,-0.05) {$3$};\n\\node[left,font=\\scriptsize] at (-0.05,-1) {$-1$};\n\\node[left,font=\\scriptsize] at (-0.05,1) {$1$};\n\\node[left,font=\\scriptsize] at (-0.05,2) {$2$};\n\\node[left,font=\\scriptsize] at (-0.05,3) {$3$};\n\\node[left,font=\\scriptsize] at (-0.05,4) {$4$};\n\\draw[line width=1.1pt,domain=0.2:3.8,samples=50] plot (\\x,{(\\x-(2))*(\\x-(2))+(-1)});\n\\fill (2,-1) circle (1.8pt);\n\\end{tikzpicture}",
+     "musterloesung": [
+      "S&(2\\,|\\,{-1})",
+      "y&=(x-2)^2-1"
+     ],
+     "ergebnis": "$y=(x-2)^2-1$",
+     "raum": 2
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "kopf": "Stelle die Gleichung auf. Der Scheitel $S$ und ein Punkt $P$ der Parabel sind gegeben.",
+   "teile": [
+    {
+     "text": "$S(1\\,|\\,2)$, \\ $P(3\\,|\\,10)$",
+     "musterloesung": [
+      "10&=a\\,(3-1)^2+2=4a+2 \\;\\Rightarrow\\; a=2",
+      "y&=2\\,(x-1)^2+2"
+     ],
+     "ergebnis": "$y=2\\,(x-1)^2+2$",
+     "grundfall": true
+    },
+    {
+     "text": "$S({-2}\\,|\\,1)$, \\ $P(0\\,|\\,{-3})$",
+     "musterloesung": [
+      "-3&=a\\,(0+2)^2+1=4a+1 \\;\\Rightarrow\\; a=-1",
+      "y&=-(x+2)^2+1"
+     ],
+     "ergebnis": "$y=-(x+2)^2+1$",
+     "grundfall": true
+    },
+    {
+     "text": "$S(4\\,|\\,1)$, \\ $P(6\\,|\\,3)$",
+     "musterloesung": [
+      "3&=a\\,(6-4)^2+1=4a+1 \\;\\Rightarrow\\; a=\\tfrac{1}{2}",
+      "y&=\\tfrac{1}{2}\\,(x-4)^2+1"
+     ],
+     "ergebnis": "$y=\\tfrac{1}{2}\\,(x-4)^2+1$"
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "hinter_qr": false,
+   "kopf": "Typischer Fehler.",
+   "teile": [
+    {
+     "text": "Tim liest bei $y=(x+4)^2-1$ den Scheitel $S(4\\,|\\,{-1})$ ab. Wo liegt sein Fehler? Gib den richtigen Scheitel an.",
+     "musterloesung_text": "Die Klammer ist $(x+4)=(x-({-4}))$, also $d=-4$: $S({-4}\\,|\\,{-1})$.",
+     "ergebnis": "$S({-4}\\,|\\,{-1})$",
+     "raum": 1
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "hinter_qr": false,
+   "kopf": "Ein Ball wird geworfen. Seine Flugbahn ist eine Parabel mit dem höchsten Punkt $S(4\\,|\\,5)$. Dabei ist $x$ die Entfernung in Metern, $y$ die Höhe in Metern. Er startet bei $x=0$ in $1$\\,m Höhe.",
+   "teile": [
+    {
+     "text": "Stelle die Gleichung der Flugbahn auf.",
+     "musterloesung": [
+      "1&=a\\,(0-4)^2+5=16a+5 \\;\\Rightarrow\\; a=-\\tfrac{1}{4}",
+      "y&=-\\tfrac{1}{4}\\,(x-4)^2+5"
+     ],
+     "ergebnis": "$y=-\\tfrac{1}{4}\\,(x-4)^2+5$"
+    },
+    {
+     "text": "Bei $x=7$ steht eine Wand, $3$\\,m hoch. Fliegt der Ball darüber?",
+     "musterloesung": [
+      "y(7)&=-\\tfrac{1}{4}\\,(7-4)^2+5",
+      "&=-\\tfrac{9}{4}+5=2{,}75",
+      "&\\text{Nein, } 2{,}75\\,\\text{m} < 3\\,\\text{m}: \\text{ er trifft die Wand.}"
+     ],
+     "ergebnis": "$2{,}75\\,\\text{m} < 3\\,\\text{m}$: Nein, er trifft die Wand"
+    }
+   ]
+  }
+ ]
+}

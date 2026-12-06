@@ -1,0 +1,57 @@
+Raumprüfung a8-linfkt-0612 (Lösungsfassung; Zeile = 12 mm, Bedarf = Höhe der Musterlösung + 1,9 mm)
+
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| 3e | 2 | 5.7 mm (1 Z.) | 1 | ok |
+| 4a | 3 | 31.3 mm (3 Z.) | 0 | ok |
+| 4b | 3 | 31.3 mm (3 Z.) | 0 | ok |
+| 4c | 3 | 31.3 mm (3 Z.) | 0 | ok |
+| 4d | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 5a | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 5b | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 5c | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 5d | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 5e | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 6a | 2 | 5.7 mm (1 Z.) | 1 | ok |
+| 6b | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 6c | 5 | 41.1 mm (4 Z.) | 1 | ok |
+| 1 | 2 | – | – | Augenmaß (vorab oder Skizze), nicht geprüft |
+
+Wiederholung
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| Wa | 1 | 4.8 mm (1 Z.) | 0 | ok |
+| Wc | 2 | 19.2 mm (2 Z.) | 0 | ok |
+| Wd | 3 | 19.2 mm (2 Z.) | 1 | ok |
+
+a8-linfkt-0612.pdf: 5 Seiten (Einstieg 0, Arbeitsteil 5), 2 Läufe; Teilaufgaben je Seite des Arbeitsteils: S.1 1a 1b 1c 1d 2a 2b; S.2 3a 3b 3c 3d 3e; S.3 4a 4b 4c 4d; S.4 5a 5b 5c 5d; S.5 5e 6a 6b 6c
+a8-linfkt-0612: Lösungs-QR Seite 1 lesbar
+a8-linfkt-0612-loesung.pdf: 5 Seiten, 2 Läufe
+Beispiel: Skizze neben allem
+a8-linfkt-0612-wiederholung.pdf: 1 Seite(n), Höhe 111 mm
+a8-linfkt-0612-wiederholung-loesung.pdf: 1 Seite(n), Höhe 111 mm
+Lösungsseite https://hz-0801.github.io/blattbau/r/#t=a8-linfkt-0612&s=12 (privat, nach r/t/ kopieren): /tmp/bau/p4-a/aus/rt/a8-linfkt-0612.json + /tmp/bau/p4-a/aus/rt/a8-linfkt-0612.pdf (verlinkt); 27 Teilaufgaben, 126 Formeln, KaTeX-Fehler 0
+Grundfälle: 2, 3, 4, 5; ausgelagert: nichts
+
+Meldungen: 2
+  – a8-linfkt-0612: Satz: 1 Overfull \hbox (Log)
+  – a8-linfkt-0612-loesung: Satz: 1 Overfull \hbox (Log)
+
+Hinweis Initialen fehlen (--initialen "F. K."): Feld oben links bleibt leer
+Lesbarkeit a8-linfkt-0612.pdf (Schwellen vorläufig: Eintrag Median ≤ 8, max ≤ 12 · Satz ≤ 15 · Textwörter ≤ 120 · Textanteil ≤ 40 % · Wiederholung ≤ 2)
+S.1  Einträge 36 (Median 3, max 14) · Satz max 13 · Textwörter 146 · Formelstücke 50 · Skizzen 2 · Textanteil 68 % · Wiederholung 3 · 4 über
+S.2  Einträge 17 (Median 1, max 13) · Satz max 13 · Textwörter 49 · Formelstücke 34 · Skizzen 2 · Textanteil 48 % · Wiederholung 0 · 2 über
+S.3  Einträge 5 (Median 5, max 12) · Satz max 10 · Textwörter 32 · Formelstücke 26 · Skizzen 1 · Textanteil 47 % · Wiederholung 1 · 1 über
+S.4  Einträge 5 (Median 4, max 5) · Satz max 6 · Textwörter 21 · Formelstücke 10 · Skizzen 0 · Textanteil 68 % · Wiederholung 1 · 1 über
+S.5  Einträge 5 (Median 8, max 12) · Satz max 10 · Textwörter 40 · Formelstücke 11 · Skizzen 0 · Textanteil 78 % · Wiederholung 0 · 1 über
+TeX a8-linfkt-0612.tex: Textwörter 351, Formelstücke 153, Skizzen 4, Kästen 0, Tabellen 5, Textanteil 65 % (ohne Schwelle)
+Überschreitungen: 9
+  – S.1: Eintrag max 14 > 12
+  – S.1: Textwörter 146 > 120
+  – S.1: Textanteil 67.6 % > 40 %
+  – S.1: Wiederholung 3 > 2 (‹F› trage die steigung ‹F› und den; und den ‹F› ein; nach oben ‹F› negativ nach unten)
+  – S.2: Eintrag max 13 > 12
+  – S.2: Textanteil 47.6 % > 40 %
+  – S.3: Textanteil 47.1 % > 40 %
+  – S.4: Textanteil 67.7 % > 40 %
+  – S.5: Textanteil 78.4 % > 40 %

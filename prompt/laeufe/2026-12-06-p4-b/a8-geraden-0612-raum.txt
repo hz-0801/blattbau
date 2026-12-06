@@ -1,0 +1,58 @@
+Raumprüfung a8-geraden-0612 (Lösungsfassung; Zeile = 12 mm, Bedarf = Höhe der Musterlösung + 1,9 mm)
+
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| 1a | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 1b | 1 | 5.7 mm (1 Z.) | 0 | ok |
+| 2a | 1 | 5.3 mm (1 Z.) | 0 | ok |
+| 2b | 1 | 5.7 mm (1 Z.) | 0 | ok |
+| 2c | 1 | 6.6 mm (1 Z.) | 0 | ok |
+| 2d | 1 | 5.7 mm (1 Z.) | 0 | ok |
+| 2e | 1 | 5.7 mm (1 Z.) | 0 | ok |
+| 3a | 1 | 5.3 mm (1 Z.) | 0 | ok |
+| 3b | 1 | 11.7 mm (1 Z.) | 0 | ok |
+| 3c | 1 | 5.1 mm (1 Z.) | 0 | ok |
+| 3d | 3 | 31.3 mm (3 Z.) | 0 | ok |
+| 5a | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 5b | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 5c | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 5d | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 6a | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 6b | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 7a | 2 | 6.6 mm (1 Z.) | 1 | ok |
+| 7b | 2 | 5.7 mm (1 Z.) | 1 | ok |
+| 8a | 2 | 5.7 mm (1 Z.) | 1 | ok |
+| 8b | 3 | 21.5 mm (2 Z.) | 1 | ok |
+
+a8-geraden-0612.pdf: 6 Seiten (Einstieg 0, Arbeitsteil 6), 2 Läufe; Teilaufgaben je Seite des Arbeitsteils: S.1 1a 1b; S.2 2a 2b 2c 2d 2e; S.3 3a 3b 3c 3d; S.4 4a 4b 4c 5a 5b; S.5 5c 5d 6a 6b; S.6 7a 7b 8a 8b
+a8-geraden-0612: Lösungs-QR Seite 1 lesbar
+a8-geraden-0612-loesung.pdf: 6 Seiten, 2 Läufe
+Beispiel: Skizze neben dem Auftrag
+Lösungsseite https://hz-0801.github.io/blattbau/r/#t=a8-geraden-0612&s=12 (privat, nach r/t/ kopieren): /tmp/bau/p4-b/aus/rt/a8-geraden-0612.json + /tmp/bau/p4-b/aus/rt/a8-geraden-0612.pdf (verlinkt); 24 Teilaufgaben, 100 Formeln, KaTeX-Fehler 0
+Grundfälle: 2, 3, 4, 5; ausgelagert: nichts
+
+Meldungen: 1
+  – Lösungsfassung: Seitenlage weicht vom Blatt ab
+
+Hinweis Initialen fehlen (--initialen "F. K."): Feld oben links bleibt leer
+Lesbarkeit a8-geraden-0612.pdf (Schwellen vorläufig: Eintrag Median ≤ 8, max ≤ 12 · Satz ≤ 15 · Textwörter ≤ 120 · Textanteil ≤ 40 % · Wiederholung ≤ 2)
+S.1  Einträge 23 (Median 5, max 14) · Satz max 16 · Textwörter 115 · Formelstücke 30 · Skizzen 0 · Textanteil 79 % · Wiederholung 0 · 3 über
+S.2  Einträge 13 (Median 3, max 9) · Satz max 11 · Textwörter 38 · Formelstücke 42 · Skizzen 1 · Textanteil 42 % · Wiederholung 0 · 1 über
+S.3  Einträge 5 (Median 6, max 14) · Satz max 12 · Textwörter 37 · Formelstücke 29 · Skizzen 1 · Textanteil 49 % · Wiederholung 1 · 2 über
+S.4  Einträge 2 (Median 7.5, max 9) · Satz max 6 · Textwörter 15 · Formelstücke 53 · Skizzen 3 · Textanteil 15 % · Wiederholung 0 · ok
+S.5  Einträge 1 (Median 10, max 10) · Satz max 6 · Textwörter 10 · Formelstücke 4 · Skizzen 0 · Textanteil 71 % · Wiederholung 0 · 2 über
+S.6  Einträge 8 (Median 10, max 14) · Satz max 17 · Textwörter 67 · Formelstücke 19 · Skizzen 0 · Textanteil 78 % · Wiederholung 1 · 4 über
+TeX a8-geraden-0612.tex: Textwörter 322, Formelstücke 150, Skizzen 6, Kästen 0, Tabellen 5, Textanteil 61 % (ohne Schwelle)
+Überschreitungen: 12
+  – S.1: Eintrag max 14 > 12
+  – S.1: Satz 16 > 15 („wie viel es nach oben (+) oder unten (−) geht, wenn man 1 n…“)
+  – S.1: Textanteil 79.3 % > 40 %
+  – S.2: Textanteil 42.2 % > 40 %
+  – S.3: Eintrag max 14 > 12
+  – S.3: Textanteil 48.7 % > 40 %
+  – S.5: Eintrag Median 10 > 8
+  – S.5: Textanteil 71.4 % > 40 %
+  – S.6: Eintrag Median 10 > 8
+  – S.6: Eintrag max 14 > 12
+  – S.6: Satz 17 > 15 („a) Die Gerade schneidet die y-Achse bei 4. Von dort geht es…“)
+  – S.6: Textanteil 77.9 % > 40 %

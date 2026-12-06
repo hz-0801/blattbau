@@ -1,0 +1,43 @@
+Raumprüfung a10-binom-0612 (Lösungsfassung; Zeile = 12 mm, Bedarf = Höhe der Musterlösung + 1,9 mm)
+
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| 1a | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 1b | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 1c | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 1d | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 2a | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 2b | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 2c | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 2d | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 3a | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 3b | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 3c | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 4a | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 4b | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 4c | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 4d | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 5a | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 5b | 3 | 21.5 mm (2 Z.) | 1 | ok |
+
+a10-binom-0612.pdf: 4 Seiten (Einstieg 0, Arbeitsteil 4), 2 Läufe; Teilaufgaben je Seite des Arbeitsteils: S.1 1a 1b 1c; S.2 1d 2a 2b 2c 2d; S.3 3a 3b 3c 4a 4b; S.4 4c 4d 5a 5b
+a10-binom-0612: Lösungs-QR Seite 1 lesbar
+a10-binom-0612-loesung.pdf: 4 Seiten, 2 Läufe
+Lösungsseite https://hz-0801.github.io/blattbau/r/#t=a10-binom-0612&s=7 (privat, nach r/t/ kopieren): /tmp/bau/p3-a/aus/rt/a10-binom-0612.json + /tmp/bau/p3-a/aus/rt/a10-binom-0612.pdf (verlinkt); 17 Teilaufgaben, 55 Formeln, KaTeX-Fehler 0
+Grundfälle: 1, 2, 3, 4; ausgelagert: nichts
+
+Meldungen: 0
+
+Hinweis Initialen fehlen (--initialen "F. K."): Feld oben links bleibt leer
+Lesbarkeit a10-binom-0612.pdf (Schwellen vorläufig: Eintrag Median ≤ 8, max ≤ 12 · Satz ≤ 15 · Textwörter ≤ 120 · Textanteil ≤ 40 % · Wiederholung ≤ 2)
+S.1  Einträge 15 (Median 2, max 8) · Satz max 11 · Textwörter 53 · Formelstücke 16 · Skizzen 0 · Textanteil 77 % · Wiederholung 0 · 1 über
+S.2  Einträge 1 (Median 6, max 6) · Satz max 6 · Textwörter 6 · Formelstücke 5 · Skizzen 0 · Textanteil 55 % · Wiederholung 0 · 1 über
+S.3  Einträge 5 (Median 6, max 12) · Satz max 7 · Textwörter 31 · Formelstücke 6 · Skizzen 0 · Textanteil 84 % · Wiederholung 0 · 1 über
+S.4  Einträge 5 (Median 10, max 12) · Satz max 11 · Textwörter 40 · Formelstücke 6 · Skizzen 0 · Textanteil 87 % · Wiederholung 0 · 2 über
+TeX a10-binom-0612.tex: Textwörter 120, Formelstücke 25, Skizzen 1, Kästen 0, Tabellen 1, Textanteil 77 % (ohne Schwelle)
+Überschreitungen: 5
+  – S.1: Textanteil 76.8 % > 40 %
+  – S.2: Textanteil 54.5 % > 40 %
+  – S.3: Textanteil 83.8 % > 40 %
+  – S.4: Eintrag Median 10 > 8
+  – S.4: Textanteil 87.0 % > 40 %

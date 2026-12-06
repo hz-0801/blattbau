@@ -1,0 +1,57 @@
+Raumprüfung summen-faktorregel (Lösungsfassung; Zeile = 12 mm, Bedarf = Höhe der Musterlösung + 1,9 mm)
+
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| 1a | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 1b | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 2a | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 2b | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 2c | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 2d | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 3a | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 3b | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 3c | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 4a | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 4b | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 5a | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 5b | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 5c | 6 | 50.9 mm (5 Z.) | 1 | ok |
+| 6a | 2 | 5.8 mm (1 Z.) | 1 | ok |
+| 6b | 2 | 5.9 mm (1 Z.) | 1 | ok |
+| 7a | 2 | 11.7 mm (1 Z.) | 1 | ok |
+| 7b | 2 | 11.7 mm (1 Z.) | 1 | ok |
+| 7c | 4 | 31.3 mm (3 Z.) | 1 | ok |
+
+Wiederholung
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| Wa | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| Wb | 3 | 21.5 mm (2 Z.) | 1 | ok |
+
+summen-faktorregel.pdf: 5 Seiten (Einstieg 1, Arbeitsteil 4), 2 Läufe; Teilaufgaben je Seite des Arbeitsteils: S.1 1a 1b; S.2 2a 2b 2c 2d 3a 3b 3c; S.3 4a 4b 5a 5b 5c; S.4 6a 6b 7a 7b 7c
+summen-faktorregel: Lösungs-QR Seite 1 lesbar
+summen-faktorregel: Lösungs-QR Seite 2 lesbar
+summen-faktorregel-loesung.pdf: 5 Seiten, 2 Läufe
+summen-faktorregel-wiederholung.pdf: 1 Seite(n), Höhe 100 mm
+summen-faktorregel-wiederholung-loesung.pdf: 1 Seite(n), Höhe 100 mm
+Lösungsseite https://hz-0801.github.io/blattbau/r/#t=a11-ableitregeln-0612&s=5 (privat, nach r/t/ kopieren): /tmp/bau/p5-b/aus/rt/a11-ableitregeln-0612.json + /tmp/bau/p5-b/aus/rt/a11-ableitregeln-0612.pdf (verlinkt); 21 Teilaufgaben, 68 Formeln, KaTeX-Fehler 0
+Grundfälle: 2, 3, 4, 5; ausgelagert: nichts
+
+Meldungen: 1
+  – Wiederholung: 2 Aufgaben für Grundfälle in 4 Nummern
+
+Hinweis Initialen fehlen (--initialen "F. K."): Feld oben links bleibt leer
+Lesbarkeit summen-faktorregel.pdf (Schwellen vorläufig: Eintrag Median ≤ 8, max ≤ 12 · Satz ≤ 15 · Textwörter ≤ 120 · Textanteil ≤ 40 % · Wiederholung ≤ 2)
+S.1  Einträge 17 (Median 6, max 12) · Satz max 15 · Textwörter 96 · Formelstücke 23 · Skizzen 1 · Textanteil 74 % · Wiederholung 0 · 1 über
+S.2  Einträge 33 (Median 2, max 11) · Satz max 13 · Textwörter 107 · Formelstücke 24 · Skizzen 0 · Textanteil 82 % · Wiederholung 1 · 1 über
+S.3  Einträge 9 (Median 2, max 4) · Satz max 4 · Textwörter 19 · Formelstücke 7 · Skizzen 0 · Textanteil 73 % · Wiederholung 0 · 1 über
+S.4  Einträge 7 (Median 3, max 8) · Satz max 10 · Textwörter 31 · Formelstücke 9 · Skizzen 0 · Textanteil 78 % · Wiederholung 1 · 1 über
+S.5  Einträge 9 (Median 7, max 14) · Satz max 13 · Textwörter 72 · Formelstücke 10 · Skizzen 0 · Textanteil 88 % · Wiederholung 1 · 2 über
+TeX summen-faktorregel.tex: Textwörter 334, Formelstücke 67, Skizzen 3, Kästen 0, Tabellen 4, Textanteil 77 % (ohne Schwelle)
+Überschreitungen: 6
+  – S.1: Textanteil 74.4 % > 40 %
+  – S.2: Textanteil 81.7 % > 40 %
+  – S.3: Textanteil 73.1 % > 40 %
+  – S.4: Textanteil 77.5 % > 40 %
+  – S.5: Eintrag max 14 > 12
+  – S.5: Textanteil 87.8 % > 40 %

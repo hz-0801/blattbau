@@ -1,0 +1,45 @@
+Raumprüfung scheitelpunktform (Lösungsfassung; Zeile = 12 mm, Bedarf = Höhe der Musterlösung + 1,9 mm)
+
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| 1a | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 1b | 1 | 5.7 mm (1 Z.) | 0 | ok |
+| 4a | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 4b | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 5a | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 5b | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 5c | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 6a | 1 | 5.7 mm (1 Z.) | 0 | ok |
+| 7a | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 7b | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 2 | 1 | – | – | Augenmaß (vorab oder Skizze), nicht geprüft |
+| 3 | 1 | – | – | Augenmaß (vorab oder Skizze), nicht geprüft |
+
+scheitelpunktform.pdf: 5 Seiten (Einstieg 1, Arbeitsteil 4), 2 Läufe; Teilaufgaben je Seite des Arbeitsteils: S.1 1a 1b 2a 2b 2c 2d; S.2 3a 3b 3c 3d 4a 4b; S.3 5a 5b 5c 6a; S.4 7a 7b
+scheitelpunktform: Lösungs-QR Seite 1 lesbar
+scheitelpunktform: Lösungs-QR Seite 2 lesbar
+scheitelpunktform-loesung.pdf: 5 Seiten, 2 Läufe
+Beispiel: Skizze neben allem
+Lösungsseite https://hz-0801.github.io/blattbau/r/#t=a9-scheitel-0612 (privat, nach r/t/ kopieren): /tmp/bau/p2-a/aus/rt/a9-scheitel-0612.json + /tmp/bau/p2-a/aus/rt/a9-scheitel-0612.pdf (verlinkt); 18 Teilaufgaben, 38 Formeln, KaTeX-Fehler 0
+Grundfälle: 2, 3, 4, 5; ausgelagert: nichts
+
+Meldungen: 0
+
+Hinweis Initialen fehlen (--initialen "F. K."): Feld oben links bleibt leer
+Lesbarkeit scheitelpunktform.pdf (Schwellen vorläufig: Eintrag Median ≤ 8, max ≤ 12 · Satz ≤ 15 · Textwörter ≤ 120 · Textanteil ≤ 40 % · Wiederholung ≤ 2)
+S.1  Einträge 15 (Median 5, max 13) · Satz max 13 · Textwörter 76 · Formelstücke 31 · Skizzen 1 · Textanteil 65 % · Wiederholung 0 · 2 über
+S.2  Einträge 23 (Median 4, max 10) · Satz max 12 · Textwörter 89 · Formelstücke 24 · Skizzen 0 · Textanteil 79 % · Wiederholung 0 · 1 über
+S.3  Einträge 15 (Median 1, max 12) · Satz max 12 · Textwörter 61 · Formelstücke 53 · Skizzen 3 · Textanteil 42 % · Wiederholung 2 · 1 über
+S.4  Einträge 4 (Median 7.5, max 13) · Satz max 11 · Textwörter 30 · Formelstücke 7 · Skizzen 0 · Textanteil 81 % · Wiederholung 0 · 2 über
+S.5  Einträge 4 (Median 11, max 15) · Satz max 12 · Textwörter 43 · Formelstücke 7 · Skizzen 0 · Textanteil 86 % · Wiederholung 0 · 3 über
+TeX scheitelpunktform.tex: Textwörter 274, Formelstücke 102, Skizzen 6, Kästen 0, Tabellen 5, Textanteil 63 % (ohne Schwelle)
+Überschreitungen: 9
+  – S.1: Eintrag max 13 > 12
+  – S.1: Textanteil 65.0 % > 40 %
+  – S.2: Textanteil 78.8 % > 40 %
+  – S.3: Textanteil 42.4 % > 40 %
+  – S.4: Eintrag max 13 > 12
+  – S.4: Textanteil 81.1 % > 40 %
+  – S.5: Eintrag Median 11 > 8
+  – S.5: Eintrag max 15 > 12
+  – S.5: Textanteil 86.0 % > 40 %

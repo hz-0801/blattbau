@@ -1,0 +1,336 @@
+{
+ "feldform": "blockblatt 2",
+ "block": "binomische-formeln-rueckwaerts",
+ "art": "verfahren",
+ "wortlaut": "eigen",
+ "quelle": "Bestellung Nr. 7 (Kl. 10, Wiedereinstieg, binomische Formeln für die quadratische Ergänzung); alle Aufgaben eigen; ohne Gebietsdatei (aufgabenbank nicht lesbar)",
+ "lage": {
+  "situation": "Wiedereinstieg vor der quadratischen Ergänzung",
+  "niveau": "normal",
+  "klasse": "10"
+ },
+ "kopf": {
+  "titel": "Binomische Formeln – vorwärts, rückwärts, ergänzen"
+ },
+ "neu": [
+  "Bisher hast du mit den binomischen Formeln Klammern aufgelöst: $(x + 3)^2 = x^2 + 6x + 9$.",
+  "Jetzt liest du sie auch rückwärts und ergänzt, was zum Quadrat fehlt. Genau das brauchst du gleich für die \\textbf{quadratische Ergänzung}."
+ ],
+ "idee": {
+  "frage": "Aus $x^2 + 6x$ soll ein Quadrat werden. Was fehlt?",
+  "schritte": [
+   "$x^2$ ist ein Quadrat mit der Seite $x$.",
+   "$6x$ teilst du in zwei gleiche Streifen $3x$ und legst je einen an eine Seite.",
+   "In der Ecke fehlt ein kleines Quadrat: $3 \\cdot 3 = 9$.",
+   "Mit der Ecke ist es ein Quadrat mit der Seite $x + 3$: \\ $x^2 + 6x + 9 = (x + 3)^2$."
+  ],
+  "skizze_tikz": "\\begin{tikzpicture}[x=0.75cm,y=0.75cm]\n\\fill[black!8] (0,0) rectangle (3,3);\n\\draw[line width=0.8pt] (0,0) rectangle (3,3);\n\\node at (1.5,1.5) {$x^2$};\n\\draw[line width=0.8pt] (3,0) rectangle (4,3);\n\\node[rotate=90] at (3.5,1.5) {$3x$};\n\\draw[line width=0.8pt] (0,3) rectangle (3,4);\n\\node at (1.5,3.5) {$3x$};\n\\fill[black!25] (3,3) rectangle (4,4);\n\\draw[line width=0.8pt,dashed] (3,3) rectangle (4,4);\n\\node at (3.5,3.5) {$9$};\n\\draw[|<->|,line width=0.4pt] (0,-0.35) -- (3,-0.35) node[midway,below,font=\\small] {$x$};\n\\draw[|<->|,line width=0.4pt] (3,-0.35) -- (4,-0.35) node[midway,below,font=\\small] {$3$};\n\\draw[|<->|,line width=0.4pt] (-0.35,0) -- (-0.35,3) node[midway,left,font=\\small] {$x$};\n\\draw[|<->|,line width=0.4pt] (-0.35,3) -- (-0.35,4) node[midway,left,font=\\small] {$3$};\n\\node[right,font=\\small] at (4.15,3.5) {fehlt};\n\\end{tikzpicture}",
+  "quellen": "Ergänzen zum Quadrat am Flächenbild nach al-Chwarizmi (um 820), wie in den Schulbüchern Kl. 8/9 zur binomischen Formel und Kl. 9/10 zur quadratischen Ergänzung"
+ },
+ "woerter": [
+  {
+   "wort": "1. binomische Formel",
+   "schreibweise": "$(a + b)^2 = a^2 + 2ab + b^2$",
+   "bedeutung": "Quadrat einer Summe"
+  },
+  {
+   "wort": "2. binomische Formel",
+   "schreibweise": "$(a - b)^2 = a^2 - 2ab + b^2$",
+   "bedeutung": "Quadrat einer Differenz: die Mitte hat ein Minus"
+  },
+  {
+   "wort": "3. binomische Formel",
+   "schreibweise": "$(a + b)(a - b) = a^2 - b^2$",
+   "bedeutung": "Summe mal Differenz: keine Mitte"
+  },
+  {
+   "wort": "Mittelglied",
+   "schreibweise": "$2ab$",
+   "bedeutung": "das doppelte Produkt in der Mitte; aus ihm bekommst du $b$"
+  }
+ ],
+ "vorgehen": {
+  "titel": "Summe als Quadrat einer Klammer schreiben",
+  "etappen": [
+   {
+    "name": "a finden",
+    "text": "vorderes Quadrat $a^2$ ansehen: Was ergibt quadriert diesen Term?"
+   },
+   {
+    "name": "b finden",
+    "text": "Mittelglied durch $2a$ teilen; das Vorzeichen der Mitte merken"
+   },
+   {
+    "name": "prüfen",
+    "text": "$b^2$ ausrechnen und mit dem hinteren Glied vergleichen"
+   },
+   {
+    "name": "Klammer",
+    "text": "Mitte plus: $(a + b)^2$, \\ Mitte minus: $(a - b)^2$"
+   }
+  ],
+  "schluss": "Ist $b^2$ nicht das hintere Glied, ist der Term kein Quadrat. Fehlt das hintere Glied, ergänzt du $b^2$."
+ },
+ "beispiel": {
+  "aufgabe": "Schreibe $4x^2 - 12x + 9$ als Quadrat einer Klammer.",
+  "zeilen": [
+   {
+    "etappe": "a finden",
+    "tex": "4x^2 = (2x)^2",
+    "vermerk": "$a = 2x$"
+   },
+   {
+    "etappe": "b finden",
+    "tex": "b = 12x : (2 \\cdot 2x) = 3",
+    "vermerk": "Mitte minus"
+   },
+   {
+    "etappe": "prüfen",
+    "tex": "b^2 = 3^2 = 9",
+    "vermerk": "hinten steht $9$: passt"
+   },
+   {
+    "etappe": "Klammer",
+    "tex": "4x^2 - 12x + 9 = (2x - 3)^2"
+   }
+  ],
+  "antwort": "$4x^2 - 12x + 9 = (2x - 3)^2$, die 2. binomische Formel rückwärts."
+ },
+ "aufgaben": [
+  {
+   "nr": 1,
+   "ort": "vorab",
+   "kopf": "Das brauchst du gleich.",
+   "teile_nebeneinander": true,
+   "raum": 2,
+   "teile": [
+    {
+     "text": "$(3x)^2$",
+     "ergebnis": "$9x^2$"
+    },
+    {
+     "text": "$(-5)^2$",
+     "ergebnis": "$25$"
+    },
+    {
+     "text": "$2 \\cdot x \\cdot 7$",
+     "ergebnis": "$14x$"
+    },
+    {
+     "text": "$(\\ldots)^2 = 16x^2$",
+     "ergebnis": "$4x$"
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "ort": "uebung",
+   "kopf": "Löse die Klammern auf.",
+   "teile": [
+    {
+     "text": "$(x + 4)^2$",
+     "grundfall": true,
+     "musterloesung": [
+      "(x + 4)^2 &= x^2 + 2 \\cdot x \\cdot 4 + 4^2",
+      "&= x^2 + 8x + 16"
+     ],
+     "ergebnis": "$x^2 + 8x + 16$"
+    },
+    {
+     "text": "$(x - 5)^2$",
+     "grundfall": true,
+     "musterloesung": [
+      "(x - 5)^2 &= x^2 - 2 \\cdot x \\cdot 5 + 5^2",
+      "&= x^2 - 10x + 25"
+     ],
+     "ergebnis": "$x^2 - 10x + 25$"
+    },
+    {
+     "text": "$(x + 6)(x - 6)$",
+     "grundfall": true,
+     "musterloesung": [
+      "(x + 6)(x - 6) &= x^2 - 6^2",
+      "&= x^2 - 36"
+     ],
+     "ergebnis": "$x^2 - 36$"
+    },
+    {
+     "text": "$(3x + 2)^2$",
+     "musterloesung": [
+      "(3x + 2)^2 &= (3x)^2 + 2 \\cdot 3x \\cdot 2 + 2^2",
+      "&= 9x^2 + 12x + 4"
+     ],
+     "ergebnis": "$9x^2 + 12x + 4$"
+    },
+    {
+     "text": "Lena rechnet $(x + 7)^2 = x^2 + 49$. Finde den Fehler und rechne richtig.",
+     "musterloesung": [
+      "&\\text{Das Mittelglied } 2 \\cdot x \\cdot 7 = 14x \\text{ fehlt.}",
+      "(x + 7)^2 &= x^2 + 14x + 49"
+     ],
+     "ergebnis": "Mittelglied fehlt; $x^2 + 14x + 49$"
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "ort": "uebung",
+   "kopf": "Schreibe als Quadrat einer Klammer oder als Produkt.",
+   "teile": [
+    {
+     "text": "$x^2 + 10x + 25$",
+     "grundfall": true,
+     "musterloesung": [
+      "a &= x, \\quad b = 10x : 2x = 5, \\quad b^2 = 25",
+      "x^2 + 10x + 25 &= (x + 5)^2"
+     ],
+     "ergebnis": "$(x + 5)^2$"
+    },
+    {
+     "text": "$x^2 - 8x + 16$",
+     "grundfall": true,
+     "musterloesung": [
+      "a &= x, \\quad b = 8x : 2x = 4, \\quad b^2 = 16",
+      "x^2 - 8x + 16 &= (x - 4)^2"
+     ],
+     "ergebnis": "$(x - 4)^2$"
+    },
+    {
+     "text": "$x^2 - 49$",
+     "grundfall": true,
+     "musterloesung": [
+      "x^2 - 49 &= x^2 - 7^2",
+      "&= (x + 7)(x - 7)"
+     ],
+     "ergebnis": "$(x + 7)(x - 7)$"
+    },
+    {
+     "text": "$25x^2 - 30x + 9$",
+     "musterloesung": [
+      "a &= 5x, \\quad b = 30x : 10x = 3, \\quad b^2 = 9",
+      "25x^2 - 30x + 9 &= (5x - 3)^2"
+     ],
+     "ergebnis": "$(5x - 3)^2$"
+    },
+    {
+     "text": "Ist $x^2 + 6x + 4$ das Quadrat einer Klammer? Begründe.",
+     "musterloesung": [
+      "a &= x, \\quad b = 6x : 2x = 3, \\quad b^2 = 9",
+      "&\\text{Hinten steht } 4 \\ne 9\\text{: kein Quadrat.}"
+     ],
+     "ergebnis": "nein, $b^2 = 9 \\ne 4$"
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "ort": "uebung",
+   "kopf": "Ergänze so, dass ein Quadrat entsteht.",
+   "teile": [
+    {
+     "text": "$x^2 + 6x + \\square = (x + \\square)^2$",
+     "grundfall": true,
+     "musterloesung": [
+      "b &= 6x : 2x = 3, \\quad b^2 = 9",
+      "x^2 + 6x + 9 &= (x + 3)^2"
+     ],
+     "ergebnis": "$9$; $(x + 3)^2$"
+    },
+    {
+     "text": "$x^2 - 14x + \\square = (x - \\square)^2$",
+     "grundfall": true,
+     "musterloesung": [
+      "b &= 14x : 2x = 7, \\quad b^2 = 49",
+      "x^2 - 14x + 49 &= (x - 7)^2"
+     ],
+     "ergebnis": "$49$; $(x - 7)^2$"
+    },
+    {
+     "text": "$x^2 + \\square + 36 = (x + \\square)^2$",
+     "musterloesung": [
+      "b^2 &= 36, \\quad b = 6, \\quad 2ab = 2 \\cdot x \\cdot 6 = 12x",
+      "x^2 + 12x + 36 &= (x + 6)^2"
+     ],
+     "ergebnis": "$12x$; $(x + 6)^2$"
+    },
+    {
+     "text": "$x^2 + 5x + \\square = (x + \\square)^2$",
+     "stern": true,
+     "musterloesung": [
+      "b &= 5x : 2x = 2{,}5, \\quad b^2 = 6{,}25",
+      "x^2 + 5x + 6{,}25 &= (x + 2{,}5)^2"
+     ],
+     "ergebnis": "$6{,}25$; $(x + 2{,}5)^2$"
+    },
+    {
+     "text": "$9x^2 - 24x + \\square = (\\square - \\square)^2$",
+     "stern": true,
+     "musterloesung": [
+      "a &= 3x, \\quad b = 24x : 6x = 4, \\quad b^2 = 16",
+      "9x^2 - 24x + 16 &= (3x - 4)^2"
+     ],
+     "ergebnis": "$16$; $(3x - 4)^2$"
+    }
+   ]
+  }
+ ],
+ "wozu": {
+  "nr": 5,
+  "titel": "Wozu das Ganze?",
+  "hinter_qr": false,
+  "text": "Das ist der erste Schritt der quadratischen Ergänzung: Was zum Quadrat fehlt, addierst du und ziehst es gleich wieder ab.\n\\[ x^2 + 6x + 5 = \\underbrace{x^2 + 6x + 9}_{(x + 3)^2} - 9 + 5 = (x + 3)^2 - 4 \\]",
+  "teile": [
+   {
+    "text": "Schreibe genauso $x^2 + 8x + 10$ als Quadrat einer Klammer plus eine Zahl.",
+    "musterloesung": [
+     "x^2 + 8x + 10 &= x^2 + 8x + 16 - 16 + 10",
+     "&= (x + 4)^2 - 6"
+    ],
+    "ergebnis": "$(x + 4)^2 - 6$"
+   },
+   {
+    "text": "Hat die Gleichung $x^2 - 10x + 30 = 0$ eine Lösung? Schreibe die linke Seite genauso um und entscheide.",
+    "musterloesung": [
+     "x^2 - 10x + 30 &= x^2 - 10x + 25 - 25 + 30",
+     "&= (x - 5)^2 + 5",
+     "&\\text{Ein Quadrat ist nie negativ, also } (x - 5)^2 + 5 \\ge 5\\text{.}",
+     "&\\text{Die linke Seite wird nie } 0\\text{: keine Lösung.}"
+    ],
+    "ergebnis": "nein, $(x - 5)^2 + 5 \\ge 5$"
+   }
+  ]
+ },
+ "wiederholung": {
+  "nebeneinander": true,
+  "teile": [
+   {
+    "grundfall": true,
+    "text": "Löse auf: $(x - 3)^2$",
+    "musterloesung": [
+     "(x - 3)^2 &= x^2 - 6x + 9"
+    ],
+    "ergebnis": "$x^2 - 6x + 9$",
+    "raum": 3
+   },
+   {
+    "grundfall": true,
+    "text": "Als Quadrat: $x^2 + 12x + 36$",
+    "musterloesung": [
+     "b &= 12x : 2x = 6",
+     "&= (x + 6)^2"
+    ],
+    "ergebnis": "$(x + 6)^2$",
+    "raum": 3
+   },
+   {
+    "grundfall": true,
+    "text": "Ergänze: $x^2 - 4x + \\square = (x - \\square)^2$",
+    "musterloesung": [
+     "b &= 4x : 2x = 2, \\ b^2 = 4"
+    ],
+    "ergebnis": "$4$; $(x - 2)^2$",
+    "raum": 3
+   }
+  ]
+ }
+}

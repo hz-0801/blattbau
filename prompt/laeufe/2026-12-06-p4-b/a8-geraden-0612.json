@@ -1,0 +1,322 @@
+{
+ "feldform": "blockblatt 2",
+ "block": "a8-geraden-0612",
+ "art": "verfahren",
+ "wortlaut": "eigen",
+ "quelle": "Bestellung Nr. 12, Test lineare Funktionen Kl. 8; Aufgaben eigen, ohne Gebietsdatei",
+ "lage": {
+  "situation": "Test am Donnerstag",
+  "niveau": "normal",
+  "klasse": "8 Oberschule"
+ },
+ "kopf": {
+  "titel": "Lineare Funktionen: Gerade lesen, zeichnen, Punktprobe"
+ },
+ "woerter": [
+  {
+   "wort": "Funktionsgleichung",
+   "schreibweise": "$y = mx + n$",
+   "bedeutung": "gehört zu jeder Geraden, die nicht senkrecht ist"
+  },
+  {
+   "wort": "Steigung $m$",
+   "schreibweise": "$m = \\dfrac{\\Delta y}{\\Delta x}$",
+   "bedeutung": "Zahl bei $x$: wie viel es nach oben (+) oder unten ($-$) geht, wenn man $1$ nach rechts geht"
+  },
+  {
+   "wort": "$y$-Achsenabschnitt $n$",
+   "schreibweise": "$P(0\\,|\\,n)$",
+   "bedeutung": "Zahl allein: dort schneidet die Gerade die $y$-Achse (der Start)"
+  },
+  {
+   "wort": "Punktprobe",
+   "bedeutung": "$x$- und $y$-Wert des Punktes in die Gleichung einsetzen: stimmt sie, liegt der Punkt auf der Geraden"
+  }
+ ],
+ "vorgehen": {
+  "titel": "Gerade $y = mx + n$ zeichnen",
+  "etappen": [
+   {
+    "name": "ablesen",
+    "text": "$m$ und $n$ aus der Gleichung ablesen"
+   },
+   {
+    "name": "Punkte",
+    "text": "$P(0\\,|\\,n)$ eintragen, von dort mit dem Steigungsdreieck zum zweiten Punkt"
+   },
+   {
+    "name": "ziehen",
+    "text": "Gerade durch beide Punkte, über das Gitter hinaus; ein dritter Punkt prüft sie"
+   }
+  ],
+  "schluss": "$m$: wie steil, hoch nach rechts $+$, runter $-$. \\ $n$: Start auf der $y$-Achse."
+ },
+ "beispiel": {
+  "aufgabe": "Zeichne die Gerade $y = -2x + 3$.",
+  "gegeben": "$y = -2x + 3$",
+  "gesucht": "Gerade im Koordinatensystem",
+  "zeilen": [
+   {
+    "etappe": "ablesen",
+    "tex": "m = -2,\\quad n = 3"
+   },
+   {
+    "etappe": "Punkte",
+    "tex": "P(0\\,|\\,n) = P(0\\,|\\,3)",
+    "vermerk": "Start auf der $y$-Achse"
+   },
+   {
+    "etappe": "Punkte",
+    "tex": "m = \\dfrac{-2}{1}",
+    "vermerk": "$1$ nach rechts, $2$ nach unten"
+   },
+   {
+    "etappe": "Punkte",
+    "tex": "Q = (0 + 1\\,|\\,3 - 2) = (1\\,|\\,1)"
+   },
+   {
+    "etappe": "ziehen",
+    "tex": "\\text{Probe, } x = 2:\\ y = -2 \\cdot 2 + 3 = -1",
+    "vermerk": "dritter Punkt $R(2\\,|\\,-1)$"
+   }
+  ],
+  "antwort": "Die Gerade geht durch $P(0\\,|\\,3)$ und $Q(1\\,|\\,1)$ und fällt nach rechts.",
+  "skizze_tikz": "\\begin{tikzpicture}[x=0.5cm,y=0.5cm]\n\\draw[mbgitter,line width=0.3pt] (-2,-2) grid (4,5);\n\\draw[->,line width=0.6pt] (-2,0) -- (4.5,0) node[right,font=\\small] {$x$};\n\\draw[->,line width=0.6pt] (0,-2) -- (0,5.5) node[above,font=\\small] {$y$};\n\\draw (-2,0.1) -- (-2,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$-2$};\n\\draw (-1,0.1) -- (-1,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$-1$};\n\\draw (1,0.1) -- (1,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$1$};\n\\draw (2,0.1) -- (2,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$2$};\n\\draw (3,0.1) -- (3,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$3$};\n\\draw (4,0.1) -- (4,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$4$};\n\\draw (0.1,-2) -- (-0.1,-2) node[left,font=\\scriptsize,inner sep=1pt] {$-2$};\n\\draw (0.1,-1) -- (-0.1,-1) node[left,font=\\scriptsize,inner sep=1pt] {$-1$};\n\\draw (0.1,1) -- (-0.1,1) node[left,font=\\scriptsize,inner sep=1pt] {$1$};\n\\draw (0.1,2) -- (-0.1,2) node[left,font=\\scriptsize,inner sep=1pt] {$2$};\n\\draw (0.1,3) -- (-0.1,3) node[left,font=\\scriptsize,inner sep=1pt] {$3$};\n\\draw (0.1,4) -- (-0.1,4) node[left,font=\\scriptsize,inner sep=1pt] {$4$};\n\\draw (0.1,5) -- (-0.1,5) node[left,font=\\scriptsize,inner sep=1pt] {$5$};\n\\draw[line width=1pt,domain=-0.8:2.4] plot (\\x,{-2*\\x+3});\n\\fill (0,3) circle (1.7pt) node[above right,font=\\scriptsize] {$P$};\n\\fill (1,1) circle (1.7pt) node[above right,font=\\scriptsize] {$Q$};\n\\draw[dotted,line width=0.8pt] (0,3) -- (1,3) -- (1,1);\n\\node[above,font=\\scriptsize] at (0.5,3) {$1$}; \\node[right,font=\\scriptsize] at (1,2) {$-2$};\n\\end{tikzpicture}"
+ },
+ "aufgaben": [
+  {
+   "nr": 1,
+   "ort": "vorab",
+   "kopf": "Das brauchst du gleich.",
+   "teile": [
+    {
+     "text": "Für $f(x) = 2x - 3$: Berechne $f(4)$.",
+     "ergebnis": "$f(4) = 5$",
+     "musterloesung": [
+      "f(4) &= 2 \\cdot 4 - 3",
+      "&= 5"
+     ]
+    },
+    {
+     "text": "Der Punkt $P(3\\,|\\,5)$: Welche Zahl ist der $x$-Wert, welche der $y$-Wert?",
+     "ergebnis": "$x = 3$, $y = 5$",
+     "musterloesung_text": "$x = 3$ (steht vorn), $y = 5$ (steht hinten)",
+     "raum": 1
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "kopf": "Lies ab: Welche Zahl ist $m$, welche ist $n$?",
+   "teile": [
+    {
+     "text": "$y = 3x + 2$",
+     "ergebnis": "$m = 3$, $n = 2$",
+     "musterloesung_text": "$m = 3$ steht bei $x$, $n = 2$ steht allein",
+     "grundfall": true,
+     "raum": 1
+    },
+    {
+     "text": "$y = -x + 5$",
+     "ergebnis": "$m = -1$, $n = 5$",
+     "musterloesung_text": "$m = -1$ (denn $-x = -1 \\cdot x$), $n = 5$",
+     "grundfall": true,
+     "raum": 1
+    },
+    {
+     "text": "$y = \\tfrac{1}{2}x - 4$",
+     "ergebnis": "$m = \\tfrac{1}{2}$, $n = -4$",
+     "musterloesung_text": "$m = \\tfrac{1}{2}$, $n = -4$ (das Minus gehört zur 4)",
+     "grundfall": true,
+     "raum": 1
+    },
+    {
+     "text": "$y = 4x$",
+     "ergebnis": "$m = 4$, $n = 0$",
+     "musterloesung_text": "$m = 4$, $n = 0$ (keine Zahl allein: nichts dazu)",
+     "grundfall": true,
+     "raum": 1
+    },
+    {
+     "text": "$y = -2 + 3x$",
+     "ergebnis": "$m = 3$, $n = -2$",
+     "musterloesung_text": "$m = 3$ (bei $x$), $n = -2$ – die Reihenfolge ändert nichts",
+     "raum": 1
+    }
+   ],
+   "teile_nebeneinander": false
+  },
+  {
+   "nr": 3,
+   "kopf": "Im Koordinatensystem sind die Geraden $g$ und $h$ gezeichnet.",
+   "skizze_tikz": "\\begin{tikzpicture}[x=0.55cm,y=0.55cm]\n\\draw[mbgitter,line width=0.3pt] (-2,-2) grid (5,6);\n\\draw[->,line width=0.6pt] (-2,0) -- (5.5,0) node[right,font=\\small] {$x$};\n\\draw[->,line width=0.6pt] (0,-2) -- (0,6.5) node[above,font=\\small] {$y$};\n\\draw (-2,0.1) -- (-2,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$-2$};\n\\draw (-1,0.1) -- (-1,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$-1$};\n\\draw (1,0.1) -- (1,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$1$};\n\\draw (2,0.1) -- (2,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$2$};\n\\draw (3,0.1) -- (3,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$3$};\n\\draw (4,0.1) -- (4,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$4$};\n\\draw (5,0.1) -- (5,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$5$};\n\\draw (0.1,-2) -- (-0.1,-2) node[left,font=\\scriptsize,inner sep=1pt] {$-2$};\n\\draw (0.1,-1) -- (-0.1,-1) node[left,font=\\scriptsize,inner sep=1pt] {$-1$};\n\\draw (0.1,1) -- (-0.1,1) node[left,font=\\scriptsize,inner sep=1pt] {$1$};\n\\draw (0.1,2) -- (-0.1,2) node[left,font=\\scriptsize,inner sep=1pt] {$2$};\n\\draw (0.1,3) -- (-0.1,3) node[left,font=\\scriptsize,inner sep=1pt] {$3$};\n\\draw (0.1,4) -- (-0.1,4) node[left,font=\\scriptsize,inner sep=1pt] {$4$};\n\\draw (0.1,5) -- (-0.1,5) node[left,font=\\scriptsize,inner sep=1pt] {$5$};\n\\draw (0.1,6) -- (-0.1,6) node[left,font=\\scriptsize,inner sep=1pt] {$6$};\n\\draw[line width=1pt,domain=-1.4:2.6] plot (\\x,{2*\\x+1}) node[right,font=\\small] {$g$};\n\\draw[line width=1pt,domain=-1.5:5] plot (\\x,{-0.5*\\x+3}) node[above right,font=\\small,yshift=-2pt] {$h$};\n\\fill (0,1) circle (1.5pt) (1,3) circle (1.5pt) (0,3) circle (1.5pt) (2,2) circle (1.5pt) (4,1) circle (1.5pt);\n\\end{tikzpicture}",
+   "teile": [
+    {
+     "text": "Lies $n$ für $g$ ab. Wo schneidet $g$ die $y$-Achse?",
+     "ergebnis": "$n = 1$",
+     "musterloesung_text": "$g$ schneidet die $y$-Achse bei $1$: $n = 1$",
+     "grundfall": true,
+     "raum": 1
+    },
+    {
+     "text": "Lies $m$ für $g$ ab: Von einem Punkt $1$ nach rechts – wie viel nach oben oder unten?",
+     "ergebnis": "$m = 2$",
+     "musterloesung": [
+      "m &= \\dfrac{\\Delta y}{\\Delta x} = \\dfrac{2}{1} = 2"
+     ],
+     "grundfall": true,
+     "raum": 1
+    },
+    {
+     "text": "Gib die Gleichung von $g$ an.",
+     "ergebnis": "$y = 2x + 1$",
+     "musterloesung_text": "$y = 2x + 1$",
+     "grundfall": true,
+     "raum": 1
+    },
+    {
+     "text": "Gib die Gleichung von $h$ an.",
+     "ergebnis": "$y = -\\tfrac{1}{2}x + 3$",
+     "musterloesung": [
+      "n &= 3",
+      "m &= \\dfrac{-1}{2} = -\\dfrac{1}{2}",
+      "y &= -\\dfrac{1}{2}x + 3"
+     ],
+     "raum": 3
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "kopf": "Zeichne die Gerade in das Koordinatensystem.",
+   "teile": [
+    {
+     "text": "$y = 2x - 1$",
+     "ergebnis": "$(0|-1)$, $(1|1)$",
+     "musterloesung_text": "$n = -1$: Start bei $(0\\,|\\,-1)$. $m = 2 = \\frac{2}{1}$: $1$ nach rechts, $2$ nach oben zu $(1\\,|\\,1)$. Gerade durch beide Punkte.",
+     "grundfall": true,
+     "skizze_tikz": "\\begin{tikzpicture}[x=0.5cm,y=0.5cm]\n\\draw[mbgitter,line width=0.3pt] (-3,-4) grid (5,4);\n\\draw[->,line width=0.6pt] (-3,0) -- (5.5,0) node[right,font=\\small] {$x$};\n\\draw[->,line width=0.6pt] (0,-4) -- (0,4.5) node[above,font=\\small] {$y$};\n\\draw (-3,0.1) -- (-3,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$-3$};\n\\draw (-2,0.1) -- (-2,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$-2$};\n\\draw (-1,0.1) -- (-1,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$-1$};\n\\draw (1,0.1) -- (1,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$1$};\n\\draw (2,0.1) -- (2,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$2$};\n\\draw (3,0.1) -- (3,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$3$};\n\\draw (4,0.1) -- (4,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$4$};\n\\draw (5,0.1) -- (5,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$5$};\n\\draw (0.1,-4) -- (-0.1,-4) node[left,font=\\scriptsize,inner sep=1pt] {$-4$};\n\\draw (0.1,-3) -- (-0.1,-3) node[left,font=\\scriptsize,inner sep=1pt] {$-3$};\n\\draw (0.1,-2) -- (-0.1,-2) node[left,font=\\scriptsize,inner sep=1pt] {$-2$};\n\\draw (0.1,-1) -- (-0.1,-1) node[left,font=\\scriptsize,inner sep=1pt] {$-1$};\n\\draw (0.1,1) -- (-0.1,1) node[left,font=\\scriptsize,inner sep=1pt] {$1$};\n\\draw (0.1,2) -- (-0.1,2) node[left,font=\\scriptsize,inner sep=1pt] {$2$};\n\\draw (0.1,3) -- (-0.1,3) node[left,font=\\scriptsize,inner sep=1pt] {$3$};\n\\draw (0.1,4) -- (-0.1,4) node[left,font=\\scriptsize,inner sep=1pt] {$4$};\n\n\\end{tikzpicture}",
+     "raum": 0
+    },
+    {
+     "text": "$y = -x + 3$",
+     "ergebnis": "$(0|3)$, $(1|2)$",
+     "musterloesung_text": "$n = 3$: Start bei $(0\\,|\\,3)$. $m = -1 = \\frac{-1}{1}$: $1$ nach rechts, $1$ nach unten zu $(1\\,|\\,2)$. Gerade durch beide Punkte.",
+     "grundfall": true,
+     "skizze_tikz": "\\begin{tikzpicture}[x=0.5cm,y=0.5cm]\n\\draw[mbgitter,line width=0.3pt] (-3,-4) grid (5,4);\n\\draw[->,line width=0.6pt] (-3,0) -- (5.5,0) node[right,font=\\small] {$x$};\n\\draw[->,line width=0.6pt] (0,-4) -- (0,4.5) node[above,font=\\small] {$y$};\n\\draw (-3,0.1) -- (-3,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$-3$};\n\\draw (-2,0.1) -- (-2,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$-2$};\n\\draw (-1,0.1) -- (-1,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$-1$};\n\\draw (1,0.1) -- (1,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$1$};\n\\draw (2,0.1) -- (2,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$2$};\n\\draw (3,0.1) -- (3,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$3$};\n\\draw (4,0.1) -- (4,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$4$};\n\\draw (5,0.1) -- (5,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$5$};\n\\draw (0.1,-4) -- (-0.1,-4) node[left,font=\\scriptsize,inner sep=1pt] {$-4$};\n\\draw (0.1,-3) -- (-0.1,-3) node[left,font=\\scriptsize,inner sep=1pt] {$-3$};\n\\draw (0.1,-2) -- (-0.1,-2) node[left,font=\\scriptsize,inner sep=1pt] {$-2$};\n\\draw (0.1,-1) -- (-0.1,-1) node[left,font=\\scriptsize,inner sep=1pt] {$-1$};\n\\draw (0.1,1) -- (-0.1,1) node[left,font=\\scriptsize,inner sep=1pt] {$1$};\n\\draw (0.1,2) -- (-0.1,2) node[left,font=\\scriptsize,inner sep=1pt] {$2$};\n\\draw (0.1,3) -- (-0.1,3) node[left,font=\\scriptsize,inner sep=1pt] {$3$};\n\\draw (0.1,4) -- (-0.1,4) node[left,font=\\scriptsize,inner sep=1pt] {$4$};\n\n\\end{tikzpicture}",
+     "raum": 0
+    },
+    {
+     "text": "$y = \\tfrac{1}{2}x + 1$",
+     "ergebnis": "$(0|1)$, $(2|2)$",
+     "musterloesung_text": "$n = 1$: Start bei $(0\\,|\\,1)$. $m = \\frac{1}{2}$: $2$ nach rechts, $1$ nach oben zu $(2\\,|\\,2)$. Gerade durch beide Punkte.",
+     "skizze_tikz": "\\begin{tikzpicture}[x=0.5cm,y=0.5cm]\n\\draw[mbgitter,line width=0.3pt] (-3,-4) grid (5,4);\n\\draw[->,line width=0.6pt] (-3,0) -- (5.5,0) node[right,font=\\small] {$x$};\n\\draw[->,line width=0.6pt] (0,-4) -- (0,4.5) node[above,font=\\small] {$y$};\n\\draw (-3,0.1) -- (-3,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$-3$};\n\\draw (-2,0.1) -- (-2,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$-2$};\n\\draw (-1,0.1) -- (-1,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$-1$};\n\\draw (1,0.1) -- (1,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$1$};\n\\draw (2,0.1) -- (2,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$2$};\n\\draw (3,0.1) -- (3,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$3$};\n\\draw (4,0.1) -- (4,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$4$};\n\\draw (5,0.1) -- (5,-0.1) node[below,font=\\scriptsize,inner sep=1pt] {$5$};\n\\draw (0.1,-4) -- (-0.1,-4) node[left,font=\\scriptsize,inner sep=1pt] {$-4$};\n\\draw (0.1,-3) -- (-0.1,-3) node[left,font=\\scriptsize,inner sep=1pt] {$-3$};\n\\draw (0.1,-2) -- (-0.1,-2) node[left,font=\\scriptsize,inner sep=1pt] {$-2$};\n\\draw (0.1,-1) -- (-0.1,-1) node[left,font=\\scriptsize,inner sep=1pt] {$-1$};\n\\draw (0.1,1) -- (-0.1,1) node[left,font=\\scriptsize,inner sep=1pt] {$1$};\n\\draw (0.1,2) -- (-0.1,2) node[left,font=\\scriptsize,inner sep=1pt] {$2$};\n\\draw (0.1,3) -- (-0.1,3) node[left,font=\\scriptsize,inner sep=1pt] {$3$};\n\\draw (0.1,4) -- (-0.1,4) node[left,font=\\scriptsize,inner sep=1pt] {$4$};\n\n\\end{tikzpicture}",
+     "raum": 0
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "kopf": "Liegt der Punkt auf der Geraden? Mache die Punktprobe.",
+   "teile": [
+    {
+     "text": "$y = 2x + 1$, \\ $P(3\\,|\\,7)$",
+     "ergebnis": "ja",
+     "musterloesung": [
+      "2 \\cdot 3 + 1 &= 7",
+      "7 &= 7 \\ \\checkmark"
+     ],
+     "grundfall": true,
+     "raum": 2
+    },
+    {
+     "text": "$y = -x + 4$, \\ $P(2\\,|\\,3)$",
+     "ergebnis": "nein",
+     "musterloesung": [
+      "-2 + 4 &= 2",
+      "2 &\\neq 3"
+     ],
+     "grundfall": true
+    },
+    {
+     "text": "$y = \\tfrac{1}{2}x - 1$, \\ $P(6\\,|\\,2)$",
+     "ergebnis": "ja",
+     "musterloesung": [
+      "\\tfrac{1}{2} \\cdot 6 - 1 &= 2",
+      "2 &= 2 \\ \\checkmark"
+     ]
+    },
+    {
+     "text": "$y = 2x - 4$, \\ $P(-1\\,|\\,-6)$",
+     "ergebnis": "ja",
+     "musterloesung": [
+      "2 \\cdot (-1) - 4 &= -6",
+      "-6 &= -6 \\ \\checkmark"
+     ]
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "kopf": "Der Punkt liegt auf der Geraden. Berechne die fehlende Koordinate.",
+   "teile": [
+    {
+     "text": "$y = \\tfrac{1}{2}x + 3$, \\ $P(4\\,|\\,\\ \\ )$",
+     "ergebnis": "$y = 5$",
+     "musterloesung": [
+      "y &= \\tfrac{1}{2} \\cdot 4 + 3",
+      "&= 5"
+     ]
+    },
+    {
+     "text": "$y = 2x + 1$, \\ $Q(\\ \\ \\,|\\,7)$",
+     "ergebnis": "$x = 3$",
+     "musterloesung": [
+      "7 &= 2x + 1 \\qquad \\mid -1",
+      "6 &= 2x \\qquad \\mid :2",
+      "3 &= x"
+     ]
+    }
+   ],
+   "hinter_qr": false
+  },
+  {
+   "nr": 7,
+   "kopf": "Schreibe die Gleichung $y = mx + n$ auf.",
+   "teile": [
+    {
+     "text": "Die Gerade schneidet die $y$-Achse bei $4$. Von dort geht es $1$ nach rechts und $3$ nach oben.",
+     "ergebnis": "$y = 3x + 4$",
+     "musterloesung_text": "$n = 4$, $m = \\frac{3}{1} = 3$: $y = 3x + 4$"
+    },
+    {
+     "text": "Mia schreibt zur Geraden durch $(0\\,|\\,2)$ mit Steigung $5$ die Gleichung $y = 2x + 5$. Was ist falsch? Berichtige.",
+     "ergebnis": "$y = 5x + 2$",
+     "musterloesung_text": "$m$ und $n$ vertauscht: Steigung $5 = m$, $(0\\,|\\,2)$ gibt $n = 2$. Richtig: $y = 5x + 2$."
+    }
+   ],
+   "hinter_qr": false
+  }
+ ],
+ "wozu": {
+  "nr": 8,
+  "titel": "Wozu das Ganze?",
+  "text": "Ein Taxi kostet $3$ € Grundgebühr und $2$ € je Kilometer. Für $x$ Kilometer zahlt man $y$ Euro.",
+  "hinter_qr": false,
+  "teile": [
+   {
+    "text": "Schreibe die Gleichung $y = mx + n$ auf. Was bedeutet $m$, was $n$?",
+    "ergebnis": "$y = 2x + 3$",
+    "musterloesung_text": "$m = 2$: Euro je Kilometer, $n = 3$: Grundgebühr (Preis bei $0$ km). $y = 2x + 3$"
+   },
+   {
+    "text": "Der Fahrer verlangt für $5$ km genau $12$ €. Stimmt das? Mache die Punktprobe mit $P(5\\,|\\,12)$.",
+    "ergebnis": "nein, es wären $13$ €",
+    "musterloesung": [
+     "2 \\cdot 5 + 3 &= 13",
+     "13 &\\neq 12"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,337 @@
+{
+ "feldform": "blockblatt 2",
+ "block": "summen-faktorregel",
+ "art": "verfahren",
+ "wortlaut": "eigen",
+ "quelle": "Bestellung Nr. 5 (Klasse 11, Fortsetzung, mit Wiederholung); Wortlaut eigen; keine Gebietsdatei einsehbar",
+ "lage": {
+  "situation": "Fortsetzung",
+  "niveau": "normal",
+  "klasse": "11"
+ },
+ "kennung": "a11-ableitregeln-0612",
+ "kopf": {
+  "titel": "Faktor- und Summenregel"
+ },
+ "neu": [
+  "Bisher hast du Potenzen wie $x^5$ mit der Potenzregel abgeleitet: $(x^n)' = n\\,x^{n-1}$.",
+  "Jetzt stehen Zahlen vor den Potenzen und mehrere Terme hängen zusammen, etwa $4x^3 - 5x^2 + 3x - 7$. Die \\textbf{Faktorregel} und die \\textbf{Summenregel} leiten solche Terme Stück für Stück ab."
+ ],
+ "idee": {
+  "frage": "Die Parabeln $g(x) = x^2$ und $f(x) = 2x^2$ liegen übereinander. Wie steil ist jede bei $x = 1$?",
+  "schritte": [
+   "Bei $x = 1$ hat $g$ die Steigung $g'(1) = 2$ (Potenzregel).",
+   "$f$ ist an jeder Stelle doppelt so hoch wie $g$ – und genau doppelt so steil: $f'(1) = 2 \\cdot 2 = 4$. Der Faktor $2$ bleibt beim Ableiten stehen.",
+   "Besteht ein Term aus Summanden, steigt er so steil wie die Steigungen der Summanden zusammen: Du leitest jeden Summanden für sich ab."
+  ],
+  "skizze_tikz": "\\begin{tikzpicture}[x=1.2cm,y=1.2cm]\n\\draw[mbgitter,line width=0.3pt,step=0.5] (0,0) grid (1.5,4.5);\n\\draw[->,line width=0.6pt] (0,0) -- (1.7,0) node[right,font=\\small] {$x$};\n\\draw[->,line width=0.6pt] (0,0) -- (0,4.9) node[above,font=\\small] {$y$};\n\\node[below,font=\\scriptsize] at (1,-0.05) {$1$};\n\\foreach \\y in {1,2,3,4} \\node[left,font=\\scriptsize] at (-0.03,\\y) {$\\y$};\n\\draw[line width=1.1pt,domain=0:1.5,samples=40] plot (\\x,{\\x*\\x}) node[right,font=\\small] {$g$};\n\\draw[line width=1.1pt,domain=0:1.5,samples=40] plot (\\x,{2*\\x*\\x}) node[right,font=\\small,yshift=-4pt] {$f$};\n\\draw[dashed,line width=0.7pt] (0.5,0) -- (1.5,2);\n\\draw[dashed,line width=0.7pt] (0.5,0) -- (1.5,4);\n\\fill (1,1) circle (1.8pt);\n\\fill (1,2) circle (1.8pt);\n\\node[font=\\scriptsize,right] at (1.02,3.0) {};\n\\end{tikzpicture}",
+  "quellen": "eigener Aufbau (Faktor bleibt, Summe gliedweise), Potenzregel aus dem vorigen Stück"
+ },
+ "woerter": [
+  {
+   "wort": "Faktorregel",
+   "schreibweise": "$(c \\cdot f)' = c \\cdot f'$",
+   "bedeutung": "eine Zahl $c$ vor dem Term bleibt beim Ableiten stehen"
+  },
+  {
+   "wort": "Summenregel",
+   "schreibweise": "$(u + v)' = u' + v'$",
+   "bedeutung": "eine Summe leitest du Summand für Summand ab; bei einer Differenz ebenso"
+  },
+  {
+   "wort": "Konstante",
+   "schreibweise": "$(c)' = 0$",
+   "bedeutung": "ein Summand ohne $x$ hat die Steigung $0$ und fällt beim Ableiten weg"
+  }
+ ],
+ "vorgehen": {
+  "titel": "Term aus mehreren Summanden ableiten",
+  "etappen": [
+   {
+    "name": "zerlegen",
+    "text": "in Summanden trennen; jeder Summand ist Zahl mal Potenz oder eine Zahl allein"
+   },
+   {
+    "name": "ableiten",
+    "text": "jeden Summanden einzeln: Zahl davor bleibt, Potenzregel für $x^n$, Konstante wird $0$"
+   },
+   {
+    "name": "zusammensetzen",
+    "text": "die Ableitungen der Summanden mit denselben Vorzeichen wieder zusammenschreiben"
+   }
+  ],
+  "schluss": "$(c \\cdot x^n)' = c \\cdot n \\cdot x^{n-1}$"
+ },
+ "beispiel": {
+  "aufgabe": "Leite $f(x) = 4x^3 - 5x^2 + 3x - 7$ ab.",
+  "gegeben": "$f(x) = 4x^3 - 5x^2 + 3x - 7$",
+  "gesucht": "$f'(x)$",
+  "zeilen": [
+   {
+    "etappe": "zerlegen",
+    "tex": "f(x) = 4x^3 - 5x^2 + 3x - 7",
+    "vermerk": "vier Summanden"
+   },
+   {
+    "etappe": "ableiten",
+    "tex": "f'(x) = (4x^3)' - (5x^2)' + (3x)' - (7)'",
+    "vermerk": "Summenregel"
+   },
+   {
+    "etappe": "ableiten",
+    "tex": "= 4 \\cdot 3x^2 - 5 \\cdot 2x + 3 \\cdot 1 - 0",
+    "vermerk": "Zahl bleibt, Potenzregel"
+   },
+   {
+    "etappe": "zusammensetzen",
+    "tex": "= 12x^2 - 10x + 3"
+   }
+  ],
+  "antwort": "$f'(x) = 12x^2 - 10x + 3$."
+ },
+ "aufgaben": [
+  {
+   "nr": 1,
+   "ort": "vorab",
+   "kopf": "Das kennst du schon.",
+   "teile": [
+    {
+     "text": "Leite ab: $f(x) = x^6$.",
+     "ergebnis": "$6x^5$",
+     "musterloesung": [
+      "f'(x) &= 6x^{6-1}",
+      "&= 6x^5"
+     ],
+     "raum": 2
+    },
+    {
+     "text": "Gegeben ist $g(x) = x^3$. Berechne die Steigung bei $x = 2$.",
+     "ergebnis": "$g'(2) = 12$",
+     "musterloesung": [
+      "g'(x) &= 3x^2",
+      "g'(2) &= 3 \\cdot 2^2 = 12"
+     ],
+     "raum": 2
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "kopf": "Zahl vor der Potenz",
+   "teile": [
+    {
+     "text": "Leite ab: $f(x) = 3x^2$.",
+     "ergebnis": "$6x$",
+     "musterloesung": [
+      "f'(x) &= 3 \\cdot 2x",
+      "&= 6x"
+     ],
+     "grundfall": true,
+     "raum": 2
+    },
+    {
+     "text": "Leite ab: $f(x) = 5x^4$.",
+     "ergebnis": "$20x^3$",
+     "musterloesung": [
+      "f'(x) &= 5 \\cdot 4x^3",
+      "&= 20x^3"
+     ],
+     "grundfall": true,
+     "raum": 2
+    },
+    {
+     "text": "Leite ab: $f(x) = -2x^3$.",
+     "ergebnis": "$-6x^2$",
+     "musterloesung": [
+      "f'(x) &= -2 \\cdot 3x^2",
+      "&= -6x^2"
+     ],
+     "raum": 2
+    },
+    {
+     "text": "Leite ab: $f(x) = 4x$.",
+     "ergebnis": "$4$",
+     "musterloesung": [
+      "f'(x) &= 4 \\cdot 1",
+      "&= 4"
+     ],
+     "grundfall": true,
+     "raum": 2
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "kopf": "Summanden",
+   "teile": [
+    {
+     "text": "Leite ab: $f(x) = x^3 + x^2$.",
+     "ergebnis": "$3x^2 + 2x$",
+     "musterloesung": [
+      "f'(x) &= (x^3)' + (x^2)'",
+      "&= 3x^2 + 2x"
+     ],
+     "grundfall": true,
+     "raum": 2
+    },
+    {
+     "text": "Leite ab: $f(x) = x^5 + 6x$.",
+     "ergebnis": "$5x^4 + 6$",
+     "musterloesung": [
+      "f'(x) &= (x^5)' + (6x)'",
+      "&= 5x^4 + 6"
+     ],
+     "grundfall": true,
+     "raum": 2
+    },
+    {
+     "text": "Leite ab: $f(x) = x^2 + 5$.",
+     "ergebnis": "$2x$",
+     "musterloesung": [
+      "f'(x) &= (x^2)' + (5)'",
+      "&= 2x + 0 = 2x"
+     ],
+     "grundfall": true,
+     "raum": 2
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "kopf": "Alles zusammen",
+   "teile": [
+    {
+     "text": "Leite ab: $f(x) = 2x^3 + 3x^2 - 4x + 1$.",
+     "ergebnis": "$6x^2 + 6x - 4$",
+     "musterloesung": [
+      "f'(x) &= 2 \\cdot 3x^2 + 3 \\cdot 2x - 4 \\cdot 1 + 0",
+      "&= 6x^2 + 6x - 4"
+     ],
+     "grundfall": true,
+     "raum": 3
+    },
+    {
+     "text": "Leite ab: $f(x) = \\tfrac{1}{2}x^4 - 6x^2 + 8$.",
+     "ergebnis": "$2x^3 - 12x$",
+     "musterloesung": [
+      "f'(x) &= \\tfrac{1}{2} \\cdot 4x^3 - 6 \\cdot 2x + 0",
+      "&= 2x^3 - 12x"
+     ],
+     "raum": 2
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "kopf": "Steigung und Stelle",
+   "teile": [
+    {
+     "text": "Gegeben ist $f(x) = 2x^2 + x$. Berechne die Steigung des Graphen bei $x = -1$.",
+     "ergebnis": "$f'(-1) = -3$",
+     "musterloesung": [
+      "f'(x) &= 4x + 1",
+      "f'(-1) &= 4 \\cdot (-1) + 1 = -3"
+     ],
+     "grundfall": true,
+     "raum": 2
+    },
+    {
+     "text": "Wo hat der Graph von $g(x) = x^2 - 6x + 4$ die Steigung $0$?",
+     "ergebnis": "$x = 3$",
+     "musterloesung": [
+      "g'(x) &= 2x - 6",
+      "2x - 6 &= 0 \\qquad \\mid +6",
+      "x &= 3"
+     ]
+    },
+    {
+     "text": "Wo hat der Graph von $h(x) = x^3 - 3x$ die Steigung $9$?",
+     "ergebnis": "$x = -2$ oder $x = 2$",
+     "musterloesung": [
+      "h'(x) &= 3x^2 - 3",
+      "3x^2 - 3 &= 9 \\qquad \\mid +3",
+      "3x^2 &= 12 \\qquad \\mid :3",
+      "x^2 &= 4",
+      "x &= -2 \\ \\text{oder}\\ x = 2"
+     ],
+     "stern": true
+    }
+   ],
+   "hinter_qr": false
+  },
+  {
+   "nr": 6,
+   "kopf": "Finde den Fehler.",
+   "teile": [
+    {
+     "text": "Lena leitet $f(x) = 3x^2 + 5$ ab und schreibt $f'(x) = 6x + 5$. Was ist falsch? Schreibe es richtig auf.",
+     "ergebnis": "$f'(x) = 6x$",
+     "musterloesung_text": "Die $5$ ist eine Konstante, sie wird $0$. Richtig: $f'(x) = 6x + 0 = 6x$.",
+     "raum": 2
+    },
+    {
+     "text": "Tim leitet $f(x) = 4x^3$ ab und schreibt $f'(x) = 12x^3$. Was ist falsch? Schreibe es richtig auf.",
+     "ergebnis": "$f'(x) = 12x^2$",
+     "musterloesung_text": "Der Exponent muss um $1$ kleiner werden: $4 \\cdot 3x^2 = 12x^2$.",
+     "raum": 2
+    }
+   ],
+   "hinter_qr": false
+  }
+ ],
+ "wozu": {
+  "nr": 7,
+  "titel": "Gewinn und Menge",
+  "text": "Ein Betrieb stellt Geräte her. Sein Gewinn in Tausend Euro bei $x$ Tausend Stück ist $G(x) = -x^2 + 8x - 7$.",
+  "hinter_qr": false,
+  "teile": [
+   {
+    "text": "Bestimme $G'(x)$.",
+    "ergebnis": "$G'(x) = -2x + 8$",
+    "musterloesung": [
+     "G'(x) &= -2x + 8 - 0"
+    ]
+   },
+   {
+    "text": "Der Betrieb stellt jetzt $5$ Tausend Stück her und überlegt, mehr zu produzieren. Berechne $G'(5)$ und entscheide mit der Zahl: Lohnt sich das?",
+    "ergebnis": "$G'(5) = -2$: nein",
+    "musterloesung": [
+     "G'(5) &= -2 \\cdot 5 + 8 = -2"
+    ]
+   },
+   {
+    "text": "Bei welcher Menge ist die Steigung $0$?",
+    "ergebnis": "$x = 4$",
+    "musterloesung": [
+     "-2x + 8 &= 0 \\qquad \\mid -8",
+     "-2x &= -8 \\qquad \\mid :(-2)",
+     "x &= 4"
+    ]
+   }
+  ]
+ },
+ "wiederholung": {
+  "teile": [
+   {
+    "text": "Leite ab: $f(x) = 3x^2 + 4x - 1$.",
+    "ergebnis": "$6x + 4$",
+    "musterloesung": [
+     "f'(x) &= 3 \\cdot 2x + 4 \\cdot 1 - 0",
+     "&= 6x + 4"
+    ],
+    "grundfall": true,
+    "raum": 2
+   },
+   {
+    "text": "Gegeben ist $f(x) = x^3 - 2x^2$. Berechne die Steigung bei $x = 1$.",
+    "ergebnis": "$f'(1) = -1$",
+    "musterloesung": [
+     "f'(x) &= 3x^2 - 4x",
+     "f'(1) &= 3 - 4 = -1"
+    ],
+    "grundfall": true,
+    "raum": 3
+   }
+  ]
+ }
+}

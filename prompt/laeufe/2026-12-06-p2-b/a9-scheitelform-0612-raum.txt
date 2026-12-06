@@ -1,0 +1,67 @@
+Raumprüfung a9-scheitelform-0612 (Lösungsfassung; Zeile = 12 mm, Bedarf = Höhe der Musterlösung + 1,9 mm)
+
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| 1a | 1 | 6.1 mm (1 Z.) | 0 | ok |
+| 1b | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 1c | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 3a | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 3b | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 3c | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 3d | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 4a | 6 | 50.9 mm (5 Z.) | 1 | ok |
+| 4b | 7 | 60.7 mm (6 Z.) | 1 | ok |
+| 5a | 7 | 60.7 mm (6 Z.) | 1 | ok |
+| 5b | 7 | 60.7 mm (6 Z.) | 1 | ok |
+| 5c | 7 | 60.7 mm (6 Z.) | 1 | ok |
+| 6a | 2 | 6.1 mm (1 Z.) | 1 | ok |
+| 6b | 6 | 50.9 mm (5 Z.) | 1 | ok |
+| 7a | 7 | 60.7 mm (6 Z.) | 1 | ok |
+| 7b | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 7c | 2 | 5.3 mm (1 Z.) | 1 | ok |
+
+Wiederholung
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| Wa | 1 | 5.7 mm (1 Z.) | 0 | ok |
+| Wb | 5 | 41.1 mm (4 Z.) | 1 | ok |
+
+a9-scheitelform-0612.pdf: 8 Seiten (Einstieg 1, Arbeitsteil 7), 2 Läufe; Teilaufgaben je Seite des Arbeitsteils: S.1 1a 1b 1c; S.2 2a 2b 2c 2d 2e 3a 3b; S.3 3c 3d 4a; S.4 4b 5a; S.5 5b 5c; S.6 6a 6b; S.7 7a 7b 7c
+a9-scheitelform-0612: Lösungs-QR Seite 1 lesbar
+a9-scheitelform-0612: Lösungs-QR Seite 2 lesbar
+a9-scheitelform-0612-loesung.pdf: 9 Seiten, 2 Läufe
+Beispiel: Skizze neben allem
+a9-scheitelform-0612-wiederholung.pdf: 1 Seite(n), Höhe 112 mm
+a9-scheitelform-0612-wiederholung-loesung.pdf: 1 Seite(n), Höhe 112 mm
+Lösungsseite https://hz-0801.github.io/blattbau/r/#t=a9-scheitelform-0612 (privat, nach r/t/ kopieren): /tmp/bau/p2-b/aus/rt/a9-scheitelform-0612.json + /tmp/bau/p2-b/aus/rt/a9-scheitelform-0612.pdf (verlinkt); 24 Teilaufgaben, 111 Formeln, KaTeX-Fehler 0
+Grundfälle: 2, 3, 4, 5; ausgelagert: nichts
+
+Meldungen: 2
+  – Lösungsfassung: Seitenlage weicht vom Blatt ab
+  – Wiederholung: 2 Aufgaben für Grundfälle in 4 Nummern
+
+Hinweis Initialen fehlen (--initialen "F. K."): Feld oben links bleibt leer
+Lesbarkeit a9-scheitelform-0612.pdf (Schwellen vorläufig: Eintrag Median ≤ 8, max ≤ 12 · Satz ≤ 15 · Textwörter ≤ 120 · Textanteil ≤ 40 % · Wiederholung ≤ 2)
+S.1  Einträge 20 (Median 4, max 12) · Satz max 11 · Textwörter 97 · Formelstücke 28 · Skizzen 1 · Textanteil 72 % · Wiederholung 0 · 1 über
+S.2  Einträge 25 (Median 3, max 9) · Satz max 14 · Textwörter 89 · Formelstücke 28 · Skizzen 0 · Textanteil 76 % · Wiederholung 0 · 1 über
+S.3  Einträge 22 (Median 2, max 10) · Satz max 10 · Textwörter 65 · Formelstücke 44 · Skizzen 1 · Textanteil 55 % · Wiederholung 3 · 2 über
+S.4  Einträge 5 (Median 9, max 15) · Satz max 13 · Textwörter 40 · Formelstücke 8 · Skizzen 1 · Textanteil 69 % · Wiederholung 1 · 3 über
+S.5  Einträge 4 (Median 6.5, max 10) · Satz max 8 · Textwörter 25 · Formelstücke 7 · Skizzen 1 · Textanteil 60 % · Wiederholung 1 · 1 über
+S.6  Einträge 2 (Median 6, max 6) · Satz max 4 · Textwörter 12 · Formelstücke 4 · Skizzen 0 · Textanteil 75 % · Wiederholung 1 · 1 über
+S.7  Einträge 5 (Median 3, max 13) · Satz max 10 · Textwörter 32 · Formelstücke 6 · Skizzen 0 · Textanteil 84 % · Wiederholung 0 · 2 über
+S.8  Einträge 10 (Median 7, max 15) · Satz max 14 · Textwörter 66 · Formelstücke 20 · Skizzen 1 · Textanteil 69 % · Wiederholung 1 · 2 über
+TeX a9-scheitelform-0612.tex: Textwörter 454, Formelstücke 138, Skizzen 8, Kästen 0, Tabellen 5, Textanteil 68 % (ohne Schwelle)
+Überschreitungen: 13
+  – S.1: Textanteil 71.9 % > 40 %
+  – S.2: Textanteil 76.1 % > 40 %
+  – S.3: Textanteil 54.6 % > 40 %
+  – S.3: Wiederholung 3 > 2 (y = a(x − 2 + e; scheitel von ‹F› scheitel von; stelle die gleichung auf scheitel ‹F›)
+  – S.4: Eintrag Median 9 > 8
+  – S.4: Eintrag max 15 > 12
+  – S.4: Textanteil 69.0 % > 40 %
+  – S.5: Textanteil 59.5 % > 40 %
+  – S.6: Textanteil 75.0 % > 40 %
+  – S.7: Eintrag max 13 > 12
+  – S.7: Textanteil 84.2 % > 40 %
+  – S.8: Eintrag max 15 > 12
+  – S.8: Textanteil 68.8 % > 40 %
