@@ -1,0 +1,43 @@
+Raumprüfung a9-kathetensatz-0612 (Lösungsfassung; Zeile = 12 mm, Bedarf = Höhe der Musterlösung + 1,9 mm)
+
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| 1a | 3 | 31.3 mm (3 Z.) | 0 | ok |
+| 1b | 1 | 11.7 mm (1 Z.) | 0 | ok |
+| 2a | 1 | 11.7 mm (1 Z.) | 0 | ok |
+| 2b | 1 | 11.7 mm (1 Z.) | 0 | ok |
+| 3a | 3 | 31.3 mm (3 Z.) | 0 | ok |
+| 3b | 3 | 31.3 mm (3 Z.) | 0 | ok |
+| 3c | 4 | 41.1 mm (4 Z.) | 0 | ok |
+| 4a | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 4b | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 5a | 4 | 31.3 mm (3 Z.) | 1 | ok |
+
+a9-kathetensatz-0612.pdf: 4 Seiten (Einstieg 1, Arbeitsteil 3), 2 Läufe; Teilaufgaben je Seite des Arbeitsteils: S.1 1a 1b; S.2 2a 2b 3a 3b 3c; S.3 4a 4b 5a
+a9-kathetensatz-0612: Lösungs-QR Seite 1 lesbar
+a9-kathetensatz-0612: Lösungs-QR Seite 2 lesbar
+a9-kathetensatz-0612-loesung.pdf: 4 Seiten, 2 Läufe
+Beispiel: Skizze neben allem
+Lösungsseite https://hz-0801.github.io/blattbau/r/#t=a9-kathetensatz-0612&s=20 (privat, nach r/t/ kopieren): /tmp/bau/p1-b/aus/rt/a9-kathetensatz-0612.json + /tmp/bau/p1-b/aus/rt/a9-kathetensatz-0612.pdf (verlinkt); 10 Teilaufgaben, 34 Formeln, KaTeX-Fehler 0
+Grundfälle: 2, 3, 4; ausgelagert: nichts
+
+Meldungen: 0
+
+Hinweis Initialen fehlen (--initialen "F. K."): Feld oben links bleibt leer
+Lesbarkeit a9-kathetensatz-0612.pdf (Schwellen vorläufig: Eintrag Median ≤ 8, max ≤ 12 · Satz ≤ 15 · Textwörter ≤ 120 · Textanteil ≤ 40 % · Wiederholung ≤ 2)
+S.1  Einträge 16 (Median 7, max 17) · Satz max 21 · Textwörter 105 · Formelstücke 23 · Skizzen 1 · Textanteil 76 % · Wiederholung 1 · 3 über
+S.2  Einträge 40 (Median 2.5, max 13) · Satz max 14 · Textwörter 144 · Formelstücke 40 · Skizzen 1 · Textanteil 74 % · Wiederholung 1 · 3 über
+S.3  Einträge 8 (Median 4.5, max 10) · Satz max 9 · Textwörter 42 · Formelstücke 31 · Skizzen 2 · Textanteil 45 % · Wiederholung 2 · 1 über
+S.4  Einträge 8 (Median 6, max 17) · Satz max 16 · Textwörter 61 · Formelstücke 22 · Skizzen 1 · Textanteil 66 % · Wiederholung 1 · 3 über
+TeX a9-kathetensatz-0612.tex: Textwörter 352, Formelstücke 94, Skizzen 7, Kästen 0, Tabellen 3, Textanteil 68 % (ohne Schwelle)
+Überschreitungen: 10
+  – S.1: Eintrag max 17 > 12
+  – S.1: Satz 21 > 15 („Bisher hast du mit dem Satz des Pythagoras a 2 + b 2 = c 2 …“)
+  – S.1: Textanteil 76.1 % > 40 %
+  – S.2: Eintrag max 13 > 12
+  – S.2: Textwörter 144 > 120
+  – S.2: Textanteil 74.2 % > 40 %
+  – S.3: Textanteil 45.2 % > 40 %
+  – S.4: Eintrag max 17 > 12
+  – S.4: Satz 16 > 15 („Ein Weg von C senkrecht zu AB teilt sie; das Stück neben BC…“)
+  – S.4: Textanteil 65.6 % > 40 %

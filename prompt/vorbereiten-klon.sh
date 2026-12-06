@@ -12,7 +12,7 @@ for id in "$@"; do
   git clone -q --depth 1 https://github.com/hz-0801/blattbau $d/blattbau
   cd $d/blattbau
   # Unabhängigkeit: keine alten Blätter, keine Läufe, kein gelobt/, kein git (kein Pull/Push zwischen Läufen)
-  find r/t -type f -delete; rm -rf prompt/laeufe prompt/gelobt archiv regal .git
+  find r/t -type f -delete; rm -f prompt/probebestellungen.md prompt/bewertung-g.md; rm -rf prompt/laeufe prompt/gelobt archiv regal .git
   cd - >/dev/null
 done
 echo ok

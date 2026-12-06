@@ -7,7 +7,7 @@ Kostenbasis (Schätzung): Opus ≈ 0,75 Mio Token je Wochenpunkt (anweisungen mo
 Listenpreis → Annahme ≈ 1,5 Mio. Ein Blatt-Unteragent: 117–167 Tsd. Token (Läufe 05.12.) → Opus ≈ 0,2, Sonnet ≈ 0,1 Punkte.
 Dazu Steuerung, Sichten, Ablage im Thread ≈ 0,1–0,2 Punkte je Blatt. Der Pilot misst nach; danach Zahlen hier ersetzen.
 Gemessen 06.12. 20:05–20:40 MEZ: 6 Blätter (Nr. 1) = Woche 36 → 40 %, also ≈ 0,65 Punkte je Blatt samt Steuerung; 5-h-Fenster ≈ 5 % je Blatt.
-Stand 20:45: Nr. 1 erledigt. Nr. 4 und 3 (10 Blätter ≈ 6,5 Punkte → Woche ≈ 47 %) laufen nach dem Fenster-Reset Mo 00:20.
+Stand 20:55: Nr. 1 und 4 erledigt (Woche 42 %). Nr. 3 (P2–P5, 8 Blätter ≈ 5 Punkte) läuft nach dem Fenster-Reset Mo 00:20; Klone jetzt auch ohne probebestellungen.md.
 
 | Nr. | Auftrag (Mittel) | Punkte | Abnahme |
 |---|---|---|---|

@@ -1,0 +1,56 @@
+Raumprüfung a9-kathetensatz-0612 (Lösungsfassung; Zeile = 12 mm, Bedarf = Höhe der Musterlösung + 1,9 mm)
+
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| 1a | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 1b | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 2a | 3 | 31.3 mm (3 Z.) | 0 | ok |
+| 2b | 3 | 31.3 mm (3 Z.) | 0 | ok |
+| 3a | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 3b | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 3c | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 4a | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 4b | 4 | 31.3 mm (3 Z.) | 1 | ok |
+| 4c | 2 | 21.5 mm (2 Z.) | 0 | ok |
+| 5a | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| 5b | 3 | 21.5 mm (2 Z.) | 1 | ok |
+
+Wiederholung
+| Teilaufgabe | Zeilen | Bedarf der Musterlösung | frei | Befund |
+|---|---|---|---|---|
+| Wa | 3 | 21.5 mm (2 Z.) | 1 | ok |
+| Wb | 3 | 31.3 mm (3 Z.) | 0 | ok |
+
+a9-kathetensatz-0612.pdf: 6 Seiten (Einstieg 1, Arbeitsteil 5), 2 Läufe; Teilaufgaben je Seite des Arbeitsteils: S.1 1a 1b; S.2 2a 2b; S.3 3a 3b 3c; S.4 4a 4b 4c; S.5 5a 5b
+a9-kathetensatz-0612: Lösungs-QR Seite 1 lesbar
+a9-kathetensatz-0612: Lösungs-QR Seite 2 lesbar
+a9-kathetensatz-0612-loesung.pdf: 6 Seiten, 2 Läufe
+Beispiel: Skizze neben allem
+a9-kathetensatz-0612-wiederholung.pdf: 1 Seite(n), Höhe 116 mm
+a9-kathetensatz-0612-wiederholung-loesung.pdf: 1 Seite(n), Höhe 116 mm
+Lösungsseite https://hz-0801.github.io/blattbau/r/#t=a9-kathetensatz-0612&s=20 (privat, nach r/t/ kopieren): /tmp/bau/p1-a/aus/rt/a9-kathetensatz-0612.json + /tmp/bau/p1-a/aus/rt/a9-kathetensatz-0612.pdf (verlinkt); 14 Teilaufgaben, 56 Formeln, KaTeX-Fehler 0
+Grundfälle: 2, 3, 4; ausgelagert: nichts
+
+Meldungen: 1
+  – Wiederholung: Grundfall ohne Wiederholungsaufgabe: 2b, 3b, 4a, 4b
+
+Hinweis Initialen fehlen (--initialen "F. K."): Feld oben links bleibt leer
+Lesbarkeit a9-kathetensatz-0612.pdf (Schwellen vorläufig: Eintrag Median ≤ 8, max ≤ 12 · Satz ≤ 15 · Textwörter ≤ 120 · Textanteil ≤ 40 % · Wiederholung ≤ 2)
+S.1  Einträge 16 (Median 5, max 15) · Satz max 15 · Textwörter 90 · Formelstücke 31 · Skizzen 1 · Textanteil 69 % · Wiederholung 0 · 2 über
+S.2  Einträge 28 (Median 5, max 12) · Satz max 21 · Textwörter 142 · Formelstücke 22 · Skizzen 1 · Textanteil 82 % · Wiederholung 0 · 3 über
+S.3  Einträge 16 (Median 1, max 8) · Satz max 10 · Textwörter 35 · Formelstücke 36 · Skizzen 3 · Textanteil 35 % · Wiederholung 0 · ok
+S.4  Einträge 5 (Median 4, max 9) · Satz max 9 · Textwörter 23 · Formelstücke 17 · Skizzen 1 · Textanteil 46 % · Wiederholung 0 · 1 über
+S.5  Einträge 4 (Median 8, max 12) · Satz max 13 · Textwörter 32 · Formelstücke 15 · Skizzen 1 · Textanteil 56 % · Wiederholung 1 · 1 über
+S.6  Einträge 7 (Median 9, max 13) · Satz max 13 · Textwörter 52 · Formelstücke 6 · Skizzen 1 · Textanteil 76 % · Wiederholung 0 · 3 über
+TeX a9-kathetensatz-0612.tex: Textwörter 401, Formelstücke 89, Skizzen 10, Kästen 0, Tabellen 5, Textanteil 68 % (ohne Schwelle)
+Überschreitungen: 10
+  – S.1: Eintrag max 15 > 12
+  – S.1: Textanteil 68.7 % > 40 %
+  – S.2: Satz 21 > 15 („3. Ergebnis bei einer Kathete die Wurzel ziehen; Einheit da…“)
+  – S.2: Textwörter 142 > 120
+  – S.2: Textanteil 81.6 % > 40 %
+  – S.4: Textanteil 46.0 % > 40 %
+  – S.5: Textanteil 56.1 % > 40 %
+  – S.6: Eintrag Median 9 > 8
+  – S.6: Eintrag max 13 > 12
+  – S.6: Textanteil 76.5 % > 40 %
