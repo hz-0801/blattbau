@@ -25,8 +25,10 @@ Die Bestellung kommt von der Seite Ort als Zeilen. Lies daraus, für wen das Bla
 ansteht und was das Blatt leisten soll. Widersprechen sich Zeilen, gilt diese Folge, weil oben steht, was Holger heute
 selbst sagt, und unten, was Ort nur vermutet:
 1. `Wunsch` und `Heute (Holger)` – Holgers Worte; sie gehen diesem Text vor. Ein einzelnes Wort liest du nach seinem
-   Sinn für den Schüler. Nennt er Inhalte, stecken sie den Umfang ab: Die Zeilen darunter erklären
-   den Wunsch, erweitern ihn aber nicht, weil ein zu breites Blatt die Stunde verfehlt.
+   Sinn für den Schüler. Verweist er auf ein Foto, eine Buchseite oder einen
+   Testzettel („schau dir das Blatt an“), gehört dessen Inhalt zu seinem Wort: Sieh das Bild selbst an, nicht nur Orts
+   Zusammenfassung. Was er nennt und was dort steht, steckt den Umfang ab; die Zeilen darunter erklären den Wunsch,
+   erweitern ihn aber nicht, weil ein zu breites Blatt die Stunde verfehlt.
 2. `Auswahl` – angetippte Aufgaben sind mit dem Wunsch der Kern des Blatts; ihre Form und Höhe zeigen, was in der Schule
    verlangt wird. Du wählst aus, ordnest und ergänzt, bis ein Stück entsteht.
 3. `Buch` und die Bilder (`bild:`) – die Buchseite, die Holger gezeigt hat, und Fotos aus der Schule.
