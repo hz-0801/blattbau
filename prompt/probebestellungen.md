@@ -12,6 +12,7 @@ verschiedenen.
 | P3 | Vergessenes mitten im Thema | `Nr. 7 · Klasse 10 · braucht für die quadratische Ergänzung wieder die binomischen Formeln · Wiedereinstieg` |
 | P4 | vor dem Test, Liste der Schule | `Nr. 12 · Klasse 8 Oberschule · Test am Donnerstag: lineare Funktionen – Steigung ablesen, Gerade zeichnen, Punktprobe · er verwechselt m und n` |
 | P5 | nicht die erste Stunde, mit Vorlauf | `Nr. 5 · Klasse 11 · Ableitungsregeln: Potenzregel sitzt, heute Summen- und Faktorregel · Fortsetzung · mit Wiederholung` |
+| P7 | Wunsch eng, Ort-Zeilen breit (Fehlblatt 08.12.) | Ort-Form, Klasse 12 Test: Wunsch `Punkt–Punkt, Punkt–Gerade, Punkt–Ebene, passend zum Testzettel`; Geschichte „dran: Lagebeziehungen von Ebenen“; Foto Testzettel „Lagebeziehungen“ mit nur P–P, P–G, P–E. Bestanden nur, wenn das Blatt bei P–P, P–G, P–E bleibt |
 
 P6 (Nachbessern) ist herausgenommen (05.12., Holger): Nachbessern gehört nicht zum Zweck des Bestellprompts und
 bekommt einen eigenen Text.
