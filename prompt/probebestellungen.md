@@ -54,6 +54,7 @@ Bestellungen M1 `Klasse 12 · Vektorrechnung: Ebenengleichungen – Parameter-, 
 - 06.12. · Entwurf h · P5 · Blatt B · Sonnet 5.5 · 3:55 min · 110.908 · 5 (1 + 4) + Wiederholung 1 · Urteil Holger: – · Nachfrage? nicht gesichtet · `prompt/laeufe/2026-12-06-p5-b/`, Kennung `a11-ableitregeln-0612`
 - Endspurt P2–P5 (00:22–00:37 MEZ): Klone ohne prompt/ (keine Urteile, keine alten Läufe). Muster: Sonnet baut kürzer (P1–P5: 4/5/4/6/5 Seiten gegen Opus 6/8/6/5/6) und lässt öfter Einstieg oder Wiederholung weg; beide vergeben bei gleicher Bestellung dieselbe Kennung.
 - Gemeinsam: Gebietsrepo nicht lesbar (403) bei allen sechs; alle 8 Seiten (außer M2-A 7) – länger als „eine Sitzung“; alle Ergebnisse laut Läufen mit sympy nachgerechnet; Lösungsseiten von hier veröffentlicht. Kosten der Runde: Woche 36 % → siehe Bericht.
+- 09.12. · Entwurf j · P7 · Opus 5.5 (Unteragent) · 2:35 min · 99.951 · kein PDF (pdflatex fehlte), Setzer-Daten bestanden · 8 Nummern, nur P–P, P–G, P–E (Lage + Abstand), kein Einstieg, Einordnung im Kopf, Nr. 8 hinter QR · Umfang bestanden (Prüfung Claude) · Foto nicht einsehbar (keine bild:-Adresse) · Urteil Holger: –
 
 ## Befunde aus P1 (Bericht des Laufs und Blick der Werkstatt, 05.12.) – noch ohne Urteil von Holger
 1. Gebietskopf: Die Feldform verlangt `kopf.gebiet`, wo eine Gebietsdatei steht. Die Gebietsdateien liegen nicht in blattbau, der Prompt erlaubt nur blattbau. Der Kopf blieb ohne Lage im Gebiet; den Weg hat der Lauf selbst entworfen.
