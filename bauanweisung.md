@@ -78,6 +78,8 @@ nachbestellen geht (allgemein.md 2.1). Gelobte Blätter sind Anschauung, nicht V
   später als eigenes Merkmal (25.11.5).
 - Tabellen zum Ausfüllen statt Wertreihen (30.11.3); Wertetabellen zum Ankreuzen tragen a), b), c) (13.11.8).
 - Bogenmaß immer exakt; gerundet wird höchstens einmal je Blatt (30.11.3).
+- Keine Aufgabe nennt, auf wie viele Stellen gerundet wird; das Runden ist nur dort Teil der Aufgabe, wo das Blatt Runden übt.
+  Die Lösung steht erst exakt, dann gerundet (10.12.1).
 - Zusammengehöriges bevorzugt am selben Platz, Richtung über Pfeil oder Wort (19.11.3, allgemein.md 2.9).
 - Stolperstellen und Eselsbrücken nur aus aufgabenbank tabellen/tischwissen.csv (Verweis auf die id); Gestrichenes nie
   (23.11.5).
