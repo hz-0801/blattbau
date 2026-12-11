@@ -47,7 +47,13 @@ Ablauf:
      Pflichtfeld fehlt, unbekanntes Feld (sonst ginge es still verloren), merke und vorgehen zugleich, Etappe im Beispiel
      nicht im Vorgehen oder in anderer Reihenfolge, Vorgehen-Etappe fehlt im Beispiel, Ergebnis fehlt (ohne Ergebnis nur mit
      Grund „ohne_ergebnis“), Nummern nicht fortlaufend, aktueller Block nicht in Kette oder Gruppen, Rechenraum über 8 Zeilen,
-     hinter_qr an einer Nummer mit Grundfall (ein Grundfall wird nie ausgelagert).
+     hinter_qr an einer Nummer mit Grundfall (ein Grundfall wird nie ausgelagert), raum ohne Musterlösung (außer
+     Zeichnung mit ohne_ergebnis).
+  1b. Raum bemessen (bauanweisung „Satz“ 27.11.2, L 11.12.): ein Probesatz der Lösungsfassung misst jede Musterlösung;
+     Teilaufgaben ohne festes raum bekommen Zeilen der gesetzten Lösung + 1, höchstens 8; braucht eine mehr als 8 → HALT.
+     raum 0 mit einer Lösung höher als eine Rechenzeile (NULL_MAX_MM) → HALT: kein kurzer Eintrag, sondern eine Rechnung
+     (R5F). Alle übrigen raum-0-Stellen stehen in <stamm>-raum.txt unter „Kurze Einträge“; der Bau bestätigt jede im
+     Bericht (Urteil: braucht der Schüler einen Rechenschritt? Dann Musterlösung und Raum).
   2. Erster Lauf: jede Teilaufgabe schreibt beim Ausgeben der Seite ihre Kennung und Seite in <stamm>.seiten (dazu Ende des
      Einstiegs und des Arbeitsteils).
   3. Zweiter Lauf: der Fuß jeder Seite des Arbeitsteils trägt die Ergebnisse der Teilaufgaben dieser Seite. Ändert sich die
@@ -61,8 +67,9 @@ Ablauf:
      Damit „schmal“ einen Auslöser hat (W122): Jede Nummer nach dem letzten Grundfall trägt hinter_qr – true (hinter den
      Lösungs-QR) oder false (bleibt, entschieden). Fehlt die Angabe, meldet der Setzer die Nummern (kein Halt).
   5. Raumprüfung (Lösungsfassung): der Satz misst die Musterlösung jeder Teilaufgabe; Tabelle mit Zeilen, Bedarf, frei;
-     Meldung, wenn sie nicht passt, zu breit ist oder mehr als 2 Rechenzeilen frei bleiben (gemeinsam.md „Antwortfeld“,
-     Register 27.11.2). Nr. 1 nebeneinander und Teilaufgaben ohne Musterlösung: Augenmaß, keine Prüfung.
+     HALT (seit 11.12., vorher Meldung), wenn sie nicht passt, zu breit ist oder mehr als 2 Rechenzeilen frei bleiben
+     (gemeinsam.md „Antwortfeld“, Register 27.11.2); die schon gesetzten PDFs werden entfernt. Gemeinsamer Raum
+     nebeneinander wird als Ganzes geprüft; nur Zeichnungen (ohne_ergebnis) bleiben Augenmaß.
   6. Meldungen ohne Halt: Verweis im Vorlauf ohne gebautes Ziel (nicht gedruckt), Kopfzeile bricht um (Register 23.11.1), Ergebniszeile im Fuß bricht um (BBFUSS, gemessen je Seite),
      Koordinatensystem mit ungleich vielen Kästchen je Einheit oder nicht quadratischen Kästchen (#497), QR nicht lesbar
      oder Text unter dem Code (HALT), Schnitt reicht nicht (nur mit --schnitt-ab), Wiederholung länger als eine halbe Seite, Verweis auf eine
@@ -91,7 +98,8 @@ Satzregeln, die der Setzer selbst trifft (nicht in den Daten):
     Zeile ohne „=“ oder mit Text links davon (Wahl, Schluss) läuft über die Spalten. Skizze des Beispiels rechts neben dem
     ganzen Beispiel, wenn Auftrag und Tafelbild daneben Platz haben, sonst neben dem Auftrag.
   – Idee und Neu hier im Flattersatz; keine Zahl am Zeilenanfang durch Umbruch (Leerzeichen davor geschützt).
-  – Rechenraum = Zeilen der Musterlösung + 1, höchstens 8 (gemeinsam.md); „raum“ in den Daten setzt ihn fest (Augenmaß).
+  – Rechenraum = Zeilen der gesetzten Musterlösung + 1, höchstens 8 (gemeinsam.md, gemessen in 1b); „raum“ in den Daten
+    setzt ihn fest und wird in 5 geprüft.
     Gitter hängt oben und hat ganze 5-mm-Kästchen; die Lösung beginnt in jedem Raum gleich tief (erste Zeile zwischen
     zwei Gitterlinien, auch bei teile_nebeneinander).
   – Hauptnummer mit Teilaufgaben, die zusammen mehr als 10 Rechenzeilen haben, darf zwischen Teilaufgaben umbrechen;
@@ -116,7 +124,8 @@ import fallregel                     # Fallregeln „X gesucht → Rechenart“ 
 
 ZEILE_MM = 12.0          # \mbrechenhoehe
 RAUM_MAX = 8             # gemeinsam.md „Antwortfeld“
-FREI_MAX = 2             # mehr frei → Meldung
+FREI_MAX = 2             # mehr frei → HALT (11.12.)
+NULL_MAX_MM = 12.0       # raum 0: Lösung höher als eine Rechenzeile (12 mm) = Rechnung → HALT; ein umbrochener Satz geht
 UMBRUCH_AB = 10          # Rechenzeilen einer Hauptnummer, ab denen sie zwischen Teilaufgaben umbrechen darf
 SCHNITT_AB = None        # keine Seitenzahl als Auslöser (30.11.5); --schnitt-ab nur, wenn die Bestellung Seiten nennt
 ORTE = ("vorab", "erkunden", "uebung")
@@ -371,6 +380,7 @@ def pruefe(d):
             F.append("%s: musterloesung und musterloesung_text zugleich" % o)
         if not augenmass and "musterloesung" not in t and "musterloesung_text" not in t and "raum" not in t:
             F.append("%s: weder Musterlösung noch Raum (Augenmaß)" % o)
+        F.extend(raum_formfehler(t, o, augenmass))
         if "musterloesung" in t:
             feld(t, "musterloesung", o, list)
         if "raum" in t:
@@ -540,7 +550,8 @@ PRAEAMBEL = r"""\documentclass[11pt]{article}
 \newcommand{\bbvermerk}[1]{\text{\scriptsize\color{mbgrau}\textbar\ #1}}
 \makeatletter
 \newcommand{\raum}[3]{%% #1 Zeilen (je 12 mm), #2 Musterlösung (nur in der Lösungsfassung), #3 Kennung für die Raumprüfung
-\ifnum#1=0 \ifloesung\par\smallskip\noindent{\color{black!75}#2}\par\fi\else\raumgitter{#1}{#2}{#3}\fi}
+\ifnum#1=0 \ifloesung\par\smallskip\noindent\sbox{\bbmess}{\parbox[t]{\linewidth}{\color{black!75}#2}}%%
+\typeout{BBRAUMNULL|#3|\the\ht\bbmess|\the\dp\bbmess}{\color{black!75}#2}\par\fi\else\raumgitter{#1}{#2}{#3}\fi}
 \newcommand{\raumgitter}[3]{%% raum 0 (W120): kein Gitter – Antwort steht im Text (Tabelle, Kästchen); Lösung als Zeile darunter
 \ifloesung\sbox{\bbmess}{#2}\typeout{BBRAUM|#3|#1|\the\ht\bbmess|\the\dp\bbmess|\the\wd\bbmess|\the\linewidth}\fi
 \par\addvspace{3pt}{\parskip\z@\noindent\begin{tikzpicture}\pgfmathsetlengthmacro{\mbh}{#1*\mbrechenhoehe}\pgfmathsetlengthmacro{\mbb}{\linewidth}%%
@@ -590,9 +601,26 @@ def phantome(zeilen):
     return aus
 
 
+def raum_formfehler(t, o, augenmass=False):
+    """Arbeitsraum nach bauanweisung „Satz“ (27.11.2, 30.11.3) und „Seiten und Länge“: bemessen an der Lösungsfassung.
+    Gebrochen (HALT, L 11.12.): Raum ohne Musterlösung – nichts, woran er sich bemessen ließe. raum 0 prüft raum_bemessen
+    am Satz (Lösung höher als eine Zeile = kein kurzer Eintrag)."""
+    if not isinstance(t, dict):
+        return []
+    F = []
+    if (not augenmass and t.get("raum") and "musterloesung" not in t and "musterloesung_text" not in t
+          and not t.get("ohne_ergebnis")):
+        F.append("%s: raum %d ohne Musterlösung lässt sich nicht an der Lösungsfassung bemessen (bauanweisung „Satz“, "
+                 "27.11.2) – Musterlösung als Tafelbild angeben und raum weglassen; Augenmaß nur bei Zeichnungen "
+                 "(ohne_ergebnis)" % (o, t["raum"]))
+    return F
+
+
 def raum_von(t):
     if "raum" in t:
         return t["raum"]
+    if "_raum" in t:                  # vom Setzer an der Lösungsfassung bemessen (raum_bemessen)
+        return t["_raum"]
     if "musterloesung" in t:
         return min(len(t["musterloesung"]) + 1, RAUM_MAX)
     if "musterloesung_text" in t:
@@ -1191,19 +1219,81 @@ def pt(s):
     return float(s.replace("pt", ""))
 
 
+def raum_gemessen(log):
+    g = {}
+    for m in re.finditer(r"BBRAUM\|([^|]+)\|(\d+)\|([\d.]+pt)\|([\d.]+pt)\|([\d.]+pt)\|([\d.]+pt)", log):
+        g[m.group(1)] = pt(m.group(3)) + pt(m.group(4))
+    return g
+
+
+def raum_bemessen(d, folge, ordner, stamm, aus, opts, quelle, bericht):
+    """Rechenraum jeder Teilaufgabe ohne festes raum aus der gesetzten Musterlösung: Zeilen des Tafelbilds + 1, höchstens 8
+    (gemeinsam.md „Antwortfeld“, bauanweisung „Satz“ 27.11.2). Braucht die Lösung mehr als 8 Zeilen → HALT (Nebenblatt
+    oder Teilaufgabe teilen). Ein Probesatz der Lösungsfassung misst; nichts davon wird ausgeliefert."""
+    ziel = {}
+    for a in folge:
+        if a.get("teile_nebeneinander"):
+            continue
+        for i, t in enumerate(a.get("teile") or [a]):
+            if "raum" not in t and ("musterloesung" in t or "musterloesung_text" in t):
+                ziel[kenn(a["nr"], i if a.get("teile") else None)] = t
+    st = stamm + "-mass"
+    open(os.path.join(ordner, st + ".tex"), "w", encoding="utf-8").write(baue(d, folge, "loesung", aus, "", opts, quelle))
+    log = pdflatex(ordner, st)
+    g = raum_gemessen(log)
+    zu_gross, geaendert, kurz = [], [], []
+    for m in re.finditer(r"BBRAUMNULL\|([^|]+)\|([\d.]+pt)\|([\d.]+pt)", log):
+        h = (pt(m.group(2)) + pt(m.group(3))) * 25.4 / 72.27
+        kurz.append(m.group(1))
+        if h > NULL_MAX_MM:
+            zu_gross.append("Nr. %s: raum 0 ist nur für einen kurzen Eintrag in derselben Zeile (bauanweisung „Satz“, "
+                            "30.11.3) – die Lösung ist %.0f mm hoch, mehr als eine Rechenzeile: eine Rechnung. Musterlösung als "
+                            "Tafelbild (musterloesung) und raum weglassen; der Setzer bemisst den Raum (27.11.2)"
+                            % (m.group(1), h))
+    for kn, t in ziel.items():
+        if kn not in g:
+            continue
+        noetig = math.ceil(((g[kn] * 25.4 / 72.27) + 1.9) / ZEILE_MM - 1e-9)
+        if noetig > RAUM_MAX:
+            zu_gross.append("Nr. %s: die Musterlösung braucht %d Zeilen (> %d) – Teilaufgabe teilen oder Nebenblatt "
+                            "(bauanweisung „Satz“, 27.11.2)" % (kn, noetig, RAUM_MAX))
+            continue
+        r = min(noetig + 1, RAUM_MAX)
+        if r != raum_von(t):
+            geaendert.append("%s %d→%d" % (kn, raum_von(t), r))
+        t["_raum"] = r
+    if zu_gross:
+        halt(zu_gross)
+    if geaendert:
+        bericht.append("Rechenraum an der Lösungsfassung bemessen: " + ", ".join(geaendert))
+    if kurz:
+        bericht.append("Kurze Einträge (raum 0, ohne Rechenraum): %s – je im Bericht bestätigen: kein Rechenschritt nötig "
+                       "(sonst Musterlösung als Tafelbild, raum weglassen; bauanweisung „Satz“ 30.11.3)" % ", ".join(kurz))
+
+
+def raum_halt(rm, ordner, stamm, tab):
+    """Raum passt nicht zur Lösungsfassung → HALT (L 11.12.: „nie wieder“); schon gesetzte PDFs werden entfernt, damit
+    nichts Unbemessenes abgegeben werden kann."""
+    if not rm:
+        return
+    for f in os.listdir(ordner):
+        if f.startswith(stamm) and f.endswith(".pdf"):
+            os.remove(os.path.join(ordner, f))
+    halt(rm + ["Raumprüfung:"] + tab + ["Fest gesetztes raum berichtigen oder weglassen (dann bemisst der Setzer)."])
+
+
 def raumpruefung(log, folge):
     zeilen, meldungen = [], []
     gemessen = {}
     for m in re.finditer(r"BBRAUM\|([^|]+)\|(\d+)\|([\d.]+pt)\|([\d.]+pt)\|([\d.]+pt)\|([\d.]+pt)", log):
         gemessen[m.group(1)] = (int(m.group(2)), pt(m.group(3)) + pt(m.group(4)), pt(m.group(5)), pt(m.group(6)))
-    augenmass = set()
+    augenmass = set()       # nur Zeichnungen (ohne_ergebnis) und Teile im gemeinsamen Raum (der wird als Ganzes geprüft)
     for a in folge:
-        if a.get("teile_nebeneinander"):
-            augenmass.add(kenn(a["nr"]))
         for i, t in enumerate(a.get("teile") or []):
-            if "musterloesung" not in t and "musterloesung_text" not in t:
+            if a.get("teile_nebeneinander") or ("musterloesung" not in t and "musterloesung_text" not in t
+                                                and t.get("ohne_ergebnis")):
                 augenmass.add(kenn(a["nr"], i))
-        if not a.get("teile") and "musterloesung" not in a and "musterloesung_text" not in a:
+        if not a.get("teile") and "musterloesung" not in a and "musterloesung_text" not in a and a.get("ohne_ergebnis"):
             augenmass.add(kenn(a["nr"]))
     for kn in marken(folge) + [kenn(a["nr"]) for a in folge if a.get("teile_nebeneinander")]:
         if kn not in gemessen:
@@ -1212,7 +1302,7 @@ def raumpruefung(log, folge):
         bedarf = h * 25.4 / 72.27 + 1.9                       # Musterlösung + 1,9 mm Abstand oben
         frei = math.floor((r * ZEILE_MM - bedarf) / ZEILE_MM + 1e-9)
         if kn in augenmass:
-            zeilen.append((kn, r, "–", "–", "Augenmaß (vorab oder Skizze), nicht geprüft"))
+            zeilen.append((kn, r, "–", "–", "Augenmaß (Zeichnung), nicht geprüft"))
             continue
         m = []
         if bedarf > r * ZEILE_MM:
@@ -1440,6 +1530,13 @@ def main():
                 if os.path.exists(p):
                     os.remove(p)
 
+    # Arbeitsraum an der Lösungsfassung bemessen, bevor etwas gesetzt wird (bauanweisung „Satz“ 27.11.2; L 11.12.)
+    raum_bemessen(d, folge, ordner, stamm, aus, opts, quelle, bericht)
+    aufraeumen(stamm + "-mass")
+    for e in (".tex", ".pdf"):
+        if os.path.exists(os.path.join(ordner, stamm + "-mass" + e)) and not a.behalte:
+            os.remove(os.path.join(ordner, stamm + "-mass" + e))
+
     # Blatt; Schnitt nach den Grundfällen nur bei einer Seitenzahl aus der Bestellung (29.11.11, Auslöser 30.11.5)
     log, seiten, texte, laeufe = setze(d, folge, ordner, stamm, "blatt", aus, opts, quelle)
     n_ein = seiten.get("EINSTIEG", 0)
@@ -1493,7 +1590,7 @@ def main():
     bericht.append("%s.pdf: %d Seiten, %d Läufe" % (st, seitenzahl(log), laeufe))
     meldungen += ["%s: %s" % (st, x) for x in satzmeldungen(log)]
     tab, rm = raumpruefung(log, folge)
-    meldungen += rm
+    raum_halt(rm, ordner, stamm, tab)
     raumtab += tab
     bsp = re.search(r"BBBSP\|([^\n]+)", log)
     if bsp:
@@ -1532,7 +1629,7 @@ def main():
             meldungen += ["%s: %s" % (st, x) for x in satzmeldungen(log)]
             if mo == "wiederholung-loesung":
                 tab, rm = raumpruefung(log, [{"nr": "W", "teile": d["wiederholung"]["teile"]}])
-                meldungen += rm
+                raum_halt(rm, ordner, stamm, tab)
                 raumtab += ["", "Wiederholung"] + tab
             aufraeumen(st)
         wt = d["wiederholung"]["teile"]

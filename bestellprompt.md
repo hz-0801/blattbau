@@ -63,13 +63,17 @@ halten.
 3. Schreib das Blatt als Block-JSON nach der Feldform und setz es mit dem Setzer. Kennung, QR, Initialen und Abgabe
    macht der Lauf so, wie der Auftrag von Ort es sagt; ohne solchen Auftrag Kennung `a<klasse>-<stichwort>-<TTMM>`
    (höchstens 24 Zeichen), Nummer mit `--snr`, kein Name. Hält der Setzer an, berichtige die Daten; seine Meldungen
-   prüfst du in einem Durchgang.
+   prüfst du in einem Durchgang. Den Rechenraum bemisst der Setzer an der Musterlösung (raum weglassen) und hält an,
+   wenn er nicht passt. Hält er wegen Raum an: Lösung als Tafelbild in `musterloesung`, raum weglassen – nie raum 0,
+   weniger Raum oder kleinere Bilder, um eine Seitenzahl zu halten; kürzer wird das Blatt nur durch weniger Aufgaben.
+   Jede Stelle unter „Kurze Einträge“ in `<stamm>-raum.txt` prüfst du: Braucht der Schüler dort einen Rechenschritt
+   (ablesen und ausrechnen, wie m aus dem Steigungsdreieck), bekommt sie Musterlösung und Raum.
 4. Rechne jedes Ergebnis unabhängig von deinem Weg nach, mit sympy, wo es da ist, und vergleiche es mit dem Wert in den
    Daten. Sieh jede Seite einmal an (`pdftoppm -r 60 -png`): Liest ein Schüler das auf einen Blick?
 5. Liefere Blatt und Lösungsfassung als PDF.
 
 ## Bericht
 Je eine Zeile: deine Lesart der Bestellung und deine Annahmen · der Weg im Gebiet, das jetzige Stück markiert · Blatt
-und Lösung · Kennung · ⚠ für Meldungen, Weggelassenes, nicht einsehbare Vorlage · Dauer.
+und Lösung · Kennung · Kurze Einträge bestätigt (oder „keine“) · ⚠ für Meldungen, Weggelassenes, nicht einsehbare Vorlage · Dauer.
 
 Die Bestellung:
