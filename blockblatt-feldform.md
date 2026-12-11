@@ -45,7 +45,7 @@ ohne `$`. Fehlt ein Pflichtfeld, steht ein unbekanntes Feld da oder bricht eine 
 | `beispiel.nebenrechnung{ab_zeile, zeilen[]}` | Block rechts, beginnt auf Höhe der Zeile `ab_zeile` (gemessen) | nein |
 | `beispiel.antwort` | Antwortsatz ganz links | ja |
 | `aufgaben[]{nr, ort, kopf}` | Nummern; `ort` = `vorab` (Vorlauf, Anfang des Arbeitsteils) · `erkunden` (vor dem Vorgehen) · `uebung` (Vorgabe, nach dem Beispiel); `nr` fortlaufend in dieser Folge | ja |
-| `aufgaben[].teile[]{text, stern, musterloesung[], musterloesung_text, ergebnis, ohne_ergebnis, raum, grundfall, skizze_tikz}` | Teilaufgaben; Musterlösung als Zeilen (`links &= rechts`) oder ein Satz; `ergebnis` für den Fuß der Seite; `null` nur mit Grund in `ohne_ergebnis` (Skizze); `raum` nur nach Augenmaß, sonst Zeilen der Musterlösung + 1, höchstens 8; `skizze_tikz` rechts neben dem Text; die Lösungsfassung zeigt ohne Musterlösung das Ergebnis (#505) | `text`, `ergebnis` ja |
+| `aufgaben[].teile[]{text, stern, musterloesung[], musterloesung_text, ergebnis, ohne_ergebnis, raum, grundfall, skizze_tikz}` | Teilaufgaben; Musterlösung als Zeilen (`links &= rechts`) oder ein Satz; `ergebnis` für den Fuß der Seite; `null` nur mit Grund in `ohne_ergebnis` (Skizze); `raum` weglassen: der Setzer bemisst ihn an der gesetzten Musterlösung (Zeilen + 1, höchstens 8; mehr → HALT, Nebenblatt oder teilen); ein festes `raum` prüft er und hält an, wenn es nicht passt oder mehr als 2 Zeilen frei bleiben (11.12.); `raum` ohne Musterlösung nur bei Zeichnungen (`ohne_ergebnis`), sonst HALT; `skizze_tikz` rechts neben dem Text; die Lösungsfassung zeigt ohne Musterlösung das Ergebnis (#505) | `text`, `ergebnis` ja |
 | `…grundfall: true` (Teilaufgabe oder Aufgabe, auch ohne Teile) | Grundfall = was jeder für eine 4 können muss; Kern = alle Grundfälle des Blocks; wird nie ausgelagert (29.11.11) | nein |
 | `aufgaben[].hinter_qr` (auch `wozu`) | `true`: Nummer immer auf die Lösungsseite („Weitere Aufgaben“); an einer Nummer mit Grundfall hält der Setzer an. `false`: bleibt auf dem Blatt, entschieden | nach dem letzten Grundfall ja, sonst Meldung |
 | `aufgaben[].skizze_tikz` (auch `wozu`) bei Teilaufgaben | Skizze zur ganzen Nummer rechts neben dem Kopf | nein |
@@ -64,7 +64,7 @@ Seite 1 von Einstieg und Arbeitsteil führt zu `https://hz-0801.github.io/blattb
 Lösungsfassung) nach `<aus>/r-t/`; öffentlich wird sie erst in blattbau `r/t/` (kopieren oder `--qr-ordner ../blattbau/r/t`,
 committen, pushen; nach 28 Tagen räumt qr-aufraeumen.py ab).
 
-`raum: 0` (W120): kein Gitter – für Antworten im Text (Tabelle zum Ausfüllen, Kästchen rechts, Buchstaben); die Lösungsfassung setzt die Lösung als Zeile darunter.
+`raum: 0` (W120): kein Gitter – für Antworten im Text (Tabelle zum Ausfüllen, Kästchen rechts, Buchstaben); die Lösungsfassung setzt die Lösung als Zeile darunter. Nur für einen kurzen Eintrag (bauanweisung „Satz“, 30.11.3): hat die Lösung mehr als ein „=“ oder mehr als eine Zeile, ist sie eine Rechnung → HALT (11.12., Anlass R5F: Gleichung aus dem Graphen mit $m$, $n$ und Gleichung auf einer Linie „y = ___“). Braucht die Antwort einen Rechenschritt, gehört er als Tafelbild in `musterloesung` – nie weglassen, um raum 0 zu halten.
 
 Kopf und Rand (bauanweisung.md „Kopf und Rand“): Kennung unten rechts auf jeder Seite; Ergebnisse kopfüber unten auf Blatt,
 Weiteren Aufgaben, Lösungsfassung und Wiederholung (22.11.10); Weitere Aufgaben fortlaufend (Umbruch zwischen Teilaufgaben).

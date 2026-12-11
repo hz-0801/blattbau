@@ -94,7 +94,10 @@ nachbestellen geht (allgemein.md 2.1). Gelobte Blätter sind Anschauung, nicht V
   Nebenblatt (27.11.2, gemeinsam.md „Antwortfeld“). Kein Arbeitsraum, wo nur ein kurzer Eintrag nötig ist – die kurze
   Antwort steht rechts in derselben Zeile (30.11.3).
 - Die Werkzeuge halten nur bei Datenfehlern (Feld fehlt, Verweis ins Leere); was Richtung ist, melden sie, und der Kritiker
-  beurteilt jede Meldung (25.11.8, auf Probe).
+  beurteilt jede Meldung (25.11.8, auf Probe). Ausnahme Arbeitsraum (L 11.12., „nie wieder“): Der Setzer bemisst den Raum
+  selbst an der Lösungsfassung und hält an, wenn ein festes raum nicht passt oder über 2 Zeilen frei lässt, raum 0 eine
+  Rechnung trägt oder raum ohne Musterlösung steht (blockblatt-feldform.md). Eine Seitenvorgabe wird durch Auswahl
+  erfüllt, nie durch weniger Raum.
 
 ## Bild und Formel
 - Fragt eine Aufgabe nach etwas, das man sehen muss (Quadrant, Einheitskreis, Koordinatensystem, Abbildung), steht die
