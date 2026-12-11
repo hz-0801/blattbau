@@ -1,0 +1,140 @@
+kennung	nr	art	text	befehl_grob	befehl_fein	sicht	pfeil	markierung	heftseite	vorgabe
+H7A-1	1	titel	Gleichungen mit Bruch			sichtbar				
+H7A-1a	1	kopf	$\dfrac{x}{5} = 0{,}6$			sichtbar				keine
+H7A-1a	2	tipp-einstieg	$x$ allein: mit dem Nenner malnehmen			sichtbar				
+H7A-1a	3	ergebnis	$x = 3$			sichtbar				
+H7A-1a	4	zeile	\dfrac{x}{5} = 0{,}6	\cdot 5		sichtbar				
+H7A-1a	5	zeile	x = 3			sichtbar		ende		
+H7A-1b	1	kopf	$\dfrac{12}{x} = 0{,}4$			sichtbar				keine
+H7A-1b	2	tipp-einstieg	$x$ steht im Nenner: erst mit $x$ malnehmen			sichtbar				
+H7A-1b	3	tipp-tiefe	12 = 0{,}4 \cdot x			hinter				
+H7A-1b	4	ergebnis	$x = 30$			sichtbar				
+H7A-1b	5	zeile	\dfrac{12}{x} = 0{,}4	\cdot x		sichtbar				
+H7A-1b	6	zeile	12 = 0{,}4 \cdot x	: 0{,}4		sichtbar				
+H7A-1b	7	zeile	x = 30			sichtbar		ende		
+H7A-1c	1	kopf	$0{,}8 = \dfrac{x}{20}$			sichtbar				keine
+H7A-1c	2	tipp-einstieg	$x$ allein: mit dem Nenner malnehmen			sichtbar				
+H7A-1c	3	ergebnis	$x = 16$			sichtbar				
+H7A-1c	4	zeile	0{,}8 = \dfrac{x}{20}	\cdot 20		sichtbar				
+H7A-1c	5	zeile	16 = x	tauschen		sichtbar				
+H7A-1c	6	zeile	x = 16			sichtbar		ende		
+H7A-2	1	titel	Seiten benennen			sichtbar				
+H7A-2	2	kopf	Rechter Winkel bei $B$: an jede Seite H, G oder A – vom Winkel $\alpha$ aus			sichtbar				bild
+H7A-2	3	tipp-einstieg	- H: gegenüber dem rechten Winkel<br>- G: gegenüber von $\alpha$<br>- A: liegt an $\alpha$, ist nicht H			sichtbar				
+H7A-2	4	ergebnis	$a$: G, $b$: H, $c$: A			sichtbar				
+H7A-2	5	skizze	a2.svg			sichtbar				
+H7A-2	6	zeile	$b$ liegt gegenüber dem rechten Winkel bei $B$: Hypotenuse.			sichtbar		text		
+H7A-2	7	zeile	$a$ liegt gegenüber von $\alpha$: Gegenkathete.			sichtbar		text		
+H7A-2	8	zeile	$c$ liegt an $\alpha$ und ist nicht $b$: Ankathete.			sichtbar		text		
+H7A-3	1	titel	Seite berechnen			sichtbar				
+H7A-3	2	kopf	Gegenkathete $x$ – Hypotenuse $6$ cm, Winkel $52^\circ$			sichtbar				bild
+H7A-3	3	tipp-einstieg	- gegeben: H, gesucht: G<br>- G und H stehen im Sinus			sichtbar				
+H7A-3	4	tipp-tiefe	\sin\alpha = \dfrac{\text{Gegenkathete}}{\text{Hypotenuse}}			hinter				
+H7A-3	5	ergebnis	$x = 6 \cdot \sin 52^\circ\ \text{cm} \approx 4{,}7\ \text{cm}$			sichtbar				
+H7A-3	6	skizze	a3.svg			sichtbar				
+H7A-3	7	zeile	\sin\alpha = \dfrac{\text{Gegenkathete}}{\text{Hypotenuse}}	einsetzen		sichtbar				
+H7A-3	8	zeile	\sin 52^\circ = \dfrac{x}{6\ \text{cm}}	\cdot 6\ \text{cm}		sichtbar				
+H7A-3	9	zeile	x = 6\ \text{cm} \cdot \sin 52^\circ			sichtbar				
+H7A-3	10	zeile	x \approx 4{,}7\ \text{cm}			sichtbar		ende		
+H7A-4	1	kopf	Ankathete $x$ – Hypotenuse $9$ cm, Winkel $38^\circ$			sichtbar				bild
+H7A-4	2	tipp-einstieg	- gegeben: H, gesucht: A<br>- A und H stehen im Kosinus			sichtbar				
+H7A-4	3	tipp-tiefe	\cos\alpha = \dfrac{\text{Ankathete}}{\text{Hypotenuse}}			hinter				
+H7A-4	4	ergebnis	$x = 9 \cdot \cos 38^\circ\ \text{cm} \approx 7{,}1\ \text{cm}$			sichtbar				
+H7A-4	5	skizze	a4.svg			sichtbar				
+H7A-4	6	zeile	\cos\alpha = \dfrac{\text{Ankathete}}{\text{Hypotenuse}}	einsetzen		sichtbar				
+H7A-4	7	zeile	\cos 38^\circ = \dfrac{x}{9\ \text{cm}}	\cdot 9\ \text{cm}		sichtbar				
+H7A-4	8	zeile	x = 9\ \text{cm} \cdot \cos 38^\circ			sichtbar				
+H7A-4	9	zeile	x \approx 7{,}1\ \text{cm}			sichtbar		ende		
+H7A-5	1	kopf	Gegenkathete $x$ – Ankathete $4{,}8$ m, Winkel $56^\circ$			sichtbar				bild
+H7A-5	2	tipp-einstieg	- gegeben: A, gesucht: G<br>- G und A stehen im Tangens			sichtbar				
+H7A-5	3	tipp-tiefe	\tan\alpha = \dfrac{\text{Gegenkathete}}{\text{Ankathete}}			hinter				
+H7A-5	4	ergebnis	$x = 4{,}8 \cdot \tan 56^\circ\ \text{m} \approx 7{,}1\ \text{m}$			sichtbar				
+H7A-5	5	skizze	a5.svg			sichtbar				
+H7A-5	6	zeile	\tan\alpha = \dfrac{\text{Gegenkathete}}{\text{Ankathete}}	einsetzen		sichtbar				
+H7A-5	7	zeile	\tan 56^\circ = \dfrac{x}{4{,}8\ \text{m}}	\cdot 4{,}8\ \text{m}		sichtbar				
+H7A-5	8	zeile	x = 4{,}8\ \text{m} \cdot \tan 56^\circ			sichtbar				
+H7A-5	9	zeile	x \approx 7{,}1\ \text{m}			sichtbar		ende		
+H7A-6	1	kopf	Hypotenuse $x$ – Gegenkathete $7$ cm, Winkel $36^\circ$			sichtbar				bild
+H7A-6	2	tipp-einstieg	- gegeben: G, gesucht: H<br>- $x$ steht im Nenner: erst mit $x$ malnehmen			sichtbar				
+H7A-6	3	tipp-tiefe	\sin\alpha = \dfrac{\text{Gegenkathete}}{\text{Hypotenuse}}			hinter				
+H7A-6	4	ergebnis	$x = \dfrac{7}{\sin 36^\circ}\ \text{cm} \approx 11{,}9\ \text{cm}$			sichtbar				
+H7A-6	5	skizze	a6.svg			sichtbar				
+H7A-6	6	zeile	\sin\alpha = \dfrac{\text{Gegenkathete}}{\text{Hypotenuse}}	einsetzen		sichtbar				
+H7A-6	7	zeile	\sin 36^\circ = \dfrac{7\ \text{cm}}{x}	nach $x$	\cdot x	sichtbar				
+H7A-6	8	zwischen	x \cdot \sin 36^\circ = 7\ \text{cm}	: \sin 36^\circ		hinter				
+H7A-6	9	zeile	x = \dfrac{7\ \text{cm}}{\sin 36^\circ}			sichtbar				
+H7A-6	10	zeile	x \approx 11{,}9\ \text{cm}			sichtbar		ende		
+H7A-7	1	kopf	Ankathete $x$ – Gegenkathete $2{,}4$ m, Winkel $55^\circ$			sichtbar				bild
+H7A-7	2	tipp-einstieg	- gegeben: G, gesucht: A<br>- $x$ steht im Nenner: erst mit $x$ malnehmen			sichtbar				
+H7A-7	3	tipp-tiefe	\tan\alpha = \dfrac{\text{Gegenkathete}}{\text{Ankathete}}			hinter				
+H7A-7	4	ergebnis	$x = \dfrac{2{,}4}{\tan 55^\circ}\ \text{m} \approx 1{,}7\ \text{m}$			sichtbar				
+H7A-7	5	skizze	a7.svg			sichtbar				
+H7A-7	6	zeile	\tan\alpha = \dfrac{\text{Gegenkathete}}{\text{Ankathete}}	einsetzen		sichtbar				
+H7A-7	7	zeile	\tan 55^\circ = \dfrac{2{,}4\ \text{m}}{x}	nach $x$	\cdot x	sichtbar				
+H7A-7	8	zwischen	x \cdot \tan 55^\circ = 2{,}4\ \text{m}	: \tan 55^\circ		hinter				
+H7A-7	9	zeile	x = \dfrac{2{,}4\ \text{m}}{\tan 55^\circ}			sichtbar				
+H7A-7	10	zeile	x \approx 1{,}7\ \text{m}			sichtbar		ende		
+H7A-8	1	kopf	Ankathete $x$ – Hypotenuse $10$ cm, Winkel $60^\circ$			sichtbar				bild
+H7A-8	2	tipp-einstieg	- gegeben: H, gesucht: A<br>- A und H stehen im Kosinus			sichtbar				
+H7A-8	3	tipp-tiefe	\cos\alpha = \dfrac{\text{Ankathete}}{\text{Hypotenuse}}			hinter				
+H7A-8	4	ergebnis	$x = 5\ \text{cm}$			sichtbar				
+H7A-8	5	skizze	a8.svg			sichtbar				
+H7A-8	6	zeile	\cos\alpha = \dfrac{\text{Ankathete}}{\text{Hypotenuse}}	einsetzen		sichtbar				
+H7A-8	7	zeile	\cos 60^\circ = \dfrac{x}{10\ \text{cm}}	\cdot 10\ \text{cm}		sichtbar				
+H7A-8	8	zeile	x = 10\ \text{cm} \cdot \cos 60^\circ			sichtbar				
+H7A-8	9	zeile	x = 5\ \text{cm}			sichtbar		ende		
+H7A-9	1	titel	Winkel berechnen			sichtbar				
+H7A-9	2	kopf	Winkel $\alpha$ – Hypotenuse $6$ cm, Gegenkathete $3$ cm			sichtbar				bild
+H7A-9	3	tipp-einstieg	- gegeben: G und H<br>- G und H stehen im Sinus			sichtbar				
+H7A-9	4	tipp-tiefe	\sin\alpha = \dfrac{\text{Gegenkathete}}{\text{Hypotenuse}}			hinter				
+H7A-9	5	ergebnis	$\alpha = \sin^{-1}(0{,}5) = 30^\circ$			sichtbar				
+H7A-9	6	skizze	a9.svg			sichtbar				
+H7A-9	7	zeile	\sin\alpha = \dfrac{\text{Gegenkathete}}{\text{Hypotenuse}}	einsetzen		sichtbar				
+H7A-9	8	zeile	\sin\alpha = \dfrac{3\ \text{cm}}{6\ \text{cm}} = 0{,}5	\sin^{-1}		sichtbar				
+H7A-9	9	zeile	\alpha = 30^\circ			sichtbar		ende		
+H7A-10	1	kopf	Winkel $\alpha$ – Hypotenuse $10$ cm, Ankathete $5$ cm			sichtbar				bild
+H7A-10	2	tipp-einstieg	- gegeben: A und H<br>- A und H stehen im Kosinus			sichtbar				
+H7A-10	3	tipp-tiefe	\cos\alpha = \dfrac{\text{Ankathete}}{\text{Hypotenuse}}			hinter				
+H7A-10	4	ergebnis	$\alpha = \cos^{-1}(0{,}5) = 60^\circ$			sichtbar				
+H7A-10	5	skizze	a10.svg			sichtbar				
+H7A-10	6	zeile	\cos\alpha = \dfrac{\text{Ankathete}}{\text{Hypotenuse}}	einsetzen		sichtbar				
+H7A-10	7	zeile	\cos\alpha = \dfrac{5\ \text{cm}}{10\ \text{cm}} = 0{,}5	\cos^{-1}		sichtbar				
+H7A-10	8	zeile	\alpha = 60^\circ			sichtbar		ende		
+H7A-11	1	kopf	Winkel $\alpha$ – Katheten $4$ cm und $7$ cm			sichtbar				bild
+H7A-11	2	tipp-einstieg	- gegeben: zwei Katheten<br>- G und A stehen im Tangens			sichtbar				
+H7A-11	3	tipp-tiefe	\tan\alpha = \dfrac{\text{Gegenkathete}}{\text{Ankathete}}			hinter				
+H7A-11	4	ergebnis	$\alpha = \tan^{-1}\left(\dfrac{4}{7}\right) \approx 29{,}7^\circ$			sichtbar				
+H7A-11	5	skizze	a11.svg			sichtbar				
+H7A-11	6	zeile	\tan\alpha = \dfrac{\text{Gegenkathete}}{\text{Ankathete}}	einsetzen		sichtbar				
+H7A-11	7	zeile	\tan\alpha = \dfrac{4\ \text{cm}}{7\ \text{cm}}	\tan^{-1}		sichtbar				
+H7A-11	8	zeile	\alpha \approx 29{,}7^\circ			sichtbar		ende		
+H7A-12	1	titel	Fragezeichen berechnen			sichtbar				
+H7A-12a	1	kopf	Hypotenuse – Ankathete $8$ cm, Winkel $40^\circ$			sichtbar				bild
+H7A-12a	2	tipp-einstieg	- gegeben: A, gesucht: H<br>- das Fragezeichen steht im Nenner			sichtbar				
+H7A-12a	3	tipp-tiefe	\cos\alpha = \dfrac{\text{Ankathete}}{\text{Hypotenuse}}			hinter				
+H7A-12a	4	ergebnis	$\dfrac{8}{\cos 40^\circ}\ \text{cm} \approx 10{,}4\ \text{cm}$			sichtbar				
+H7A-12a	5	skizze	a12a.svg			sichtbar				
+H7A-12a	6	zeile	\cos\alpha = \dfrac{\text{Ankathete}}{\text{Hypotenuse}}	einsetzen		sichtbar				
+H7A-12a	7	zeile	\cos 40^\circ = \dfrac{8\ \text{cm}}{x}	nach $x$	\cdot x	sichtbar				
+H7A-12a	8	zwischen	x \cdot \cos 40^\circ = 8\ \text{cm}	: \cos 40^\circ		hinter				
+H7A-12a	9	zeile	x = \dfrac{8\ \text{cm}}{\cos 40^\circ}			sichtbar				
+H7A-12a	10	zeile	x \approx 10{,}4\ \text{cm}			sichtbar		ende		
+H7A-12b	1	kopf	Winkel – Katheten $5$ cm und $7$ cm			sichtbar				bild
+H7A-12b	2	tipp-einstieg	- gegeben: zwei Katheten<br>- vom Fragezeichen aus: $5$ cm gegenüber, $7$ cm anliegend			sichtbar				
+H7A-12b	3	tipp-tiefe	\tan\alpha = \dfrac{\text{Gegenkathete}}{\text{Ankathete}}			hinter				
+H7A-12b	4	ergebnis	$\tan^{-1}\left(\dfrac{5}{7}\right) \approx 35{,}5^\circ$			sichtbar				
+H7A-12b	5	skizze	a12b.svg			sichtbar				
+H7A-12b	6	zeile	\tan\alpha = \dfrac{\text{Gegenkathete}}{\text{Ankathete}}	einsetzen		sichtbar				
+H7A-12b	7	zeile	\tan\alpha = \dfrac{5\ \text{cm}}{7\ \text{cm}}	\tan^{-1}		sichtbar				
+H7A-12b	8	zeile	\alpha \approx 35{,}5^\circ			sichtbar		ende		
+H7A-13	1	titel	Sachaufgabe			sichtbar				
+H7A-13	2	kopf	Drachen: Schnur $60$ m, Winkel zum Boden $50^\circ$ – Abstand am Boden			sichtbar				bild
+H7A-13	3	tipp-einstieg	- Schnur: Hypotenuse, Abstand am Boden: Ankathete<br>- A und H stehen im Kosinus			sichtbar				
+H7A-13	4	tipp-tiefe	\cos\alpha = \dfrac{\text{Ankathete}}{\text{Hypotenuse}}			hinter				
+H7A-13	5	ergebnis	$x = 60 \cdot \cos 50^\circ\ \text{m} \approx 38{,}6\ \text{m}$			sichtbar				
+H7A-13	6	skizze	a13.svg			sichtbar				
+H7A-13	7	zeile	\cos\alpha = \dfrac{\text{Ankathete}}{\text{Hypotenuse}}	einsetzen		sichtbar				
+H7A-13	8	zeile	\cos 50^\circ = \dfrac{x}{60\ \text{m}}	\cdot 60\ \text{m}		sichtbar				
+H7A-13	9	zeile	x = 60\ \text{m} \cdot \cos 50^\circ			sichtbar				
+H7A-13	10	zeile	x \approx 38{,}6\ \text{m}			sichtbar		ende		
+H7A-13	11	antwort	Du stehst etwa 38,6 m vom Befestigungspunkt entfernt.			sichtbar				
